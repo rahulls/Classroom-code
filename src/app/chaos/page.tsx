@@ -44,6 +44,12 @@ export default async function ChaosStudioPage({ searchParams }: { searchParams: 
           <b className="text-warn">“{busy.title}” is being made ({Math.round(busy.status.percent)}%).</b> Open it to watch the progress →
         </Link>
       )}
+      {flags && (
+        <Link href="/chaos/flags-series" className="card mb-4 block border-accent hover:bg-accent/5">
+          <b className="text-[#2a1260]">🚩⚡ Flag Flash series: 25 levels, a Short and a YouTube video each, one every 12 hours →</b>
+          <span className="block text-sm text-muted">Approve the levels, check the kid voice recordings, start it, review the first videos, then auto-approve.</span>
+        </Link>
+      )}
       {flags ? (
         <FlagsStudio
           busy={!!busy}

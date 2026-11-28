@@ -27,6 +27,7 @@ import { generateFactsCsv, generateQuizCsv, saveClaudeKey } from "./generate";
 import { GENERATE_FACT_COUNTS, parseFactsCsv } from "./facts";
 import { FLAG_LEVELS, FLAG_LIMITS, roundProblems, type FlagLevel, type FlagOptions, type FlagRound } from "./flags";
 import { addFlagsLog } from "./flags-log";
+import { approveLevels, reviewItem, retryItem, setSeriesFlags, startSeries } from "./flags-series";
 import {
   CARD_KEY_RE,
   MAX_RECORDING_BYTES,
@@ -173,8 +174,8 @@ export const createFlagsVideoAction = defineAction({
     const ready = engineReady();
     if (!ready.ok) return { ok: false, error: ready.problem! };
     if (listJobs().some(isRunning)) return { ok: false, error: "Another video is being made. Wait for it to finish (or stop it) first: one at a time keeps the laptop usable." };
-    if (input.find >= input.show) return { ok: false, error: "Flags to find must be fewer than the flags shown." };
-    if (input.grid < input.find * 2) return { ok: false, error: "The grid needs at least twice as many flags as there are to find." };
+    if (input.find > input.show) return { ok: false, error: "Flags to find can't be more than the flags shown." };
+    if (input.grid <= input.find) return { ok: false, error: "The grid needs more flags than there are to find." };
     const options: FlagOptions = { show: input.show, find: input.find, grid: input.grid, flagSeconds: input.flagSeconds, searchSeconds: input.searchSeconds };
     let rounds: FlagRound[];
     try {
@@ -753,4 +754,68 @@ export const pushThumbnailAction = defineAction({
     revalidatePath(`/chaos/videos/${id}`);
     return { ok: true, message: "Thumbnail updated on YouTube." };
   },
+});
+
+// ------------------------- the Flag Flash series (flags-series.ts) -------------------------
+
+const seriesFormat = z.enum(["shorts", "youtube"]);
+const seriesDone = (message: string) => {
+  revalidatePath("/chaos/flags-series");
+  return { ok: true as const, message };
+};
+const seriesTry = (fn: () => void, message: string) => {
+  try {
+    fn();
+  } catch (e) {
+    return { ok: false as const, error: e instanceof Error ? e.message : String(e) };
+  }
+  return seriesDone(message);
+};
+
+export const approveSeriesLevelsAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({}),
+  run: async (_input, { user }) => {
+    const r = seriesTry(() => approveLevels(), "Levels approved.");
+    if (r.ok) await audit({ action: "chaos.flag_series.levels_approved", actor: user, entity: "chaos_flag_series", entityId: "levels" });
+    return r;
+  },
+});
+
+export const startSeriesAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({ firstSlot: z.string().min(10, "Pick the first publishing time") }),
+  run: async ({ firstSlot }, { user }) => {
+    // the form sends India time (datetime-local); make it an absolute time
+    const t = /[zZ]$|[+-]\d\d:\d\d$/.test(firstSlot) ? firstSlot : /T\d\d:\d\d$/.test(firstSlot) ? `${firstSlot}:00+05:30` : `${firstSlot}+05:30`;
+    const r = seriesTry(() => startSeries(t), "Series started.");
+    if (r.ok) await audit({ action: "chaos.flag_series.started", actor: user, entity: "chaos_flag_series", entityId: "series", after: { firstSlot: t } });
+    return r;
+  },
+});
+
+export const seriesSwitchAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({ what: z.enum(["autoApprove", "paused", "canvaThumbnails"]), on: z.enum(["1", "0"]) }),
+  run: async ({ what, on }, { user }) => {
+    const r = seriesTry(() => setSeriesFlags({ [what]: on === "1" }), "Saved.");
+    if (r.ok) await audit({ action: "chaos.flag_series.switch", actor: user, entity: "chaos_flag_series", entityId: what, after: { on } });
+    return r;
+  },
+});
+
+export const reviewSeriesVideoAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({ level: z.coerce.number().int().min(1).max(99), format: seriesFormat, ok: z.enum(["1", "0"]) }),
+  run: async ({ level, format, ok }, { user }) => {
+    const r = seriesTry(() => reviewItem(level, format, ok === "1"), ok === "1" ? "Approved: it goes to YouTube in its slot." : "It will be made again with new flags.");
+    if (r.ok) await audit({ action: "chaos.flag_series.reviewed", actor: user, entity: "chaos_flag_series", entityId: `${level}-${format}`, after: { ok } });
+    return r;
+  },
+});
+
+export const retrySeriesVideoAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({ level: z.coerce.number().int().min(1).max(99), format: seriesFormat }),
+  run: async ({ level, format }) => seriesTry(() => retryItem(level, format), "It will be tried again."),
 });

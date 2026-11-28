@@ -22,9 +22,11 @@ export const FLAG_DEFAULTS = { show: 10, find: 5, grid: 30, flagSeconds: 1, sear
 export const FLAG_SERIES: Record<FlagLevel, number> = { easy: 4, medium: 3, hard: 5 };
 /** A made video, for the series panel and for not repeating flags (from flags-log.ts). */
 export type MadeFlagsVideo = { jobId: string; title: string; level: FlagLevel; createdAt: string; shown: string[] };
-export const FLAG_LIMITS = { show: [4, 15], find: [2, 10], grid: [12, 36], flagSeconds: [0.5, 3], searchSeconds: [10, 60], rounds: [1, 10] } as const;
+// The 25-level series (28 Nov 2026) starts at 2 shown, 1 to find, a grid of 5
+export const FLAG_LIMITS = { show: [2, 15], find: [1, 10], grid: [5, 36], flagSeconds: [0.5, 3], searchSeconds: [10, 60], rounds: [1, 10] } as const;
 export type FlagOptions = typeof FLAG_DEFAULTS;
-export type FlagRound = { show: string[]; find: string[]; grid: string[] };
+/** One round. A series video's warm-up round has its own sizes and times (an earlier level's). */
+export type FlagRound = { show: string[]; find: string[]; grid: string[]; flagSeconds?: number; searchSeconds?: number; warmup?: number };
 
 /** Flags most viewers know (easy). */
 const EASY = (
@@ -95,9 +97,17 @@ const shuffle = <T,>(list: T[], r: () => number) => {
  * the shown flags among the decoys. Hard: shown flags come mostly from look-alike groups and every
  * shown flag's twin is in the grid (a twin of a flag that is NOT hidden is the nastiest decoy).
  */
-export function pickRound(level: FlagLevel, seed: number, opt: FlagOptions = FLAG_DEFAULTS, avoid: Set<string> = new Set()): FlagRound {
+export function pickRound(
+  level: FlagLevel,
+  seed: number,
+  opt: FlagOptions = FLAG_DEFAULTS,
+  avoid: Set<string> = new Set(),
+  more: { theme?: string[]; seen?: Set<string> } = {},
+): FlagRound {
   const r = rng(seed);
-  const pool = FLAG_POOLS[level].filter((c) => !avoid.has(c));
+  // a level's theme flags come first; then the rest of the level's flags; never one in `avoid`
+  const theme = (more.theme ?? []).filter((c) => c in COUNTRIES && !avoid.has(c));
+  const pool = [...shuffle(theme, r), ...shuffle(FLAG_POOLS[level].filter((c) => !avoid.has(c) && !theme.includes(c)), r)];
   const show: string[] = [];
   const usedGroups = new Set<number>();
   const canShow = (c: string) => !show.includes(c) && (GROUP_OF.get(c) === undefined || !usedGroups.has(GROUP_OF.get(c)!));
@@ -108,13 +118,15 @@ export function pickRound(level: FlagLevel, seed: number, opt: FlagOptions = FLA
   };
   if (level === "hard") {
     // about 7 of 10 from different look-alike groups
-    for (const g of shuffle(LOOKALIKES, r)) {
+    // themed: the theme's own twins first
+    const groups = theme.length ? [...shuffle(LOOKALIKES.filter((g) => g.some((x) => theme.includes(x))), r), ...shuffle(LOOKALIKES.filter((g) => !g.some((x) => theme.includes(x))), r)] : shuffle(LOOKALIKES, r);
+    for (const g of groups) {
       if (show.length >= Math.ceil(opt.show * 0.7)) break;
-      const c = shuffle(g.filter((x) => x in COUNTRIES && !avoid.has(x)), r)[0];
+      const c = shuffle(g.filter((x) => x in COUNTRIES && !avoid.has(x) && (!theme.length || theme.includes(x) || !g.some((y) => theme.includes(y)))), r)[0];
       if (c) take(c);
     }
   }
-  for (const c of shuffle(pool, r)) {
+  for (const c of pool) {
     if (show.length >= opt.show) break;
     if (canShow(c)) take(c);
   }
@@ -135,9 +147,13 @@ export function pickRound(level: FlagLevel, seed: number, opt: FlagOptions = FLA
   } else if (level === "medium") {
     for (const c of shuffle(show, r).slice(0, 3)) twins(c).slice(0, 1).forEach(add);
   }
-  // Easy: decoys never share a look-alike group with a shown flag
+  // Easy: decoys never share a look-alike group with a shown flag. A flag shown in an earlier round
+  // of the video is a decoy only when nothing else is left (viewers would think they saw it here).
   const okDecoy = (c: string) => level !== "easy" || GROUP_OF.get(c) === undefined || !show.some((s) => GROUP_OF.get(s) === GROUP_OF.get(c));
-  for (const c of shuffle(FLAG_POOLS[level === "hard" ? "medium" : level], r)) if (okDecoy(c)) add(c);
+  const seen = more.seen ?? new Set<string>();
+  const decoys = shuffle(FLAG_POOLS[level === "hard" ? "medium" : level], r).filter(okDecoy);
+  for (const c of decoys) if (!seen.has(c)) add(c);
+  for (const c of decoys) add(c);
   for (const c of shuffle(Object.keys(COUNTRIES), r)) add(c); // a tiny pool (custom sizes): fill from all
   return { show, find, grid: shuffle(grid, r) };
 }
@@ -157,6 +173,7 @@ export function pickRounds(level: FlagLevel, seed: number, rounds: number, opt: 
 /** What's wrong with a round sent by the page (empty = fine). */
 export function roundProblems(rd: FlagRound, opt: FlagOptions): string[] {
   const p: string[] = [];
+  if (rd.warmup) opt = { ...opt, show: rd.show.length, find: rd.find.length, grid: rd.grid.length };
   const all = [...rd.show, ...rd.grid];
   if (all.some((c) => !(c in COUNTRIES))) p.push("unknown flag");
   if (rd.show.length !== opt.show) p.push(`${opt.show} flags to show`);
@@ -166,6 +183,49 @@ export function roundProblems(rd: FlagRound, opt: FlagOptions): string[] {
   if (rd.find.some((c) => !rd.show.includes(c) || !rd.grid.includes(c))) p.push("a flag to find that isn't shown or isn't in the grid");
   if (rd.grid.some((c) => rd.show.includes(c) && !rd.find.includes(c))) p.push("a shown flag in the grid that isn't one to find");
   return p;
+}
+
+// ============================== the 25-level series ==============================
+/** One row of src/Chaos creators/flags/levels.csv (read by flags-series.ts). */
+export type SeriesLevel = {
+  n: number;
+  stage: number;
+  stageName: string;
+  name: string;
+  show: number;
+  find: number;
+  grid: number;
+  flagSeconds: number;
+  searchSeconds: number;
+  type: "famous" | "well-known" | "matching";
+  theme: string;
+  themeCodes: string[]; // empty = the whole type
+  warmup: number; // 0 = none
+  title: string;
+};
+export const SERIES_ROUNDS = { youtube: 10, shorts: 3 } as const;
+export const TYPE_POOL: Record<SeriesLevel["type"], FlagLevel> = { famous: "easy", "well-known": "medium", matching: "hard" };
+export const levelOptions = (L: SeriesLevel): FlagOptions => ({ show: L.show, find: L.find, grid: L.grid, flagSeconds: L.flagSeconds, searchSeconds: L.searchSeconds });
+
+/**
+ * A series video's rounds: round 1 is a warm-up at the level's warm-up level (so nobody fails the
+ * first round), the rest at the level itself. No flag is shown twice in the video while the pool
+ * lasts; the level's theme flags are used first; flags shown earlier stay out of later grids.
+ */
+export function pickSeriesRounds(L: SeriesLevel, warm: SeriesLevel | null, rounds: number, seed: number): FlagRound[] {
+  const out: FlagRound[] = [];
+  const shown = new Set<string>();
+  for (let i = 0; i < rounds; i++) {
+    const lv = i === 0 && warm ? warm : L;
+    const pool = TYPE_POOL[lv.type];
+    const opt = levelOptions(lv);
+    // the pool ran out: let earlier flags come back rather than fail
+    const avoid = FLAG_POOLS[pool].filter((c) => !shown.has(c)).length >= opt.show + 2 ? new Set(shown) : new Set<string>();
+    const rd = pickRound(pool, seed + i * 7919, opt, avoid, { theme: lv.themeCodes, seen: shown });
+    rd.show.forEach((c) => shown.add(c));
+    out.push(lv === L ? rd : { ...rd, flagSeconds: lv.flagSeconds, searchSeconds: lv.searchSeconds, warmup: lv.n });
+  }
+  return out;
 }
 
 /** The game's name in the YouTube lines (a suggestion; Rahul may pick another). */

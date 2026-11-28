@@ -44,3 +44,9 @@ __pycache__/
 
 # Rahul's private video ideas
 /src/Chaos creators/ideas.md
+
+# Flag Flash series state (video ids, schedule)
+/src/Chaos creators/flags/series.json
+/src/Chaos creators/flags/series.lock
+/src/Chaos creators/flags/stickers/*.png
+/src/Chaos creators/flags/thumbs/*.png

@@ -20,6 +20,11 @@ export async function register() {
       // The daily Canva + Claude usage report, emailed to Rahul each morning
       const { startUsageReports } = await import("@/modules/chaos/usage");
       startUsageReports();
+      // The Flag Flash series: makes the 25 levels' videos and uploads one every 12 hours (FLAG_SERIES=off stops it)
+      if (process.env.FLAG_SERIES !== "off") {
+        const { startFlagSeries } = await import("@/modules/chaos/flags-series");
+        startFlagSeries();
+      }
     }
     if (process.env.NODE_ENV === "production" && process.env.EDU_SCHEDULER !== "off") {
       const { startEduScheduler } = await import("@/modules/edu/scheduler");

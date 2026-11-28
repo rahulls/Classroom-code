@@ -130,3 +130,23 @@ export async function uploadToYoutubeAction(prev: ActionState, fd: FormData): Pr
 export async function pushThumbnailAction(prev: ActionState, fd: FormData): Promise<ActionState> {
   return h.pushThumbnailAction(prev, fd);
 }
+
+export async function approveSeriesLevelsAction(prev: ActionState, fd: FormData): Promise<ActionState> {
+  return h.approveSeriesLevelsAction(prev, fd);
+}
+
+export async function startSeriesAction(prev: ActionState, fd: FormData): Promise<ActionState> {
+  return h.startSeriesAction(prev, fd);
+}
+
+export async function seriesSwitchAction(prev: ActionState, fd: FormData): Promise<ActionState> {
+  return h.seriesSwitchAction(prev, fd);
+}
+
+export async function reviewSeriesVideoAction(prev: ActionState, fd: FormData): Promise<ActionState> {
+  return h.reviewSeriesVideoAction(prev, fd);
+}
+
+export async function retrySeriesVideoAction(prev: ActionState, fd: FormData): Promise<ActionState> {
+  return h.retrySeriesVideoAction(prev, fd);
+}

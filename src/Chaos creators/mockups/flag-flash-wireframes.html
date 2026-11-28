@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flag Flash Wireframes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=League+Spartan:wght@600;800;900&family=Poppins:wght@600;800;900&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* VOICE: a production board for a kids' flag quiz; the page is calm, the frames are loud.
+   IDEA: each frame is a still from the video, played live (timer runs, stamp lands, flag waves).
+   PICTURE: the 9:16 Short beside the 16:9 YouTube frame, one row per screen.
+   COLOUR and TYPE: stage colours lead inside frames; titles rotate League Spartan, Fredoka, Poppins by level.
+   LAYOUT: sticky level bar, then screen rows; frames stack on phones. */
+:root {
+  color-scheme: light; box-sizing: border-box;
+  --bg: #f3f5f9; --panel: #ffffff; --fg: #18202e; --muted: #5d6779; --line: #dde2ea; --accent: #2f6fe4;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --game: "Fredoka", "Baloo 2", "Segoe UI", system-ui, sans-serif;
+  --title: "League Spartan", "Segoe UI", system-ui, sans-serif; --tw: 900;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #10141c; --panel: #171d28; --fg: #e7ebf2; --muted: #9aa5b8; --line: #2a3242; --accent: #7aa6ff; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #10141c; --panel: #171d28; --fg: #e7ebf2; --muted: #9aa5b8; --line: #2a3242; --accent: #7aa6ff; color-scheme: dark }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--body); overflow-x: clip; }
+[hidden]:not([hidden=until-found i]) { display: none !important; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 60px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; }
+h1 { font: 700 1.9rem/1.15 var(--display); margin: 0; text-wrap: balance; }
+h2 { font: 700 1.15rem/1.3 var(--display); margin: 0; }
+p { margin: 0; }
+.lead { color: var(--muted); max-width: 70ch; }
+.bar { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 14px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.controls label.k { font-weight: 600; font-size: .85rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+select, button { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; min-height: 36px; }
+button { cursor: pointer; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stepper, .group { display: flex; gap: 6px; align-items: center; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: .8rem; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chip b { font-weight: 600; }
+.timing { display: grid; gap: 6px; }
+.tl { display: grid; grid-template-columns: 84px minmax(0, 1fr) 56px; gap: 10px; align-items: center; font-size: .82rem; }
+.tl .name { font-weight: 600; }
+.tl .tot { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.track { display: flex; height: 18px; border-radius: 5px; overflow: hidden; background: var(--bg); border: 1px solid var(--line); }
+.track span { display: block; height: 100%; font-size: .68rem; line-height: 18px; color: #fff; padding-left: 4px; white-space: nowrap; overflow: hidden; }
+.seg-intro { background: #7b61d1 } .seg-warm { background: #3aa37a } .seg-round { background: #2f6fe4 } .seg-end { background: #d9822b }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .78rem; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.screen-row { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 12px; }
+.screen-row header { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.screen-row header .when { color: var(--muted); font-size: .85rem; }
+.notes { color: var(--muted); font-size: .88rem; max-width: 75ch; }
+.frames { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+.frame-box { display: grid; gap: 6px; min-width: 0; }
+.frame-box .cap { font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+.frame-box { flex: 0 1 auto; }
+.tall { width: 300px; max-width: 100%; aspect-ratio: 9 / 16; }
+.wide { width: 640px; max-width: 100%; aspect-ratio: 16 / 9; }
+.toggle { display: flex; align-items: center; gap: 6px; font-size: .85rem; }
+
+/* ---------- the video frame (all sizes in cqw so both formats scale) ---------- */
+.v { position: relative; overflow: hidden; border-radius: 10px; container-type: inline-size; font-family: var(--game); color: #fff; box-shadow: 0 6px 22px rgba(10, 20, 40, .18); max-width: 100%; --m: 1cqw; --bs: 16cqw; }
+.v.wide { --m: .56cqw; --bs: 8.6cqw; }
+.v.font-ls { --title: "League Spartan", "Segoe UI", system-ui, sans-serif; --game: "League Spartan", "Segoe UI", system-ui, sans-serif; --tw: 900; }
+.v.font-fr { --title: "Fredoka", "Segoe UI", system-ui, sans-serif; --game: "Fredoka", "Segoe UI", system-ui, sans-serif; --tw: 700; }
+.v.font-po { --title: "Poppins", "Segoe UI", system-ui, sans-serif; --game: "Poppins", "Segoe UI", system-ui, sans-serif; --tw: 800; }
+.v .bgfx { position: absolute; inset: 0; overflow: hidden; }
+.v .layer { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqw; padding: 6cqw; text-align: center; }
+.wide .layer { gap: 1.6cqw; padding: 3cqw 5cqw; }
+
+/* looks: one background + colour set for the whole series */
+.v.look-cc { background: radial-gradient(circle at 50% 40%, #6c34d6, #3d168a 48%, #1b1035); --hi: #ffc93c; --ink: #1b1035; }
+.v.look-sky { background: linear-gradient(#1e8fe8, #58bdfb 50%, #b5e9ff); --hi: #ffd23f; --ink: #0b3a66; }
+.v.look-chalk { background: radial-gradient(ellipse at 50% 42%, #3a6e57, #26503f 58%, #1b3b2e); --hi: #ffe066; --ink: #0f2219; }
+.v.look-neon { background: linear-gradient(#07041a, #170a3f 55%, #3b0d5e); --hi: #ffe14d; --ink: #07041a; }
+.v.look-sunset { background: radial-gradient(circle at 50% 38%, #ffb35e, #ff5f6d 56%, #c2185b); --hi: #fff06a; --ink: #5a1030; }
+.v.look-sea { background: radial-gradient(circle at 50% 38%, #46dccd, #0e9aa7 56%, #05606e); --hi: #ffd84d; --ink: #053a40; }
+.waves { position: absolute; left: 0; bottom: 0; width: 200%; height: 16%; }
+.v.look-globe { background: radial-gradient(circle at 50% 40%, #2468c4, #0f3b80 55%, #072250); --hi: #ffc93c; --ink: #06204a; }
+
+/* Chaos Creators: sunburst, confetti, question marks */
+.rays { position: absolute; left: 50%; top: 40%; width: 260cqw; aspect-ratio: 1; margin: -130cqw 0 0 -130cqw; border-radius: 50%; background: repeating-conic-gradient(var(--ray, #ffffff21) 0 6deg, transparent 6deg 15deg); -webkit-mask: radial-gradient(circle, #000 6%, transparent 48%); mask: radial-gradient(circle, #000 6%, transparent 48%); }
+.look-cc .rays { --ray: #ffc93c2e; }
+.wide .rays { top: 50%; }
+.spot { position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, var(--glow, #ffffff3d), transparent 42%); }
+.look-cc .spot { --glow: #b98cff55; }
+.mk { position: absolute; font-family: var(--title); font-weight: var(--tw); color: #fff; opacity: .14; line-height: 1; transform: rotate(var(--r)); }
+.cf { position: absolute; border-radius: calc(var(--m) * .4); transform: rotate(var(--r)); opacity: .85; }
+.vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 55%, #00000059); }
+
+/* Sky adventure: sun, clouds, hills, paper plane */
+.sun { position: absolute; right: -10%; top: -7%; width: calc(var(--m) * 46); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fffbd0 26%, #ffd23f 40%, #ffd23f55 52%, transparent 68%); }
+.cloud { position: absolute; width: calc(var(--m) * var(--s) * 3); height: calc(var(--m) * var(--s)); background: #fff; border-radius: 99px; opacity: .92; }
+.cloud::before, .cloud::after { content: ""; position: absolute; background: #fff; border-radius: 50%; aspect-ratio: 1; }
+.cloud::before { width: 42%; left: 14%; bottom: 35%; }
+.cloud::after { width: 34%; left: 46%; bottom: 25%; }
+.hill { position: absolute; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+.hill.a { left: -25%; width: 95%; height: 15%; bottom: 0; background: #67cf5f; }
+.hill.b { right: -30%; width: 105%; height: 11%; bottom: 0; background: #43b04f; }
+.plane { position: absolute; left: 8%; top: 30%; width: calc(var(--m) * 9); color: #fff; transform: rotate(-12deg); }
+.sky-trail { position: absolute; inset: 0; width: 100%; height: 100%; color: #fff; opacity: .7; }
+
+/* Chalkboard facts: chalk dust, doodles, wooden frame */
+.dust { position: absolute; inset: 0; background: radial-gradient(ellipse 30% 14% at 22% 30%, #ffffff12, transparent), radial-gradient(ellipse 34% 10% at 78% 70%, #ffffff10, transparent), radial-gradient(#ffffff14 calc(var(--m) * .22), transparent calc(var(--m) * .3)) 0 0 / calc(var(--m) * 2.3) calc(var(--m) * 2.9), radial-gradient(#ffffff0e calc(var(--m) * .16), transparent calc(var(--m) * .22)) calc(var(--m) * 1) calc(var(--m) * 1.4) / calc(var(--m) * 3.1) calc(var(--m) * 2.2); }
+.doodle { position: absolute; color: #fff; opacity: .22; }
+.wood { position: absolute; inset: 0; border: calc(var(--m) * 2.6) solid #9a6130; box-shadow: inset 0 0 0 calc(var(--m) * .7) #6b3f18, inset 0 calc(var(--m) * 1.5) calc(var(--m) * 3) #0006; border-radius: 10px; }
+
+/* Neon arcade: stars, striped sun, glowing grid floor */
+.stars { position: absolute; inset: 0 0 40% 0; background: radial-gradient(#fff calc(var(--m) * .2), transparent calc(var(--m) * .3)) 0 0 / calc(var(--m) * 9) calc(var(--m) * 7), radial-gradient(#fff9 calc(var(--m) * .15), transparent calc(var(--m) * .25)) calc(var(--m) * 4) calc(var(--m) * 3) / calc(var(--m) * 13) calc(var(--m) * 11); opacity: .6; }
+.nsun { position: absolute; left: 50%; top: 66%; width: calc(var(--m) * 64); aspect-ratio: 1; transform: translate(-50%, -62%); border-radius: 50%; background: linear-gradient(#ffe14d, #ff7a3d 45%, #ff3dcb 75%); -webkit-mask: linear-gradient(#000 52%, transparent 52% 56%, #000 56% 63%, transparent 63% 67%, #000 67% 73%, transparent 73% 78%, #000 78% 83%, transparent 83%); mask: linear-gradient(#000 52%, transparent 52% 56%, #000 56% 63%, transparent 63% 67%, #000 67% 73%, transparent 73% 78%, #000 78% 83%, transparent 83%); opacity: .5; filter: drop-shadow(0 0 calc(var(--m) * 4) #ff3dcb); }
+.floorwrap { position: absolute; left: 0; right: 0; top: 66%; bottom: 0; perspective: calc(var(--m) * 40); overflow: hidden; border-top: calc(var(--m) * .4) solid #ff3dcbaa; box-shadow: 0 0 calc(var(--m) * 4) #ff3dcb; }
+.floor { position: absolute; left: -100%; right: -100%; top: 0; height: 300%; transform-origin: top; transform: rotateX(68deg); background: repeating-linear-gradient(90deg, #ff3dcb99 0 calc(var(--m) * .35), transparent calc(var(--m) * .35) calc(var(--m) * 9)), repeating-linear-gradient(#00f0ff88 0 calc(var(--m) * .35), transparent calc(var(--m) * .35) calc(var(--m) * 9)); background-color: #1a0838; }
+
+/* Around the world: dotted map, globes, flight path */
+.dotmap { position: absolute; inset: 0; background: radial-gradient(#ffffff2e .32cqw, transparent .38cqw) 0 0 / 3.6cqw 3.6cqw; -webkit-mask: radial-gradient(ellipse at 50% 45%, #000 20%, transparent 75%); mask: radial-gradient(ellipse at 50% 45%, #000 20%, transparent 75%); }
+.wide .dotmap { background-size: 2cqw 2cqw; background-image: radial-gradient(#ffffff2e .18cqw, transparent .22cqw); }
+.globe { position: absolute; width: 95%; aspect-ratio: 1; right: -38%; bottom: -12%; color: #ffc93c; opacity: .28; }
+.wide .globe { width: 52%; right: -14%; bottom: -30%; }
+.globe2 { position: absolute; width: 50%; aspect-ratio: 1; left: -22%; top: 14%; color: #fff; opacity: .12; }
+.wide .globe2 { width: 30%; left: -9%; top: -12%; }
+.fpath { position: absolute; inset: 0; width: 100%; height: 100%; color: #fff; opacity: .35; }
+
+/* constant stickers: die-cut look, draggable */
+.stks { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.stk { position: absolute; pointer-events: auto; cursor: grab; touch-action: none; line-height: 0; }
+.stk svg { width: 100%; height: auto; display: block; filter: drop-shadow(calc(var(--m) * .55) 0 0 #fff) drop-shadow(calc(var(--m) * -.55) 0 0 #fff) drop-shadow(0 calc(var(--m) * .55) 0 #fff) drop-shadow(0 calc(var(--m) * -.55) 0 #fff) drop-shadow(0 calc(var(--m) * 1) calc(var(--m) * .7) #0006); }
+.stk.dragging { cursor: grabbing; animation: none !important; z-index: 5; }
+.stk.dragging svg { transform: scale(1.08) rotate(-4deg); }
+.nostk .stks { display: none; }
+.stk .land, .stk .needle, .stk .mpin { transform-box: view-box; }
+.stk .needle { transform-origin: 50px 50px; }
+.stk.dragging svg, .stk.dragging * { animation-play-state: paused !important; }
+
+/* look picker */
+.looks { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 12px; }
+.looks p { color: var(--muted); font-size: .88rem; }
+.lookgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+.lookcard { display: grid; gap: 8px; align-content: start; text-align: left; padding: 8px; border-radius: 12px; background: var(--bg); border: 2px solid transparent; }
+.lookcard[aria-pressed="true"] { border-color: var(--accent); }
+.lookcard .v { width: 100%; box-shadow: none; }
+.lookcard b { font: 600 .95rem/1.2 var(--display); display: block; }
+.lookcard small { color: var(--muted); font-size: .8rem; line-height: 1.35; display: block; }
+
+/* titles: chunky outlined lettering */
+.out { font-family: var(--title); font-weight: var(--tw); letter-spacing: .01em; -webkit-text-stroke: var(--sw) var(--ink); paint-order: stroke fill; text-shadow: 0 calc(var(--sw) * 1.3) 0 var(--ink); }
+.big { --sw: 1.5cqw; font-size: 10.5cqw; line-height: 1; color: var(--hi); }
+.wide .big { --sw: .8cqw; font-size: 6.4cqw; }
+.mid { --sw: 1.3cqw; font-size: 7cqw; line-height: 1.08; color: #fff; }
+.wide .mid { --sw: .65cqw; font-size: 3.6cqw; }
+.small { font: 600 3.8cqw/1.25 var(--game); opacity: .95; letter-spacing: .02em; }
+.wide .small { font-size: 1.9cqw; }
+.pillx { background: #fff; color: var(--ink); border-radius: 99px; padding: 1.2cqw 4.4cqw; font: var(--tw) 4.4cqw/1.1 var(--title); letter-spacing: .03em; box-shadow: 0 .8cqw 0 var(--ink); }
+.wide .pillx { font-size: 2.2cqw; padding: .6cqw 2.2cqw; box-shadow: 0 .4cqw 0 var(--ink); }
+
+/* level badge: gold coin with spinning burst and a ribbon */
+.badge { position: absolute; top: calc(var(--bs) * .22); left: calc(var(--bs) * .22); width: var(--bs); aspect-ratio: 1; z-index: 3; }
+.badge .burst { position: absolute; inset: -32%; border-radius: 50%; background: repeating-conic-gradient(#ffffffa8 0 9deg, transparent 9deg 22deg); -webkit-mask: radial-gradient(circle, #000 38%, transparent 70%); mask: radial-gradient(circle, #000 38%, transparent 70%); }
+.badge .coin { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 34% 28%, #fff7b0, var(--hi) 48%, color-mix(in srgb, var(--hi), #a05a00 45%)); border: calc(var(--bs) * .06) solid #fff; box-shadow: 0 0 0 calc(var(--bs) * .04) var(--ink), 0 calc(var(--bs) * .07) 0 calc(var(--bs) * .04) #0005; display: grid; place-items: center; }
+.badge .coin::after { content: ""; position: absolute; inset: -20%; background: linear-gradient(115deg, transparent 38%, #ffffffb0 48%, transparent 58%); transform: translateX(-120%); }
+.badge b { position: relative; --sw: calc(var(--bs) * .05); font: var(--tw) calc(var(--bs) * .56)/1 var(--title); color: #fff; margin-top: -6%; }
+.badge .lvl { position: absolute; left: 50%; bottom: calc(var(--bs) * -.16); transform: translateX(-50%); background: var(--ink); color: #fff; border: calc(var(--bs) * .03) solid #fff; border-radius: 99px; padding: calc(var(--bs) * .05) calc(var(--bs) * .14); font: var(--tw) calc(var(--bs) * .17)/1 var(--title); letter-spacing: .08em; white-space: nowrap; }
+
+/* route across the five stages */
+.route { display: flex; align-items: center; width: 86%; }
+.route i { flex: 1; height: .7cqw; background: repeating-linear-gradient(90deg, #fff 0 1.5cqw, transparent 1.5cqw 3cqw); }
+.route s { text-decoration: none; width: 6cqw; height: 6cqw; border-radius: 50%; background: #ffffff40; border: .6cqw solid #fff; display: grid; place-items: center; font: var(--tw) 3cqw/1 var(--title); }
+.route s.on { background: var(--hi); color: var(--ink); transform: scale(1.35); box-shadow: 0 0 0 .8cqw #ffffff55; }
+.route s.done { background: #fff; color: var(--ink); }
+.wide .route { width: 60%; } .wide .route s { width: 3cqw; height: 3cqw; font-size: 1.5cqw; border-width: .3cqw; } .wide .route i { height: .35cqw; }
+
+/* how to play */
+.steps { display: grid; gap: 2.5cqw; width: 100%; }
+.step { display: flex; align-items: center; gap: 3cqw; background: #ffffff2b; border: .4cqw solid #ffffff55; border-radius: 3cqw; padding: 2.6cqw 3.4cqw; text-align: left; font: 600 4.6cqw/1.2 var(--game); }
+.step .ic { width: 10cqw; aspect-ratio: 1; border-radius: 50%; background: var(--hi); color: var(--ink); display: grid; place-items: center; font-size: 5cqw; flex: none; box-shadow: 0 .6cqw 0 var(--ink); }
+.step.later { opacity: .35; }
+.wide .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 88%; gap: 1.6cqw; }
+.wide .step { flex-direction: column; text-align: center; font-size: 2.1cqw; padding: 1.8cqw; gap: 1.2cqw; border-radius: 1.6cqw; border-width: .2cqw; }
+.wide .step .ic { width: 6cqw; font-size: 3cqw; box-shadow: 0 .3cqw 0 var(--ink); }
+
+/* flags */
+.flag { position: relative; box-sizing: border-box; aspect-ratio: 3 / 2; border: .5cqw solid #fff; border-radius: .6cqw; box-shadow: 0 .6cqw 1.6cqw #0005; overflow: hidden; }
+.wide .flag { border-width: .28cqw; }
+.flag .num { position: absolute; left: 0; bottom: 0; background: #000c; color: #fff; font: 700 max(1.1cqw, calc(var(--w, 20cqw) * .11))/1 var(--game); padding: .35em .5em .3em; border-top-right-radius: .5em; }
+.memo-flag { width: 88%; }
+.wide .memo-flag { width: 50%; }
+.memo-flag::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 0 15%, #ffffff40 28%, transparent 40% 58%, #00000030 72%, transparent 85%); background-size: 220% 100%; }
+.dots { display: flex; gap: 1.6cqw; } .dots i { width: 2.6cqw; height: 2.6cqw; border-radius: 50%; background: #ffffff55; } .dots i.on { background: var(--hi); box-shadow: 0 0 0 .5cqw #ffffff55; }
+.wide .dots { gap: .9cqw; } .wide .dots i { width: 1.3cqw; height: 1.3cqw; }
+
+/* find / reveal layout: heading on top, big grid in the middle, timer along the bottom */
+.v .layer.find { justify-content: space-between; gap: 2.4cqw; padding: 5cqw 4cqw 30cqw; }
+.wide .layer.find { gap: 1.2cqw; padding: 2.2cqw 4cqw 2cqw; }
+.ask { --sw: 1.3cqw; font-size: 6.6cqw; line-height: 1.05; color: #fff; align-self: stretch; padding-left: calc(var(--bs) * 1.25); min-height: calc(var(--bs) * .9); display: grid; place-items: center; }
+.ask em { font-style: normal; color: var(--hi); }
+.wide .ask { --sw: .65cqw; font-size: 3.6cqw; padding-left: 0; min-height: 0; }
+.gridzone { flex: 1; min-height: 0; display: grid; place-items: center; width: 100%; }
+.grid { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: var(--g); width: var(--gw); }
+.grid .flag { width: var(--w); }
+.grid .flag.dim { filter: brightness(.35) saturate(.6); }
+.grid .flag.found { transform: scale(1.12); z-index: 2; border-color: #5ef08a; box-shadow: 0 0 0 .6cqw #5ef08a99, 0 0 3cqw #5ef08a; }
+.grid .flag .tag { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); background: #16a34a; color: #fff; font: 700 max(1cqw, calc(var(--w) * .1))/1.2 var(--game); padding: .15em .5em; border-radius: .4em .4em 0 0; white-space: nowrap; }
+.tbar { display: flex; align-items: center; gap: 2.4cqw; width: 100%; }
+.tnum { flex: none; width: 12cqw; aspect-ratio: 1; border-radius: 50%; background: var(--ink); border: .7cqw solid #fff; display: grid; place-items: center; font: var(--tw) 6cqw/1 var(--title); color: #fff; font-variant-numeric: tabular-nums; }
+.ttrack { flex: 1; height: 5cqw; border-radius: 99px; background: #00000040; border: .6cqw solid #fff; overflow: hidden; }
+.ttrack i { display: block; height: 100%; width: 60%; border-radius: 99px; background: linear-gradient(var(--hi), color-mix(in srgb, var(--hi), #000 18%)); transition: width .25s linear; }
+.tbar.low .ttrack i { background: linear-gradient(#ff6b6b, #e11d48); }
+.tbar.low .tnum { background: #e11d48; }
+.wide .tbar { width: 78%; gap: 1.2cqw; }
+.wide .tnum { width: 5.4cqw; border-width: .35cqw; font-size: 2.8cqw; }
+.wide .ttrack { height: 2.2cqw; border-width: .3cqw; }
+/* Shorts: keep every element out of the right-hand button strip and the bottom caption area */
+.v.tall .layer, .v.tall .layer.find { padding: 5cqw 17cqw 45cqw 4cqw; }
+.tall .memo-flag { width: 94%; }
+.look-sky .band:not(.top), .look-sky .step, .look-chalk .band:not(.top), .look-chalk .step { background: color-mix(in srgb, var(--ink) 62%, transparent); }
+.tall .bands, .tall .steps { width: 100%; }
+.tall .stampbox { width: 44cqw; }
+.hint { font: var(--tw) 4.6cqw/1 var(--title); background: #fff; color: var(--ink); border-radius: 99px; padding: 1.4cqw 4cqw; box-shadow: 0 .8cqw 0 var(--ink); }
+.wide .hint { font-size: 2.1cqw; padding: .6cqw 2cqw; box-shadow: 0 .4cqw 0 var(--ink); }
+
+/* score: passport stamp + score cards */
+.stampbox { position: relative; width: 48cqw; aspect-ratio: 1; }
+.wide .stampbox { width: 20cqw; }
+.stamp { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--hi); transform: rotate(-14deg); filter: drop-shadow(0 .8cqw 0 #0004); }
+.stamp text { font-family: var(--title); font-weight: var(--tw); }
+.stamp .s-red { fill: #e23a3a; } .stamp .s-redline { fill: none; stroke: #e23a3a; }
+.stamp .s-cream { fill: #fff4d8; } .stamp .s-disc { fill: var(--hi); stroke: #e23a3a; }
+.stamp .s-ink { fill: #5a3a00; } .stamp .s-land { fill: #8a5800; opacity: .28; }
+.stamp .s-num { fill: #fff; stroke: #7a4a00; stroke-width: 5; paint-order: stroke fill; }
+.stamp .s-shine { transform-box: view-box; transform: translateX(-40px); }
+.stamp .s-spark { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.stamp .s-green { fill: #16a34a; stroke: #fff; } .stamp .s-white { fill: #fff; }
+.ink { position: absolute; inset: 8%; border-radius: 50%; border: 1cqw solid #ffd54a; box-shadow: 0 0 2cqw #ffd54a; opacity: 0; }
+.bands { display: grid; gap: 1.8cqw; width: 88%; }
+.band { display: flex; justify-content: space-between; align-items: center; gap: 2cqw; background: #ffffff26; border: .4cqw solid #ffffff55; border-radius: 2.4cqw; padding: 1.8cqw 3.2cqw; font: 600 4cqw/1.1 var(--game); }
+.band .st { color: var(--hi); letter-spacing: .1em; margin-right: 1.4cqw; }
+.band .sc { font: var(--tw) 4.6cqw/1 var(--title); white-space: nowrap; }
+.band.top { background: var(--hi); color: var(--ink); border-color: #fff; box-shadow: 0 .8cqw 0 var(--ink); font-family: var(--title); font-weight: var(--tw); font-size: 4.6cqw; }
+.band.top .st { color: var(--ink); }
+.wide .bands { width: auto; min-width: 36cqw; gap: .9cqw; }
+.wide .band { font-size: 1.9cqw; padding: .9cqw 1.6cqw; border-radius: 1.2cqw; border-width: .2cqw; gap: 1cqw; }
+.wide .band .sc, .wide .band.top { font-size: 2.2cqw; }
+.wide .band.top { box-shadow: 0 .4cqw 0 var(--ink); }
+.row2 { display: flex; align-items: center; gap: 5cqw; }
+
+/* stage 5 twins */
+.twins { display: flex; gap: 4cqw; width: 90%; }
+.twins > div { flex: 1; display: grid; gap: 1.5cqw; justify-items: center; font: var(--tw) 4.2cqw/1 var(--title); }
+.twins .flag { width: 100%; }
+.wide .twins { width: 60%; } .wide .twins > div { font-size: 2.1cqw; }
+.circle { position: absolute; width: 26%; aspect-ratio: 1; border: .6cqw solid #ffd166; border-radius: 50%; left: 6%; top: 8%; }
+
+/* Shorts button zones */
+.safe { position: absolute; pointer-events: none; background: repeating-linear-gradient(45deg, #ff2d5544 0 2cqw, transparent 2cqw 4cqw); border: .4cqw dashed #ff2d55; z-index: 6; display: none; }
+.safe.r { right: 0; top: 38%; width: 15%; bottom: 20%; border-right: 0; }
+.safe.b { left: 0; right: 0; bottom: 0; height: 20%; border-bottom: 0; }
+.safe-on .safe { display: block; }
+
+/* motion (frames play like the video) */
+@keyframes spin { to { transform: rotate(1turn) } }
+@keyframes goldshine { 0%, 22% { transform: translateX(-40px) } 42%, 100% { transform: translateX(300px) } }
+@keyframes twinkle { 0%, 100% { opacity: 0; scale: .3 } 40% { opacity: 1; scale: 1 } 60% { opacity: .9; scale: .9 } }
+@keyframes landspin { to { transform: translateX(-100px) } }
+@keyframes planefly { 0%, 100% { transform: translate(0, 0) rotate(0deg) } 20% { transform: translate(18%, -16%) rotate(-8deg) } 45% { transform: translate(34%, -6%) rotate(4deg) } 70% { transform: translate(14%, 12%) rotate(10deg) } 85% { transform: translate(-6%, 6%) rotate(2deg) } }
+@keyframes needle { 0%, 100% { transform: rotate(25deg) } 15% { transform: rotate(-20deg) } 30% { transform: rotate(48deg) } 45% { transform: rotate(8deg) } 60% { transform: rotate(32deg) } 75% { transform: rotate(20deg) } }
+@keyframes wobble { 0%, 100% { transform: rotate(0deg) } 15% { transform: rotate(-8deg) } 30% { transform: rotate(6deg) } 45% { transform: rotate(-2deg) } }
+@keyframes march { to { stroke-dashoffset: -14 } }
+@keyframes pinhop { 0%, 60%, 100% { transform: translateY(0) } 75% { transform: translateY(-6px) } 85% { transform: translateY(0) } 92% { transform: translateY(-2px) } }
+@keyframes slide { to { transform: translateX(-50%) } }
+@keyframes drift { to { translate: calc(var(--m) * 10) 0 } }
+@keyframes fly { 0%, 100% { translate: 0 0 } 50% { translate: calc(var(--m) * 4) calc(var(--m) * -3) } }
+@keyframes run { to { background-position: 0 calc(var(--m) * 9) } }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-6deg) } 50% { transform: translateY(-4%) rotate(4deg) } }
+@keyframes shine { 0%, 55% { transform: translateX(-120%) } 80%, 100% { transform: translateX(120%) } }
+@keyframes floaty { 0%, 100% { translate: 0 0 } 50% { translate: 0 -6% } }
+@keyframes flutter { 0%, 100% { transform: perspective(80cqw) rotateY(-10deg) skewY(-1.5deg) } 50% { transform: perspective(80cqw) rotateY(8deg) skewY(1.5deg) } }
+@keyframes wave { from { background-position: 120% 0 } to { background-position: -100% 0 } }
+@keyframes slam { 0% { transform: scale(2.6) rotate(-40deg); opacity: 0 } 10% { transform: scale(.88) rotate(-12deg); opacity: 1 } 14% { transform: scale(1.06) rotate(-15deg) } 18%, 100% { transform: scale(1) rotate(-14deg); opacity: 1 } }
+@keyframes inkring { 0%, 9% { opacity: 0; transform: scale(.8) } 11% { opacity: .9; transform: scale(1) } 30%, 100% { opacity: 0; transform: scale(1.5) } }
+@keyframes bandin { 0% { opacity: 0; transform: translateX(40%) } 8% { opacity: 1; transform: translateX(-3%) } 11%, 90% { opacity: 1; transform: none } 100% { opacity: 0; transform: none } }
+@keyframes pop { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.06) } }
+@media (prefers-reduced-motion: no-preference) {
+  .rays { animation: spin 50s linear infinite; }
+  .mk { animation: floaty 5s ease-in-out infinite; }
+  .mk:nth-child(odd) { animation-duration: 6.5s; animation-delay: -2s; }
+  .globe { animation: spin 90s linear infinite; }
+  .cloud { animation: drift 14s ease-in-out infinite alternate; }
+  .cloud:nth-of-type(2n) { animation-duration: 19s; animation-direction: alternate-reverse; }
+  .plane { animation: fly 6s ease-in-out infinite; }
+  .floor { animation: run 1.2s linear infinite; }
+  .waves { animation: slide 7s linear infinite; }
+  .cf { animation: floaty 4s ease-in-out infinite; }
+  .stk { animation: floaty 4.5s ease-in-out infinite; }
+  .stk[data-id="plane"] { animation: none; }
+  .stk[data-id="plane"] svg { animation: planefly 7s ease-in-out infinite; }
+  .stk .land { animation: landspin 14s linear infinite; }
+  .stk[data-id="globe"] .land { animation-duration: 18s; }
+  .stk .needle { animation: needle 5s ease-in-out infinite; }
+  .stk[data-id="compass"] { animation: wobble 5s ease-in-out infinite; }
+  .stk .mroute { animation: march 1.4s linear infinite; }
+  .stk .mpin { animation: pinhop 2s ease-in-out infinite; }
+  .stk:nth-child(2) { animation-delay: -1.2s; animation-duration: 5.2s; } .stk:nth-child(3) { animation-delay: -2.4s; } .stk:nth-child(4) { animation-delay: -.6s; animation-duration: 3.8s; } .stk:nth-child(5) { animation-delay: -3s; }
+  .cf:nth-of-type(3n) { animation-duration: 5.5s; animation-delay: -1.5s; }
+  .badge { animation: bob 3s ease-in-out infinite; }
+  .badge .burst { animation: spin 9s linear infinite; }
+  .badge .coin::after { animation: shine 3.2s ease-in-out infinite; }
+  .memo-flag { animation: flutter 2.2s ease-in-out infinite; }
+  .memo-flag::after { animation: wave 1.6s linear infinite; }
+  .stamp { animation: slam 4.5s cubic-bezier(.3, 1.4, .5, 1) infinite; }
+  .ink { animation: inkring 4.5s ease-out infinite; }
+  .stamp .s-shine { animation: goldshine 4.5s ease-in-out infinite; }
+  .stamp .s-spark { animation: twinkle 2.2s ease-in-out infinite; }
+  .band { animation: bandin 4.5s ease-out infinite backwards; }
+  .band:nth-child(1) { animation-delay: .5s } .band:nth-child(2) { animation-delay: .7s } .band:nth-child(3) { animation-delay: .9s }
+  .grid .flag.found { transition: transform .3s; animation: pop 1.4s ease-in-out infinite; }
+  .ask em, .big { display: inline-block; }
+  #screens .v { transition: transform .15s; }
+}
+#screens .v { cursor: zoom-in; }
+#screens .v:hover { transform: translateY(-2px); }
+
+/* lightbox */
+.lb { position: fixed; inset: 0; z-index: 50; background: rgba(6, 10, 18, .9); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: max(14px, env(safe-area-inset-top, 0px)) 14px max(14px, env(safe-area-inset-bottom, 0px)); }
+.lb-stage { display: flex; align-items: center; justify-content: center; min-height: 0; flex: 1; width: 100%; cursor: zoom-out; }
+.lb .v { cursor: default; box-shadow: 0 10px 40px rgba(0, 0, 0, .5); }
+.lb .v.tall { width: min(92vw, calc((100vh - 120px) * 9 / 16)); }
+.lb .v.wide { width: min(94vw, calc((100vh - 120px) * 16 / 9)); }
+.lb-bar { display: flex; align-items: center; gap: 10px; color: #e7ebf2; font-size: .9rem; flex-wrap: wrap; justify-content: center; }
+.lb-bar button { background: #ffffff1a; color: #fff; border-color: #ffffff33; min-width: 44px; min-height: 44px; font-size: 1rem; }
+.lb-cap { text-align: center; max-width: 60ch; }
+@media (max-width: 640px) { .tl { grid-template-columns: 70px minmax(0, 1fr) 48px; } h1 { font-size: 1.5rem; } }
+</style></head><body>
+
+<div class="wrap">
+  <div>
+    <h1>Flag Flash: Short and YouTube wireframes</h1>
+    <p class="lead">Pick a level to see its screens. On every Short frame, text, flags, numbers and the timer stay clear of the Shorts buttons and caption area. The frames play like the video: the timer counts down, the flag waves and the stamp lands. Drag the earth, globe, map, plane and compass stickers to wherever you like: the new spot applies to every Short (or every YouTube frame) at once and is remembered. Click any frame to see it large (arrow keys move between frames, Esc closes). Flags here are placeholders; the video uses the real flag pictures.</p>
+  </div>
+
+  <section class="bar" aria-label="Level">
+    <div class="controls">
+      <label class="k" for="lv">Level</label>
+      <div class="stepper">
+        <button id="prev" aria-label="Previous level">◀</button>
+        <select id="lv"></select>
+        <button id="next" aria-label="Next level">▶</button>
+      </div>
+      <div class="group"><label class="k" for="bgs">Look</label>
+        <select id="bgs"></select></div>
+      <span class="toggle"><input type="checkbox" id="stkOn" checked><label for="stkOn">Stickers</label></span>
+      <button id="stkReset" type="button">Reset sticker spots</button>
+      <span class="toggle"><input type="checkbox" id="safe"><label for="safe">Show the Shorts button zones</label></span>
+    </div>
+    <div class="facts" id="facts"></div>
+    <div class="timing" id="timing"></div>
+    <div class="legend"><span><i class="seg-intro"></i>Intro</span><span><i class="seg-warm"></i>Warm-up round</span><span><i class="seg-round"></i>Level round</span><span><i class="seg-end"></i>Ending</span><span>Times are estimates from the last three Flag Flash videos.</span></div>
+  </section>
+
+  <section class="looks" aria-label="Looks">
+    <h2>Theme per stage</h2>
+    <p>Each stage gets its own background and colours, matched to its name, so viewers feel the journey change. Click a stage to jump to its first level.</p>
+    <div class="lookgrid" id="stagelooks"></div>
+    <h2 style="margin-top:8px">Or one look for every level</h2>
+    <p>Shown on this level's Find screen. Click one to use it everywhere; click a stage above to go back to a theme per stage.</p>
+    <div class="lookgrid" id="looks"></div>
+  </section>
+
+  <div id="screens" style="display:grid;gap:18px"></div>
+</div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Enlarged frame">
+  <div class="lb-stage" id="lbStage"></div>
+  <div class="lb-bar">
+    <button id="lbPrev" aria-label="Previous frame">◀</button>
+    <span class="lb-cap" id="lbCap"></span>
+    <button id="lbNext" aria-label="Next frame">▶</button>
+    <button id="lbClose" aria-label="Close">✕ Close</button>
+  </div>
+</div>
+
+<script>
+{
+const LEVELS = [[1,1,"First Flight",2,1,5,3,20,"famous","World favourites",0],[2,1,"Pick Both",2,2,5,3,20,"famous","Football nations",1],[3,1,"Bigger Sky",2,2,10,3,20,"famous","Flags with stars",1],[4,1,"Crew of Five",5,2,10,3,20,"famous","Famous Europe",1],[5,1,"Busy Airport",5,2,20,3,20,"famous","Famous Asia",1],[6,2,"Quick Blink",2,2,10,1,20,"famous","Red and white flags",1],[7,2,"Flash Five",5,2,10,1,20,"famous","Circles and suns",6],[8,2,"Rush Hour",5,2,20,1,20,"famous","Three stripes",6],[9,2,"Full House",5,5,10,1,20,"famous","The Americas",6],[10,2,"Jet Stream Master",5,5,20,1,20,"famous","Mix of famous flags (stage final)",6],[11,3,"Set Sail",5,2,10,3,20,"well-known","Island nations",6],[12,3,"Safari Route",5,2,20,3,20,"well-known","Africa",11],[13,3,"Animal Island",5,5,20,3,20,"well-known","Animals and birds on flags",11],[14,3,"Ten Ports",10,2,20,3,20,"well-known","Middle East and Central Asia",11],[15,3,"Captain's Challenge",10,5,20,3,20,"well-known","Mix of well-known flags (stage final)",11],[16,4,"Turbo Start",5,2,20,1,20,"well-known","Flags with crosses",11],[17,4,"Neon Moon",5,5,20,1,20,"well-known","Crescent moons",16],[18,4,"Ten in a Blink",10,2,20,1,20,"well-known","Eastern Europe",16],[19,4,"Big Grid Blitz",10,5,30,1,20,"well-known","Latin America and Caribbean",16],[20,4,"Speed Demon",10,5,30,1,15,"well-known","Mix of well-known flags (stage final)",16],[21,5,"Mirror Mirror",5,2,20,3,20,"matching","Striped twins",16],[22,5,"Copycats",5,5,20,1,20,"matching","Tricolour twins",21],[23,5,"Double Vision",10,2,30,1,20,"matching","Stars, suns and crosses twins",21],[24,5,"Spot the Twin",10,5,30,1,20,"matching","Same colours, different countries",21],[25,5,"Flag Flash Legend",10,5,30,1,15,"matching","Every twin (series final)",21]]
+  .map(([n, stage, name, show, find, grid, fs, ss, type, theme, warm]) => ({ n, stage, name, show, find, grid, fs, ss, type, theme, warm }));
+const FONTS = [{ id: "ls", name: "League Spartan" }, { id: "fr", name: "Fredoka" }, { id: "po", name: "Poppins" }];
+const fontFor = (L) => FONTS[(L.n - 1) % 3];
+// continent shapes for the passport stamp (100 x 100 box)
+const CONT = {
+  AFRICA: "M38 8C48 4 62 8 70 16C76 22 86 26 90 34C92 40 84 44 80 50C76 58 74 66 68 74C62 82 58 92 52 94C46 96 44 86 42 78C40 70 34 62 34 54C34 48 28 44 22 42C14 40 10 32 14 24C18 16 28 12 38 8ZM84 70C88 68 90 74 87 80C84 82 82 76 84 70Z",
+  ASIA: "M6 30C16 18 34 14 50 12C66 8 84 10 94 20C98 28 92 36 84 38C78 46 80 56 72 62C66 66 60 60 56 66C52 74 46 80 42 72C38 64 32 64 26 60C16 56 8 48 6 30ZM40 62C46 64 50 72 44 84C40 78 36 70 40 62ZM93 40C97 42 97 48 93 53C90 49 90 44 93 40ZM66 74C72 72 76 76 72 80C68 82 64 78 66 74Z",
+  EUROPE: "M22 62C20 52 26 44 34 42C36 32 44 24 54 20C60 12 70 10 76 16C82 22 78 30 84 36C90 42 88 52 80 56C72 60 66 56 60 62C56 68 60 76 54 82C48 86 44 78 40 74C34 78 26 74 22 62ZM50 20C52 10 60 4 66 8C62 14 58 18 56 24ZM12 36C16 30 22 32 20 40C18 46 12 44 12 36Z",
+  "NORTH AMERICA": "M10 22C20 12 34 10 46 12C56 8 66 4 76 8C86 12 92 22 86 30C80 36 72 36 68 44C64 52 58 58 52 64C48 70 46 78 50 86C44 84 38 76 34 68C30 60 22 56 18 48C14 42 6 34 10 22ZM80 4C88 2 94 6 90 12C84 12 80 10 80 4Z",
+  "SOUTH AMERICA": "M30 6C42 2 56 6 66 14C76 20 84 28 82 38C80 48 70 54 64 62C58 70 54 80 48 90C46 94 42 96 42 90C40 80 42 70 38 60C34 50 26 42 24 32C22 22 22 10 30 6Z",
+  AUSTRALIA: "M14 40C20 30 32 26 42 30C48 22 56 20 62 26C66 32 72 28 78 32C88 38 92 50 88 62C84 74 72 80 60 78C52 76 46 70 38 72C28 74 18 70 14 60C10 52 10 46 14 40ZM66 86C70 84 74 88 70 92C66 92 64 88 66 86Z",
+};
+// levels whose theme is a region get that continent; the rest get one picked from the level number
+const THEME_CONT = { 4: "EUROPE", 5: "ASIA", 9: "NORTH AMERICA", 12: "AFRICA", 14: "ASIA", 18: "EUROPE", 19: "SOUTH AMERICA" };
+const contFor = (L) => THEME_CONT[L.n] || Object.keys(CONT)[(L.n * 5 + 3) % 6];
+const STAGES = { 1: "Take-off", 2: "Jet Stream", 3: "Open Seas", 4: "Turbo City", 5: "Mirror Maze" };
+const TYPE = { famous: "Famous flags", "well-known": "Well-known flags", matching: "Look-alike flags" };
+const WORD = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// timing model, fitted to the three Flag Flash videos made so far (96 s, 237 s, 373 s)
+const roundSec = (L) => 13.5 + L.show * L.fs + L.ss + 1.9 * L.find;
+const BANNER = 2.5;
+function plans(L) {
+  const W = L.warm ? LEVELS[L.warm - 1] : null;
+  const shortSegs = [["intro", 9, "Quick intro"], ["round", roundSec(L), "Level " + L.n], ["end", 6, "End"]];
+  const ytSegs = [["intro", 21, "Intro"]];
+  if (W) ytSegs.push(["warm", roundSec(W) + BANNER, "Warm-up (Lv " + W.n + ")"]);
+  ytSegs.push(["round", roundSec(L) + BANNER, "Round " + (W ? 2 : 1)], ["round", roundSec(L) + BANNER, "Round " + (W ? 3 : 2)], ["end", 12, "Ending"]);
+  return { short: shortSegs, yt: ytSegs };
+}
+const fmt = (s) => (s >= 60 ? Math.floor(s / 60) + ":" + String(Math.round(s % 60)).padStart(2, "0") : Math.round(s) + " s");
+
+// placeholder flags: simple stripe patterns, the same for the same number
+const COLS = ["#d62828", "#ffffff", "#1d4ed8", "#16a34a", "#facc15", "#111827", "#f97316", "#0ea5e9", "#7c2d12"];
+function flagBg(i) {
+  const a = COLS[i % 9], b = COLS[(i * 4 + 1) % 9], c = COLS[(i * 7 + 2) % 9];
+  const t = i % 5;
+  if (t === 0) return `linear-gradient(90deg, ${a} 33.3%, ${b} 0 66.6%, ${c} 0)`;
+  if (t === 1) return `linear-gradient(${a} 33.3%, ${b} 0 66.6%, ${c} 0)`;
+  if (t === 2) return `radial-gradient(circle at 50% 50%, ${c} 22%, transparent 23%), linear-gradient(${a} 50%, ${b} 0)`;
+  if (t === 3) return `linear-gradient(90deg, transparent 30%, ${c} 0 40%, transparent 0), linear-gradient(transparent 42%, ${c} 0 58%, transparent 0), ${a}`;
+  return `linear-gradient(135deg, ${a} 50%, ${b} 0)`;
+}
+const flag = (i, extra = "", inner = "", style = "") => `<div class="flag ${extra}" style="background:${flagBg(i)};${style}">${inner}</div>`;
+
+// fit the grid into the space between the heading and the timer: try every column count, keep the biggest tile
+const ZONE = { tall: { W: 79, H: 94, g: 2.2 }, wide: { W: 80, H: 39, g: 1.5 } };
+function fitGrid(n, tall) {
+  const { W, H, g } = ZONE[tall ? "tall" : "wide"];
+  let best = { w: 0, cols: 1 };
+  for (let c = 1; c <= n; c++) {
+    const r = Math.ceil(n / c);
+    const w = Math.min((W - (c - 1) * g) / c, ((H - (r - 1) * g) / r) * 1.5);
+    if (w > best.w) best = { w, cols: c };
+  }
+  const w = Math.floor(best.w * 10) / 10;
+  return { w, g, gw: best.cols * w + (best.cols - 1) * g + 0.2 };
+}
+function grid(L, tall, mode) {
+  const { w, g, gw } = fitGrid(L.grid, tall);
+  const hidden = new Set(Array.from({ length: L.find }, (_, k) => (k * 7 + 3) % L.grid));
+  let h = `<div class="grid" style="--w:${w}cqw;--g:${g}cqw;--gw:${gw}cqw">`;
+  for (let i = 0; i < L.grid; i++) {
+    const found = mode === "reveal" && hidden.has(i), dim = mode === "reveal" && !found;
+    h += flag(i + 11, found ? "found" : dim ? "dim" : "", `<span class="num">${i + 1}</span>${found ? `<span class="tag">${i + 1} · COUNTRY</span>` : ""}`);
+  }
+  return `<div class="gridzone">${h}</div></div>`;
+}
+function route(L) {
+  let h = '<div class="route">';
+  for (let s = 1; s <= 5; s++) {
+    h += `<s class="${s === L.stage ? "on" : s < L.stage ? "done" : ""}">${s}</s>`;
+    if (s < 5) h += "<i></i>";
+  }
+  return h + "</div>";
+}
+const badge = (L) => `<div class="badge"><i class="burst"></i><div class="coin"><b class="out">${L.n}</b></div><span class="lvl">LEVEL</span></div>`;
+const safe = (tall) => (tall ? '<div class="safe r"></div><div class="safe b"></div>' : "");
+
+// backgrounds
+const MARKS = [[7, 24, 12, -16, "?"], [84, 13, 15, 14, "?"], [10, 70, 13, 10, "?"], [88, 58, 10, -22, "?"], [48, 4, 7, 0, "★"], [74, 88, 12, -8, "?"], [24, 46, 6, 18, "★"], [80, 36, 6, 0, "★"], [30, 92, 8, 12, "★"], [62, 22, 5, -10, "!"]];
+const GLOBE = `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="50" cy="50" r="48"/><ellipse cx="50" cy="50" rx="18" ry="48"/><ellipse cx="50" cy="50" rx="35" ry="48"/><path d="M50 2v96M2 50h96M8 26h84M8 74h84"/></svg>`;
+const PATH = `<svg class="fpath" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="1.6 1.6" vector-effect="non-scaling-stroke"><path d="M-5 88 C 20 60, 30 95, 55 70 S 85 30, 105 18" vector-effect="non-scaling-stroke"/></svg>`;
+const CONF = [[6, 12, 3, 1.2, 20, "#ffc93c"], [90, 8, 2.6, 1, -30, "#2ec4f1"], [14, 40, 2.2, 2.2, 45, "#7be04a"], [93, 34, 3, 1.1, 60, "#ff5da2"], [4, 62, 2.8, 1, -15, "#2ec4f1"], [95, 74, 2.4, 2.4, 30, "#ffc93c"], [20, 88, 3, 1.1, 75, "#ff5da2"], [70, 94, 2.2, 2.2, 10, "#7be04a"], [40, 6, 2.4, 1, -50, "#7be04a"], [62, 4, 2, 2, 20, "#ff5da2"], [82, 52, 2.6, 1, 15, "#ffc93c"], [10, 80, 2, 2, 35, "#ffc93c"]];
+const mk = (list) => list.map(([x, y, sz, r, c]) => `<span class="mk" style="left:${x}%;top:${y}%;font-size:calc(var(--m) * ${sz});--r:${r}deg">${c}</span>`).join("");
+const DOODLE = {
+  flag: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 37V4"/><path d="M9 5c6-3 10 3 16 0s8-2 10 0v14c-2-2-4-3-10 0s-10-3-16 0"/></svg>`,
+  star: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20 4l4.6 10 10.9 1.2-8.1 7.4 2.3 10.8L20 27.9l-9.7 5.5 2.3-10.8-8.1-7.4L15.4 14z"/></svg>`,
+  arrow: `<svg viewBox="0 0 60 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24C16 4 36 4 52 14"/><path d="M44 8l8 6-9 4"/></svg>`,
+  plane: `<svg viewBox="0 0 24 24"><path d="M2 11 22 3 15 21 11 13Z" fill="#fff"/><path d="M11 13 22 3" stroke="#0b3a66" stroke-width="1"/></svg>`,
+};
+const LOOKS = [
+  { id: "cc", name: "Chaos Creators", about: "Your channel's yellow on deep purple, with a sunburst and confetti." },
+  { id: "sky", name: "Sky adventure", about: "Bright cartoon sky, sun, clouds and hills, with a paper plane. Light and friendly." },
+  { id: "chalk", name: "Chalkboard facts", about: "Green board in a wooden frame with chalk doodles, like a classroom facts video." },
+  { id: "neon", name: "Neon arcade", about: "Dark game-show look: striped sunset and a glowing grid floor." },
+  { id: "globe", name: "Around the world", about: "Ocean blue with gold, a dotted map and a turning globe." },
+  { id: "sunset", name: "Sunset burst", about: "Orange and pink sunburst with confetti." },
+  { id: "sea", name: "Open sea", about: "Teal sea with rolling waves and a globe." },
+];
+const STAGE_LOOK = { 1: "sky", 2: "sunset", 3: "sea", 4: "neon", 5: "cc" };
+const STAGE_WHY = { 1: "Take-off flies through the sky", 2: "Jet Stream races into the sunset", 3: "Open Seas sails the ocean", 4: "Turbo City lights up neon", 5: "Mirror Maze ends in the channel's own purple and gold" };
+const lookName = (id) => (LOOKS.find((k) => k.id === id) || {}).name;
+function bgfx(look) {
+  if (look === "sky") return `<div class="bgfx"><i class="sun"></i><i class="cloud" style="--s:7;left:6%;top:14%"></i><i class="cloud" style="--s:5;left:62%;top:32%"></i><i class="cloud" style="--s:6;left:-6%;top:56%"></i><i class="cloud" style="--s:4.5;left:70%;top:72%"></i><svg class="sky-trail" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-dasharray="1.5 1.5" vector-effect="non-scaling-stroke"><path d="M-4 40 C 4 36, 6 34, 10 33" vector-effect="non-scaling-stroke"/></svg><div class="plane">${DOODLE.plane}</div><i class="hill a"></i><i class="hill b"></i></div>`;
+  if (look === "chalk") return `<div class="bgfx"><i class="dust"></i><div class="doodle" style="left:6%;top:20%;width:calc(var(--m) * 12)">${DOODLE.flag}</div><div class="doodle" style="right:6%;top:9%;width:calc(var(--m) * 9)">${DOODLE.star}</div><div class="doodle" style="right:4%;bottom:10%;width:calc(var(--m) * 18)">${GLOBE}</div><div class="doodle" style="left:5%;bottom:14%;width:calc(var(--m) * 16)">${DOODLE.arrow}</div>${mk([[86, 42, 11, 12, "?"], [8, 52, 9, -10, "?"]])}<i class="wood"></i></div>`;
+  if (look === "neon") return `<div class="bgfx"><i class="stars"></i><i class="nsun"></i><div class="floorwrap"><i class="floor"></i></div><i class="vig"></i></div>`;
+  if (look === "sea") return `<div class="bgfx"><div class="dotmap"></div><div class="globe">${GLOBE}</div><i class="spot"></i><svg class="waves" viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M0 8 Q 6.25 3 12.5 8 T 25 8 T 37.5 8 T 50 8 T 62.5 8 T 75 8 T 87.5 8 T 100 8 T 112.5 8 T 125 8 T 137.5 8 T 150 8 T 162.5 8 T 175 8 T 187.5 8 T 200 8 V20 H0Z" fill="#ffffff26"/><path d="M0 13 Q 8 9 16 13 T 32 13 T 48 13 T 64 13 T 80 13 T 96 13 T 112 13 T 128 13 T 144 13 T 160 13 T 176 13 T 192 13 T 208 13 V20 H0Z" fill="#ffffff1c"/></svg><i class="vig"></i></div>`;
+  if (look === "globe") return `<div class="bgfx"><div class="dotmap"></div><div class="globe2">${GLOBE}</div><div class="globe">${GLOBE}</div>${PATH}<i class="spot"></i><i class="vig"></i></div>`;
+  return `<div class="bgfx"><i class="rays"></i><i class="spot"></i>${CONF.map(([x, y, w, h, r, c]) => `<i class="cf" style="left:${x}%;top:${y}%;width:calc(var(--m) * ${w});height:calc(var(--m) * ${h});--r:${r}deg;background:${c}"></i>`).join("")}${mk([[8, 24, 11, -16, "?"], [84, 16, 13, 14, "?"], [88, 60, 9, -22, "?"], [12, 70, 12, 10, "?"]])}<i class="vig"></i></div>`;
+}
+// constant stickers (same on every frame, every theme)
+const EARTH = `<defs><radialGradient id="ffEo" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#6cc3ff"/><stop offset=".6" stop-color="#1e7fe0"/><stop offset="1" stop-color="#0d4a9e"/></radialGradient><clipPath id="ffEc"><circle cx="50" cy="50" r="46"/></clipPath><radialGradient id="ffShade" cx=".38" cy=".35" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#001a40" stop-opacity=".45"/></radialGradient></defs><circle cx="50" cy="50" r="46" fill="url(#ffEo)"/><g clip-path="url(#ffEc)"><g class="land">${[0, 100].map((x) => `<g transform="translate(${x} 0)"><g fill="#4cc552"><path d="M30 20C38 18 44 24 40 32C37 38 30 36 30 44C30 50 38 54 36 62C34 70 28 76 26 84C22 78 22 68 20 60C18 52 14 46 16 38C18 30 22 22 30 20Z"/><path d="M58 26C66 22 76 26 74 34C72 40 64 38 66 46C68 54 76 56 72 66C68 74 62 80 58 74C54 66 56 58 52 52C48 46 50 30 58 26Z"/><path d="M78 20C86 18 96 26 94 34C90 32 84 30 78 28Z"/><path d="M72 80C80 78 86 82 82 88C76 90 70 86 72 80Z"/><path d="M4 70C10 66 14 72 10 78C6 80 2 76 4 70Z"/></g><path d="M14 40C22 36 30 40 38 36M58 60C66 58 72 62 80 58" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".55"/></g>`).join("")}</g><circle cx="50" cy="50" r="46" fill="url(#ffShade)"/></g><ellipse cx="33" cy="25" rx="13" ry="6" fill="#fff" opacity=".35" transform="rotate(-32 33 25)"/><circle cx="50" cy="50" r="46" fill="none" stroke="#0b3a66" stroke-width="3"/>`;
+const STK = {
+  earth: `<svg viewBox="0 0 100 100" aria-hidden="true">${EARTH}</svg>`,
+  globe: `<svg viewBox="0 0 100 120" aria-hidden="true"><g transform="translate(18 10) scale(.64)">${EARTH}</g><path d="M50 6A36 36 0 0 1 50 78" fill="none" stroke="#c98b2b" stroke-width="5"/><circle cx="50" cy="6" r="3.5" fill="#c98b2b"/><circle cx="50" cy="78" r="3.5" fill="#c98b2b"/><path d="M50 78V100" stroke="#8a5a1a" stroke-width="6"/><ellipse cx="50" cy="107" rx="25" ry="7" fill="#8a5a1a"/><ellipse cx="50" cy="103" rx="25" ry="6.5" fill="#d9a03a"/></svg>`,
+  map: `<svg viewBox="0 0 120 86" aria-hidden="true"><path d="M4 8L40 2L80 8L116 2V78L80 84L40 78L4 84Z" fill="#f6e7bd" stroke="#8a6a2a" stroke-width="2.4" stroke-linejoin="round"/><path d="M40 2L80 8V84L40 78Z" fill="#e8d49e"/><g fill="#7cc36a"><path d="M14 22C22 16 30 20 28 30C26 38 18 40 22 50C24 58 18 64 14 60C10 52 8 30 14 22Z"/><path d="M50 20C58 14 70 18 66 28C62 36 56 34 58 44C60 54 52 60 48 52C44 44 44 26 50 20Z"/><path d="M80 18C92 12 108 18 106 30C102 40 92 34 86 40C80 44 74 28 80 18Z"/><path d="M94 56C102 54 108 60 102 66C96 68 90 62 94 56Z"/></g><path class="mroute" d="M20 34C40 62 70 18 98 58" fill="none" stroke="#e53935" stroke-width="2.6" stroke-dasharray="4 3" stroke-linecap="round"/><circle cx="20" cy="34" r="3" fill="#e53935"/><g class="mpin"><path d="M98 60C91 52 91 43 98 43C105 43 105 52 98 60Z" fill="#e53935" stroke="#8b1a1a" stroke-width="1.4"/><circle cx="98" cy="49" r="2.4" fill="#fff"/></g></svg>`,
+  plane: `<svg viewBox="0 0 100 100" aria-hidden="true"><path transform="rotate(40 50 50)" d="M50 5C54 5 55 12 55 20V38L92 56V64L55 54V76L66 86V92L50 87L34 92V86L45 76V54L8 64V56L45 38V20C45 12 46 5 50 5Z" fill="#f5f7fb" stroke="#1b3a6b" stroke-width="3" stroke-linejoin="round"/></svg>`,
+  compass: `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#d9a03a" stroke="#8a5a1a" stroke-width="3"/><circle cx="50" cy="50" r="37" fill="#fff8e6"/><g stroke="#8a5a1a" stroke-width="2"><path d="M50 15v6M50 79v6M15 50h6M79 50h6"/></g><text x="50" y="11" text-anchor="middle" font-size="9" font-family="League Spartan, sans-serif" font-weight="900" fill="#fff">N</text><g class="needle" transform="rotate(25 50 50)"><path d="M50 18L57 50H43Z" fill="#e53935"/><path d="M50 82L57 50H43Z" fill="#90a4ae"/></g><circle cx="50" cy="50" r="5" fill="#8a5a1a"/></svg>`,
+};
+const STK_SIZE = { tall: { earth: 20, globe: 14, map: 25, plane: 12, compass: 12 }, wide: { earth: 8.5, globe: 7.6, map: 9, plane: 6.5, compass: 6 } };
+const STK_DEF = {
+  tall: { earth: [71, 75.5], globe: [83.5, 41], map: [5, 76.5], plane: [84.5, 60], compass: [44, 77.5] },
+  wide: { earth: [90.6, 62], globe: [1.2, 44], map: [0.8, 77], plane: [1.6, 27], compass: [92, 20] },
+};
+let STK_POS = JSON.parse(JSON.stringify(STK_DEF));
+try { const sp = JSON.parse(localStorage.getItem("ff-stk") || "null"); if (sp && sp.tall && sp.wide) STK_POS = { tall: { ...STK_DEF.tall, ...sp.tall }, wide: { ...STK_DEF.wide, ...sp.wide } }; } catch (e) {}
+try { if (!localStorage.getItem("ff-stk-v3")) { for (const id of ["earth", "map", "compass", "plane"]) STK_POS.tall[id] = STK_DEF.tall[id]; localStorage.setItem("ff-stk", JSON.stringify(STK_POS)); localStorage.setItem("ff-stk-v3", "1"); } } catch (e) {}
+const stickers = (tall) => {
+  const f = tall ? "tall" : "wide";
+  return `<div class="stks">${Object.keys(STK).map((id) => `<span class="stk" data-id="${id}" title="Drag to move" style="left:${STK_POS[f][id][0]}%;top:${STK_POS[f][id][1]}%;width:${STK_SIZE[f][id]}cqw">${STK[id]}</span>`).join("")}</div>`;
+};
+function applyStk() {
+  for (const el of document.querySelectorAll(".v .stk")) {
+    const f = el.closest(".v").classList.contains("tall") ? "tall" : "wide";
+    const [x, y] = STK_POS[f][el.dataset.id];
+    el.style.left = x + "%"; el.style.top = y + "%";
+  }
+}
+const BG = { look: "auto" };
+const lookFor = (L) => (BG.look === "auto" ? STAGE_LOOK[L.stage] : BG.look);
+const frame = (L, tall, inner, layerClass = "", look = lookFor(L)) =>
+  `<div class="v look-${look} font-${fontFor(L).id} st${L.stage} ${tall ? "tall" : "wide"}">${bgfx(look)}<div class="layer ${layerClass}">${inner}</div>${stickers(tall)}${badge(L)}${safe(tall)}</div>`;
+
+function timerBar(L) {
+  const left = Math.min(12, L.ss);
+  return `<div class="tbar" data-ss="${L.ss}"><span class="tnum">${left}</span><div class="ttrack"><i style="width:${(left / L.ss) * 100}%"></i></div></div>`;
+}
+
+function screens(L) {
+  const S = [];
+  const stepTxt = [
+    ["👀", `Watch ${L.show} flags`],
+    ["🔍", `Find ${L.find} in a grid of ${L.grid}`],
+    ["⏱️", `${L.ss} seconds to search`],
+  ];
+  // 1 intro
+  const intro = `<div class="pillx">FLAG FLASH</div><div class="small">STAGE ${L.stage} · ${STAGES[L.stage].toUpperCase()}</div><div class="big out">${L.name.toUpperCase()}</div>${route(L)}<div class="small">${L.theme}</div>`;
+  S.push({
+    title: "1 · Title and level", when: "Short: first 3 s · YouTube: first 5 s",
+    notes: `${BG.look === "auto" ? `This stage's theme is ${lookName(STAGE_LOOK[L.stage])}: ${STAGE_WHY[L.stage].toLowerCase()}.` : `The ${lookName(BG.look)} look is used for every level.`} The route shows how far the series has come. The level coin stays in the corner for the whole video, spinning its sunburst. The kid says the hook: “Hey everyone, ready for a challenge?”`,
+    tall: frame(L, true, intro), wide: frame(L, false, intro),
+  });
+  // 2 how to play
+  const steps = (lit) => `<div class="mid out">HOW TO PLAY</div><div class="steps">${stepTxt.map((s, i) => `<div class="step ${i >= lit ? "later" : ""}"><span class="ic">${s[0]}</span><span>${s[1]}</span></div>`).join("")}</div>`;
+  S.push({
+    title: "2 · How to play (steps appear one by one)", when: "Short: one card, 5 s · YouTube: three steps, 12 s",
+    notes: "Each step pops in as the kid says it, like slides. The frame shows step 3 about to appear. On a Short all three steps come in quickly on one card to keep it short.",
+    tall: frame(L, true, steps(2)), wide: frame(L, false, steps(2)),
+  });
+  // 3 memorise
+  const memo = `<div class="mid out">REMEMBER THIS FLAG!</div>${flag(3, "memo-flag")}<div class="dots">${Array.from({ length: L.show }, (_, i) => `<i class="${i <= 1 ? "on" : ""}"></i>`).join("")}</div><div class="pillx">2 / ${L.show}</div>`;
+  S.push({
+    title: "3 · Remember the flags", when: `${L.show} × ${L.fs} s = ${L.show * L.fs} s`,
+    notes: "One flag at a time, filling most of the screen and waving. The dots show how many flags are left. A 3-2-1 countdown comes just before this.",
+    tall: frame(L, true, memo), wide: frame(L, false, memo),
+  });
+  // 4 search
+  const ask = `<div class="ask out"><span>FIND THE <em>${L.find}</em> FLAG${L.find > 1 ? "S" : ""}!</span></div>`;
+  S.push({
+    title: `4 · Find them (grid of ${L.grid})`, when: `${L.ss} s timer`,
+    notes: `The flags now fill the whole screen, and the timer runs along the bottom. On the Short everything (grid, numbers, timer) stays left of the like/comment buttons and above the caption area, so nothing gets covered; turn on “Show the Shorts button zones” to check. Numbers sit at each tile's bottom-left so viewers can comment “I found 4, 11 and 17”. The bar turns red for the last 5 seconds; “Ten seconds left!” plays when ten remain.`,
+    tall: frame(L, true, `${ask}${grid(L, true, "search")}${timerBar(L)}`, "find"),
+    wide: frame(L, false, `${ask}${grid(L, false, "search")}${timerBar(L)}`, "find"),
+  });
+  // 5 reveal
+  const rev = (tall) => `<div class="ask out"><span>LET'S SEE!</span></div>${grid(L, tall, "reveal")}<div class="hint">${L.find} hidden flag${L.find > 1 ? "s" : ""}</div>`;
+  S.push({
+    title: "5 · Reveal", when: `about ${Math.round(2.3 + L.find * 1.9)} s`,
+    notes: "The hidden flags pop out one by one in the same grid, with a chime and “Number 7: Japan!”. The other flags dim.",
+    tall: frame(L, true, rev(true), "find"), wide: frame(L, false, rev(false), "find"),
+  });
+  // 5b twin explainer (stage 5)
+  if (L.stage === 5) {
+    const tw = `<div class="mid out">SPOT THE DIFFERENCE</div><div class="twins"><div>${flag(1, "", '<span class="circle"></span>', "background:linear-gradient(90deg,#002b7f 33.3%,#fcd116 0 66.6%,#ce1126 0)")}CHAD</div><div>${flag(2, "", "", "background:linear-gradient(90deg,#002b7f 33.3%,#fcd116 0 66.6%,#ce1126 0);filter:saturate(1.15) brightness(1.12)")}ROMANIA</div></div><div class="small">Chad's blue is darker</div>`;
+    S.push({ title: "5b · Twin explainer (Mirror Maze only)", when: "about 5 s after the reveal", notes: "The look-alike pair side by side with the difference circled, so viewers learn something even when they miss.", tall: frame(L, true, tw), wide: frame(L, false, tw) });
+  }
+  // 6 score
+  const total = L.find;
+  const bands = [["★★★", "Flag Legend!", `${total}/${total}`, true], ["★★", "Great memory!", total > 2 ? `${Math.ceil(total * 0.6)}–${total - 1}` : `${Math.max(total - 1, 0)}`], ["★", "Nice try!", "1+"]].slice(0, total > 1 ? 3 : 2);
+  const bandHtml = `<div class="bands">${bands.map((b) => `<div class="band ${b[3] ? "top" : ""}"><span><span class="st">${b[0]}</span>${b[1]}</span><span class="sc">${b[2]}</span></div>`).join("")}</div>`;
+  const cont = contFor(L);
+  const stamp = `<div class="stampbox"><span class="ink"></span><svg class="stamp" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ffring" d="M100 100 m-76 0 a76 76 0 1 1 152 0 a76 76 0 1 1 -152 0"/><linearGradient id="ffGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7c4"/><stop offset=".22" stop-color="#ffd54a"/><stop offset=".48" stop-color="#d89a00"/><stop offset=".7" stop-color="#ffe27a"/><stop offset="1" stop-color="#b37400"/></linearGradient><linearGradient id="ffShineG" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="ffDisc"><circle cx="100" cy="100" r="62"/></clipPath></defs><circle cx="100" cy="100" r="96" class="s-red"/><circle cx="100" cy="100" r="91" fill="none" stroke="url(#ffGold)" stroke-width="4"/><circle cx="100" cy="100" r="88.5" class="s-cream"/><circle cx="100" cy="100" r="84.5" class="s-redline" stroke-width="1.6" stroke-dasharray="3 3"/><text font-size="14" letter-spacing="1" class="s-red"><textPath href="#ffring" textLength="470" lengthAdjust="spacing">FLAG FLASH ★ ${cont} ★ ${STAGES[L.stage].toUpperCase()} ★</textPath></text><circle cx="100" cy="100" r="64.5" fill="#e23a3a"/><circle cx="100" cy="100" r="62" fill="url(#ffGold)" stroke="#9a6200" stroke-width="2"/><circle cx="100" cy="100" r="55" fill="none" stroke="#fff3b0" stroke-width="1.4" opacity=".8"/><path class="s-land" transform="translate(56 50) scale(.88)" d="${CONT[cont]}"/><text x="100" y="80" text-anchor="middle" font-size="18" letter-spacing="2" class="s-ink">LEVEL</text><text x="100" y="128" text-anchor="middle" font-size="52" class="s-num">${L.n}</text><g clip-path="url(#ffDisc)"><g class="s-shine"><rect x="-70" y="20" width="34" height="160" fill="url(#ffShineG)" transform="skewX(-22)"/></g></g><g transform="rotate(-6 100 146)"><path d="M38 136H162L154 147L162 158H38L46 147Z" class="s-green" stroke-width="2.5" stroke-linejoin="round"/><text x="100" y="152.5" text-anchor="middle" font-size="15" letter-spacing="3" class="s-white">CLEARED</text></g>${[[30, 40, 1], [170, 52, .8], [164, 164, 1.1], [36, 160, .7]].map(([x, y, k], i) => `<path class="s-spark" style="animation-delay:${i * .45}s" transform="translate(${x} ${y}) scale(${k})" d="M0 -11C1.5 -3 3 -1.5 11 0C3 1.5 1.5 3 0 11C-1.5 3 -3 1.5 -11 0C-3 -1.5 -1.5 -3 0 -11Z" fill="#fff8d0"/>`).join("")}</svg></div>`;
+  const next = `<div class="pillx">NEXT: LEVEL ${Math.min(L.n + 1, 25)} · ${LEVELS[Math.min(L.n, 24)].name.toUpperCase()}</div>`;
+  S.push({
+    title: "6 · Score, stamp and next level", when: "Short: 6 s · YouTube: 12 s",
+    notes: `The passport stamp slams down with a thud and an ink ring. It has a red ring with a gold rim, a shining metallic gold centre with a glint that sweeps across and little sparkles, and a green “CLEARED” ribbon, and a continent in the middle: ${THEME_CONT[L.n] ? "this level's own region" : "it changes from level to level"} (${contFor(L).toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())}). Then the score cards slide in one by one: three stars for a perfect score, and every score gets a cheer. The pill teases the next level so viewers come back.`,
+    tall: frame(L, true, `${stamp}${bandHtml}${next}`),
+    wide: frame(L, false, `<div class="row2">${stamp}${bandHtml}</div>${next}`),
+  });
+  return S;
+}
+
+function timingRow(name, segs) {
+  const tot = segs.reduce((a, s) => a + s[1], 0);
+  return `<div class="tl"><span class="name">${name}</span><div class="track">${segs.map((s) => `<span class="seg-${s[0]}" style="width:${(s[1] / tot) * 100}%" title="${s[2]}: ${fmt(s[1])}">${s[2]}</span>`).join("")}</div><span class="tot">${fmt(tot)}</span></div>`;
+}
+
+const sel = document.getElementById("lv"), bgs = document.getElementById("bgs"), safeBox = document.getElementById("safe");
+sel.innerHTML = LEVELS.map((L) => `<option value="${L.n}">Level ${L.n} · ${L.name}</option>`).join("");
+bgs.innerHTML = `<option value="auto">Theme per stage</option>` + LOOKS.map((k) => `<option value="${k.id}">${k.name}</option>`).join("");
+const findFrame = (L, look) => frame(L, false, `<div class="ask out"><span>FIND THE <em>${L.find}</em> FLAG${L.find > 1 ? "S" : ""}!</span></div>${grid(L, false, "search")}${timerBar(L)}`, "find", look);
+document.getElementById("looks").addEventListener("click", (e) => { if (e.target.closest(".stk")) return; const c = e.target.closest(".lookcard"); if (c) { bgs.value = c.dataset.look; render(); } });
+document.getElementById("stagelooks").addEventListener("click", (e) => { if (e.target.closest(".stk")) return; const c = e.target.closest(".lookcard"); if (c) { bgs.value = "auto"; sel.value = c.dataset.level; render(); } });
+const titleFrame = (L, look) => frame(L, false, `<div class="pillx">FLAG FLASH</div><div class="small">STAGE ${L.stage} · ${STAGES[L.stage].toUpperCase()}</div><div class="big out">${L.name.toUpperCase()}</div>${route(L)}`, "", look);
+function render() {
+  const L = LEVELS[Number(sel.value) - 1];
+  BG.look = bgs.value;
+  document.getElementById("stagelooks").innerHTML = [1, 2, 3, 4, 5].map((st) => { const F = LEVELS.find((x) => x.stage === st); return `<button class="lookcard" data-level="${F.n}" aria-pressed="${BG.look === "auto" && L.stage === st}">${titleFrame(F, STAGE_LOOK[st])}<span><b>Stage ${st} · ${STAGES[st]}: ${lookName(STAGE_LOOK[st])}</b><small>${STAGE_WHY[st]}. Levels ${(st - 1) * 5 + 1}–${st * 5}.</small></span></button>`; }).join("");
+  document.getElementById("looks").innerHTML = LOOKS.map((k) => `<button class="lookcard" data-look="${k.id}" aria-pressed="${k.id === BG.look}">${findFrame(L, k.id)}<span><b>${k.name}</b><small>${k.about}</small></span></button>`).join("");
+  const p = plans(L);
+  document.getElementById("facts").innerHTML = [
+    `<b>Stage ${L.stage}</b> ${STAGES[L.stage]}`, `<b>${L.show}</b> shown`, `<b>${L.find}</b> to find`, `grid <b>${L.grid}</b>`,
+    `<b>${L.fs} s</b> per flag`, `<b>${L.ss} s</b> search`, TYPE[L.type], L.theme, L.warm ? `warm-up: Level ${L.warm}` : "no warm-up", `font: <b>${fontFor(L).name}</b>`,
+  ].map((t) => `<span class="chip">${t}</span>`).join("");
+  document.getElementById("timing").innerHTML = timingRow("Short", p.short) + timingRow("YouTube", p.yt);
+  document.getElementById("screens").innerHTML = screens(L).map((s) => `
+    <section class="screen-row"><header><h2>${s.title}</h2><span class="when">${s.when}</span></header>
+    <p class="notes">${s.notes}</p>
+    <div class="frames ${safeBox.checked ? "safe-on" : ""}">
+      <div class="frame-box"><span class="cap">Short · 9:16</span>${s.tall}</div>
+      <div class="frame-box"><span class="cap">YouTube · 16:9</span>${s.wide}</div>
+    </div></section>`).join("");
+  try { localStorage.setItem("ff-level", sel.value); localStorage.setItem("ff-bg", bgs.value); } catch (e) {}
+}
+try { const v = localStorage.getItem("ff-level"); if (v) sel.value = v; const b = localStorage.getItem("ff-bg"); if (b) bgs.value = b; } catch (e) {}
+if (!sel.value) sel.value = "7";
+if (bgs.value !== "auto" && !LOOKS.some((k) => k.id === bgs.value)) bgs.value = "auto";
+try { if (!localStorage.getItem("ff-v2")) { bgs.value = "auto"; localStorage.setItem("ff-v2", "1"); } } catch (e) {}
+sel.addEventListener("change", render);
+bgs.addEventListener("change", render);
+safeBox.addEventListener("change", render);
+const stkOn = document.getElementById("stkOn");
+try { if (localStorage.getItem("ff-stk-on") === "0") stkOn.checked = false; } catch (e) {}
+const setStkOn = () => { document.body.classList.toggle("nostk", !stkOn.checked); try { localStorage.setItem("ff-stk-on", stkOn.checked ? "1" : "0"); } catch (e) {} };
+stkOn.addEventListener("change", setStkOn); setStkOn();
+document.getElementById("stkReset").onclick = () => { STK_POS = JSON.parse(JSON.stringify(STK_DEF)); try { localStorage.removeItem("ff-stk"); } catch (e) {} applyStk(); };
+let drag = null;
+document.addEventListener("pointerdown", (e) => {
+  const st = e.target.closest(".stk"); if (!st) return;
+  const v = st.closest(".v"); const r = v.getBoundingClientRect(), sr = st.getBoundingClientRect();
+  e.preventDefault();
+  drag = { st, v, r, dx: e.clientX - sr.left, dy: e.clientY - sr.top, moved: false };
+  st.classList.add("dragging");
+  try { st.setPointerCapture(e.pointerId); } catch (err) {}
+});
+document.addEventListener("pointermove", (e) => {
+  if (!drag) return;
+  const { st, r, dx, dy } = drag;
+  const w = st.getBoundingClientRect().width / r.width * 100, h = st.getBoundingClientRect().height / r.height * 100;
+  drag.x = Math.round(Math.min(100 - w * .4, Math.max(-w * .6, (e.clientX - dx - r.left) / r.width * 100)) * 10) / 10;
+  drag.y = Math.round(Math.min(100 - h * .4, Math.max(-h * .6, (e.clientY - dy - r.top) / r.height * 100)) * 10) / 10;
+  st.style.left = drag.x + "%"; st.style.top = drag.y + "%"; drag.moved = true;
+});
+const endDrag = () => {
+  if (!drag) return;
+  drag.st.classList.remove("dragging");
+  if (drag.moved) {
+    const f = drag.v.classList.contains("tall") ? "tall" : "wide";
+    STK_POS[f][drag.st.dataset.id] = [drag.x, drag.y];
+    try { localStorage.setItem("ff-stk", JSON.stringify(STK_POS)); } catch (e) {}
+    applyStk();
+  }
+  drag = null;
+};
+document.addEventListener("pointerup", endDrag);
+document.addEventListener("pointercancel", endDrag);
+document.getElementById("prev").onclick = () => { sel.value = String(Math.max(1, Number(sel.value) - 1)); render(); };
+document.getElementById("next").onclick = () => { sel.value = String(Math.min(25, Number(sel.value) + 1)); render(); };
+render();
+
+// live timers: count down and loop, red for the last 5 seconds
+if (!reduce) {
+  const t0 = performance.now();
+  setInterval(() => {
+    const t = (performance.now() - t0) / 1000;
+    for (const bar of document.querySelectorAll(".tbar")) {
+      const ss = Number(bar.dataset.ss) || 20;
+      const left = ss - (t % (ss + 2));
+      const shown = Math.max(0, Math.ceil(left));
+      bar.querySelector(".tnum").textContent = shown;
+      bar.querySelector(".ttrack i").style.width = Math.max(0, (left / ss) * 100) + "%";
+      bar.classList.toggle("low", shown <= 5);
+    }
+  }, 250);
+}
+
+// lightbox: click a frame to see it large; the clone scales cleanly because sizes are in cqw
+const lb = document.getElementById("lb"), stage = document.getElementById("lbStage"), cap = document.getElementById("lbCap");
+let idx = -1, lastFocus = null;
+const all = () => Array.from(document.querySelectorAll("#screens .v"));
+const show = (i) => {
+  const list = all(); if (!list.length) return;
+  idx = (i + list.length) % list.length;
+  const src = list[idx];
+  stage.innerHTML = "";
+  stage.classList.toggle("safe-on", safeBox.checked);
+  stage.appendChild(src.cloneNode(true));
+  const row = src.closest(".screen-row"), box = src.closest(".frame-box");
+  cap.textContent = (row ? row.querySelector("h2").textContent : "") + " — " + (box ? box.querySelector(".cap").textContent : "") + "  (" + (idx + 1) + " / " + list.length + ")";
+};
+const open = (i) => { lastFocus = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = "hidden"; document.getElementById("lbClose").focus(); };
+const close = () => { lb.hidden = true; stage.innerHTML = ""; document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); };
+document.getElementById("screens").addEventListener("click", (e) => { if (e.target.closest(".stk")) return; const v = e.target.closest(".v"); if (v) open(all().indexOf(v)); });
+stage.addEventListener("click", (e) => { if (e.target === stage) close(); });
+lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
+document.getElementById("lbClose").onclick = close;
+document.getElementById("lbPrev").onclick = () => show(idx - 1);
+document.getElementById("lbNext").onclick = () => show(idx + 1);
+document.addEventListener("keydown", (e) => {
+  if (lb.hidden) return;
+  if (e.key === "Escape") close();
+  else if (e.key === "ArrowLeft") show(idx - 1);
+  else if (e.key === "ArrowRight") show(idx + 1);
+});
+}
+</script>
+</body></html>

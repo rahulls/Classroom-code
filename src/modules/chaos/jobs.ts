@@ -96,6 +96,8 @@ export type JobSpec = {
   kind?: "quiz" | "facts" | "flags";
   /** Flag Memory Challenge: the level and sizes (the flags of each round are in rounds.json) */
   flags?: { level: FlagLevel; show: number; find: number; grid: number; flag_seconds: number; search_seconds: number };
+  /** A Flag Flash series video (flags-series.ts): its level, stage, theme and stamp continent */
+  series?: { level: number; name: string; stage: number; stage_name: string; theme: string; continent: string; next_name: string | null; ask?: string[] };
   /** Facts videos: who read the facts */
   narration?: "ai" | "record";
   title: string;
@@ -410,6 +412,9 @@ export function createFlagsJob(input: {
   settings: JobSettings;
   userId: string;
   youtube?: Partial<YoutubeMeta>;
+  series?: JobSpec["series"];
+  /** The look-alike groups (the engine's Mirror Maze twin explainer) */
+  lookalikes?: string[][];
 }): JobView {
   const id = `${Date.now().toString(36)}${randomBytes(4).toString("hex")}`;
   const dir = jobDir(id);
@@ -424,11 +429,12 @@ export function createFlagsJob(input: {
     questions: input.rounds.length,
     settings: input.settings,
     flags: { level: input.level, show: o.show, find: o.find, grid: o.grid, flag_seconds: o.flagSeconds, search_seconds: o.searchSeconds },
+    ...(input.series ? { series: input.series } : {}),
     createdAt: new Date().toISOString(),
     createdBy: input.userId,
     exportName: exportName(input.title, input.format, new Date()),
   };
-  const engineSpec = { format: input.format, settings: input.settings, models_dir: path.join(CHAOS_HOME, "models"), export_dir: VIDEO_FOLDER, export_name: spec.exportName };
+  const engineSpec = { format: input.format, settings: input.settings, models_dir: path.join(CHAOS_HOME, "models"), export_dir: VIDEO_FOLDER, export_name: spec.exportName, lookalikes: input.lookalikes };
   if (input.youtube && (input.youtube.title || input.youtube.description || input.youtube.tags?.length || input.youtube.category)) saveYoutubeMeta(id, input.youtube);
   // job.json first: the engine reads it as soon as it starts (then again with its pid)
   fs.writeFileSync(path.join(dir, "job.json"), JSON.stringify({ ...spec, ...engineSpec }, null, 1), "utf8");

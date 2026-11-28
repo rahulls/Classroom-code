@@ -232,6 +232,8 @@ export type UploadMeta = {
   useThumbnail: boolean;
   /** YouTube category id (Education when not given) */
   categoryId?: string;
+  /** Scheduled publishing (ISO time): uploaded private, YouTube makes it public then (Flag Flash series) */
+  publishAt?: string;
 };
 
 export type UploadState = {
@@ -425,7 +427,13 @@ export async function uploadVideoFile(file: string, thumb: string | null, meta: 
           defaultLanguage: "en",
           defaultAudioLanguage: "en",
         },
-        status: { privacyStatus: meta.privacy, selfDeclaredMadeForKids: meta.madeForKids, embeddable: true, license: "youtube" },
+        status: {
+          privacyStatus: meta.publishAt ? "private" : meta.privacy,
+          ...(meta.publishAt ? { publishAt: meta.publishAt } : {}),
+          selfDeclaredMadeForKids: meta.madeForKids,
+          embeddable: true,
+          license: "youtube",
+        },
       }),
     });
     if (!init.ok) throw new UserError(await apiError(init, "video"));
