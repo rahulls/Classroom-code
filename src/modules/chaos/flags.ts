@@ -39,31 +39,31 @@ const MEDIUM_MORE = (
   "ve ec bo py uy cr pa do ht bs tt hn gt sv ni td md ad ml gn id ye ly sd zw zm ao mz na bw cy mt ge am az by al mk ba me ne pw lr cg cd"
 ).split(" ");
 
-/** Look-alike flags (hard level): each group's flags are easily confused. */
-export const LOOKALIKES: string[][] = [
-  ["td", "ro", "ad", "md"],
-  ["id", "mc", "pl"],
-  ["ie", "ci", "it", "mx"],
-  ["nl", "lu", "py", "hr"],
-  ["au", "nz"],
-  ["sn", "ml", "gn", "cm"],
-  ["no", "is", "dk", "fi", "se"],
-  ["ve", "co", "ec"],
-  ["sk", "si", "ru", "rs"],
-  ["be", "de"],
-  ["in", "ne"],
-  ["jp", "bd", "pw"],
-  ["hn", "ni", "sv", "gt", "ar"],
-  ["qa", "bh"],
-  ["kw", "ae", "jo", "ps", "sd"],
-  ["lt", "bo", "gh"],
-  ["at", "lv", "lb"],
-  ["ye", "eg", "sy", "iq"],
-  ["tr", "tn"],
-  ["cn", "vn"],
-  ["us", "lr", "my"],
+/**
+ * Twin flags: the pairs Rahul approved as easily confused (src/Chaos creators/flags/twin-pairs.csv,
+ * Twin = yes; 29 Nov 2026). The CSV is the one source: the server re-reads it for every series video
+ * (flags-series.ts readTwinPairs) and the engine reads it for the twin alert. This copy is the
+ * studio page's default; refresh it when the CSV changes.
+ */
+export const TWIN_PAIRS: [string, string][] = [
+  ["td", "ro"], ["td", "ad"], ["ro", "ad"], ["ro", "md"], ["ad", "md"], ["id", "mc"], ["id", "pl"], ["mc", "pl"],
+  ["ie", "ci"], ["ie", "it"], ["it", "mx"], ["nl", "lu"], ["nl", "py"], ["py", "hr"], ["au", "nz"], ["sn", "ml"],
+  ["sn", "gn"], ["ml", "gn"], ["no", "dk"], ["co", "ec"], ["sk", "ru"], ["be", "de"], ["in", "ne"], ["ni", "sv"],
+  ["kw", "ae"], ["jo", "ps"], ["jo", "sd"], ["ps", "sd"], ["at", "lv"], ["ye", "eg"], ["ye", "iq"], ["eg", "iq"],
+  ["tr", "tn"], ["us", "lr"], ["us", "my"], ["lr", "my"],
 ];
-const GROUP_OF = new Map(LOOKALIKES.flatMap((g, i) => g.map((c) => [c, i] as const)));
+/** Each flag's twins. */
+export type Twins = Map<string, string[]>;
+export function twinMap(pairs: [string, string][]): Twins {
+  const m: Twins = new Map();
+  for (const [a, b] of pairs) {
+    if (a === b) continue;
+    if (!m.get(a)?.includes(b)) m.set(a, [...(m.get(a) ?? []), b]);
+    if (!m.get(b)?.includes(a)) m.set(b, [...(m.get(b) ?? []), a]);
+  }
+  return m;
+}
+const DEFAULT_TWINS = twinMap(TWIN_PAIRS);
 
 const known = (codes: string[]) => codes.filter((c) => c in COUNTRIES);
 export const FLAG_POOLS: Record<FlagLevel, string[]> = {
@@ -93,37 +93,38 @@ const shuffle = <T,>(list: T[], r: () => number) => {
 };
 
 /**
- * One round's flags. Easy: no two flags of a look-alike group anywhere. Medium: a few look-alikes of
- * the shown flags among the decoys. Hard: shown flags come mostly from look-alike groups and every
- * shown flag's twin is in the grid (a twin of a flag that is NOT hidden is the nastiest decoy).
+ * One round's flags. Two twins are never both shown. Easy: no twin of a shown flag in the grid.
+ * Medium: a few twins of the shown flags among the decoys. Hard: most shown flags have a twin, and
+ * every shown flag's twin is in the grid (a twin of a flag that is NOT hidden is the nastiest decoy).
+ * Twins = Rahul's approved pairs (`more.twins`, else TWIN_PAIRS).
  */
 export function pickRound(
   level: FlagLevel,
   seed: number,
   opt: FlagOptions = FLAG_DEFAULTS,
   avoid: Set<string> = new Set(),
-  more: { theme?: string[]; seen?: Set<string> } = {},
+  more: { theme?: string[]; seen?: Set<string>; twins?: Twins; reserve?: Set<string> } = {},
 ): FlagRound {
   const r = rng(seed);
+  const T = more.twins ?? DEFAULT_TWINS;
+  const isTwin = (a: string, b: string) => T.get(a)?.includes(b) ?? false;
+  // flags kept out of the video completely (the closing question's pair)
+  const reserve = more.reserve ?? new Set<string>();
+  if (reserve.size) avoid = new Set([...avoid, ...reserve]);
   // a level's theme flags come first; then the rest of the level's flags; never one in `avoid`
   const theme = (more.theme ?? []).filter((c) => c in COUNTRIES && !avoid.has(c));
   const pool = [...shuffle(theme, r), ...shuffle(FLAG_POOLS[level].filter((c) => !avoid.has(c) && !theme.includes(c)), r)];
   const show: string[] = [];
-  const usedGroups = new Set<number>();
-  const canShow = (c: string) => !show.includes(c) && (GROUP_OF.get(c) === undefined || !usedGroups.has(GROUP_OF.get(c)!));
-  const take = (c: string) => {
-    show.push(c);
-    const g = GROUP_OF.get(c);
-    if (g !== undefined) usedGroups.add(g);
-  };
+  const canShow = (c: string) => !show.includes(c) && !show.some((s) => isTwin(s, c));
+  const take = (c: string) => show.push(c);
   if (level === "hard") {
-    // about 7 of 10 from different look-alike groups
-    // themed: the theme's own twins first
-    const groups = theme.length ? [...shuffle(LOOKALIKES.filter((g) => g.some((x) => theme.includes(x))), r), ...shuffle(LOOKALIKES.filter((g) => !g.some((x) => theme.includes(x))), r)] : shuffle(LOOKALIKES, r);
-    for (const g of groups) {
+    // about 7 of 10 flags that have a twin (the theme's own first), no two of them twins
+    const hasTwin = (c: string) => c in COUNTRIES && !avoid.has(c) && (T.get(c) ?? []).some((x) => x in COUNTRIES);
+    const withTwin = [...T.keys()].filter(hasTwin);
+    const order = [...shuffle(withTwin.filter((c) => theme.includes(c)), r), ...shuffle(withTwin.filter((c) => !theme.includes(c)), r)];
+    for (const c of order) {
       if (show.length >= Math.ceil(opt.show * 0.7)) break;
-      const c = shuffle(g.filter((x) => x in COUNTRIES && !avoid.has(x) && (!theme.length || theme.includes(x) || !g.some((y) => theme.includes(y)))), r)[0];
-      if (c) take(c);
+      if (canShow(c)) take(c);
     }
   }
   for (const c of pool) {
@@ -135,21 +136,21 @@ export function pickRound(
   const grid = [...find];
   const inGrid = new Set(grid);
   const add = (c: string) => {
-    if (grid.length < opt.grid && !inGrid.has(c) && !shownSet.has(c) && c in COUNTRIES) {
+    if (grid.length < opt.grid && !inGrid.has(c) && !shownSet.has(c) && !reserve.has(c) && c in COUNTRIES) {
       grid.push(c);
       inGrid.add(c);
     }
   };
-  const twins = (c: string) => (GROUP_OF.get(c) === undefined ? [] : shuffle(LOOKALIKES[GROUP_OF.get(c)!]!.filter((x) => x !== c), r));
+  const twins = (c: string) => shuffle(T.get(c) ?? [], r);
   if (level === "hard") {
     const notHidden = show.filter((c) => !find.includes(c));
     for (const c of [...notHidden, ...find]) twins(c).slice(0, 1).forEach(add);
   } else if (level === "medium") {
     for (const c of shuffle(show, r).slice(0, 3)) twins(c).slice(0, 1).forEach(add);
   }
-  // Easy: decoys never share a look-alike group with a shown flag. A flag shown in an earlier round
-  // of the video is a decoy only when nothing else is left (viewers would think they saw it here).
-  const okDecoy = (c: string) => level !== "easy" || GROUP_OF.get(c) === undefined || !show.some((s) => GROUP_OF.get(s) === GROUP_OF.get(c));
+  // Easy: no decoy is a twin of a shown flag. A flag shown in an earlier round of the video is a
+  // decoy only when nothing else is left (viewers would think they saw it here).
+  const okDecoy = (c: string) => level !== "easy" || !show.some((s) => isTwin(s, c));
   const seen = more.seen ?? new Set<string>();
   const decoys = shuffle(FLAG_POOLS[level === "hard" ? "medium" : level], r).filter(okDecoy);
   for (const c of decoys) if (!seen.has(c)) add(c);
@@ -212,7 +213,7 @@ export const levelOptions = (L: SeriesLevel): FlagOptions => ({ show: L.show, fi
  * first round), the rest at the level itself. No flag is shown twice in the video while the pool
  * lasts; the level's theme flags are used first; flags shown earlier stay out of later grids.
  */
-export function pickSeriesRounds(L: SeriesLevel, warm: SeriesLevel | null, rounds: number, seed: number): FlagRound[] {
+export function pickSeriesRounds(L: SeriesLevel, warm: SeriesLevel | null, rounds: number, seed: number, twins?: Twins, reserve?: Set<string>): FlagRound[] {
   const out: FlagRound[] = [];
   const shown = new Set<string>();
   for (let i = 0; i < rounds; i++) {
@@ -221,7 +222,7 @@ export function pickSeriesRounds(L: SeriesLevel, warm: SeriesLevel | null, round
     const opt = levelOptions(lv);
     // the pool ran out: let earlier flags come back rather than fail
     const avoid = FLAG_POOLS[pool].filter((c) => !shown.has(c)).length >= opt.show + 2 ? new Set(shown) : new Set<string>();
-    const rd = pickRound(pool, seed + i * 7919, opt, avoid, { theme: lv.themeCodes, seen: shown });
+    const rd = pickRound(pool, seed + i * 7919, opt, avoid, { theme: lv.themeCodes, seen: shown, twins, reserve });
     rd.show.forEach((c) => shown.add(c));
     out.push(lv === L ? rd : { ...rd, flagSeconds: lv.flagSeconds, searchSeconds: lv.searchSeconds, warmup: lv.n });
   }

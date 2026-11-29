@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { parseCsvRows, KID_VOICE_PACK } from "./csv";
-import { COUNTRIES, FLAG_POOLS, LOOKALIKES, SERIES_ROUNDS, TYPE_POOL, levelOptions, pickSeriesRounds, FLAG_GAME_NAME, type FlagRound, type SeriesLevel } from "./flags";
+import { COUNTRIES, FLAG_POOLS, TWIN_PAIRS, SERIES_ROUNDS, TYPE_POOL, levelOptions, pickSeriesRounds, twinMap, FLAG_GAME_NAME, type FlagRound, type SeriesLevel } from "./flags";
 import { addFlagsLog } from "./flags-log";
 import { CHAOS_ASSETS, createFlagsJob, getJob, isRunning, jobDir, listJobs, thumbPath, videoPath } from "./jobs";
 import type { VideoFormat } from "./csv";
@@ -21,6 +21,7 @@ import { canvaThumbnailForJob } from "./canva-jobs";
 const FLAGS = path.join(CHAOS_ASSETS, "flags");
 const LEVELS_FILE = path.join(FLAGS, "levels.csv");
 const STATE_FILE = path.join(FLAGS, "series.json");
+const TWINS_FILE = path.join(FLAGS, "twin-pairs.csv");
 const KID_DIR = path.join(CHAOS_ASSETS, "sounds", KID_VOICE_PACK, "7_flags");
 const HOUR = 3600_000;
 const IST = 5.5 * HOUR;
@@ -49,6 +50,22 @@ export function readLevels(): SeriesLevel[] {
       title: col(r, "Title"),
     };
   });
+}
+
+/** Rahul's approved twin pairs (twin-pairs.csv, Twin = yes): the only twins the game uses (29 Nov). */
+export function readTwinPairs(): [string, string][] {
+  try {
+    const rows = parseCsvRows(fs.readFileSync(TWINS_FILE, "utf8").replace(/^﻿/, "")).filter((r) => r.some((c) => c.trim()));
+    const head = rows[0]!.map((h) => h.trim().toLowerCase());
+    const at = (r: string[], name: string) => (r[head.indexOf(name)] ?? "").trim().toLowerCase();
+    return rows
+      .slice(1)
+      .filter((r) => ["yes", "y"].includes(at(r, "twin")))
+      .map((r) => [at(r, "code 1"), at(r, "code 2")] as [string, string])
+      .filter(([a, b]) => a in COUNTRIES && b in COUNTRIES && a !== b);
+  } catch {
+    return TWIN_PAIRS;
+  }
 }
 
 /** Changes when Rahul edits levels.csv (an approval is for one version of it). */
@@ -85,18 +102,28 @@ export function seriesMeta(L: SeriesLevel, levels: SeriesLevel[], ask?: string[]
 
 /**
  * The closing question (Rahul, 28 Nov: "which two flags are these, comment here"): two flags the
- * video didn't use. Mirror Maze levels get a look-alike pair when one is left.
+ * video didn't use. Mirror Maze levels get a twin pair: makeItem sets one aside (askPairFor) before
+ * the rounds are picked, so it never appears in the video.
  */
-export function pickAskFlags(L: SeriesLevel, rounds: FlagRound[], seed: number): string[] {
+export function askPairFor(L: SeriesLevel, seed: number, pairs: [string, string][]): [string, string] | undefined {
+  if (L.type !== "matching" || !pairs.length) return undefined;
+  // not from the level's own theme, so its rounds keep all their themed twins
+  const off = pairs.filter(([a, b]) => !L.themeCodes.includes(a) && !L.themeCodes.includes(b));
+  const list = off.length ? off : pairs;
+  return list[(seed >>> 0) % list.length];
+}
+
+export function pickAskFlags(L: SeriesLevel, rounds: FlagRound[], seed: number, pairs: [string, string][] = readTwinPairs()): string[] {
   const used = new Set(rounds.flatMap((r) => [...r.show, ...r.grid]));
   let a = seed >>> 0 || 1;
   const rnd = () => ((a = (a * 1664525 + 1013904223) >>> 0) / 4294967296);
   const shuffled = <T,>(xs: T[]) => xs.map((x) => [rnd(), x] as const).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
   if (L.type === "matching") {
-    for (const g of shuffled(LOOKALIKES)) {
-      const free = g.filter((c) => c in COUNTRIES && !used.has(c));
-      if (free.length >= 2) return free.slice(0, 2);
-    }
+    // a twin pair the video never used; else one never shown to remember (at most a decoy in a grid)
+    const shown = new Set(rounds.flatMap((r) => r.show));
+    const order = shuffled(pairs);
+    const pick = order.find(([a, b]) => !used.has(a) && !used.has(b)) ?? order.find(([a, b]) => !shown.has(a) && !shown.has(b));
+    if (pick) return [...pick];
   }
   const pool = FLAG_POOLS[TYPE_POOL[L.type]].filter((c) => !used.has(c));
   const rest = Object.keys(COUNTRIES).filter((c) => !used.has(c));
@@ -175,6 +202,25 @@ export function recordingList(levels: SeriesLevel[] = readLevels()): Recording[]
 }
 
 // ------------------------------ the schedule ------------------------------
+/** When the last Chaos video (any kind, series or studio) finished being made, or 0. */
+function lastVideoFinished(): number {
+  let last = 0;
+  for (const j of listJobs()) {
+    if (!["done", "error", "stopped"].includes(j.status.stage)) continue;
+    try {
+      last = Math.max(last, fs.statSync(path.join(jobDir(j.id), "progress.json")).mtimeMs);
+    } catch {
+      /* never started */
+    }
+  }
+  return last;
+}
+
+/** The earliest time the series may start making its next video (0 = now). */
+export function nextMakeAt(s: SeriesState): number {
+  const last = lastVideoFinished();
+  return last ? last + s.makeGapMinutes * 60_000 : 0;
+}
 export type ItemStatus = "waiting" | "making" | "review" | "approved" | "uploading" | "scheduled" | "failed";
 export type SeriesItem = {
   level: number;
@@ -190,7 +236,8 @@ export type SeriesItem = {
 export type SeriesState = {
   levelsApprovedAt?: string;
   levelsHash?: string;
-  /** Started = the belt makes and uploads; the first video goes public at firstSlot */
+  /** Started = the belt makes and uploads. firstSlot = when level 1's pair goes public: unset until
+   *  Rahul has approved both level-1 videos, then about 10 minutes later ("zero hour", 29 Nov). */
   startedAt?: string;
   firstSlot?: string;
   slotHours: number;
@@ -198,12 +245,14 @@ export type SeriesState = {
   paused: boolean;
   /** Videos made ahead of the next upload */
   makeAhead: number;
+  /** Break between two videos being made: never back to back (Rahul, 29 Nov) */
+  makeGapMinutes: number;
   canvaThumbnails: boolean;
   items: SeriesItem[];
   log: { at: string; text: string }[];
 };
 
-const fresh = (): SeriesState => ({ slotHours: 12, autoApprove: false, paused: false, makeAhead: 3, canvaThumbnails: true, items: [], log: [] });
+const fresh = (): SeriesState => ({ slotHours: 20, autoApprove: false, paused: false, makeAhead: 4, makeGapMinutes: 60, canvaThumbnails: true, items: [], log: [] });
 
 export function readSeries(): SeriesState {
   try {
@@ -249,16 +298,21 @@ export function defaultFirstSlot(now = Date.now()) {
   return new Date(now + 12 * HOUR).toISOString();
 }
 
-export function startSeries(firstSlot: string) {
+/** Starts the belt. With no firstSlot (the default since 29 Nov) level 1's Short + YouTube video go
+ *  public as soon as Rahul has approved both of them; every next level follows slotHours later. */
+export function startSeries(firstSlot?: string) {
   const s = readSeries();
   if (!s.levelsApprovedAt || s.levelsHash !== levelsHash()) throw new Error("Approve the levels CSV first (it changed since it was approved).");
-  const t = Date.parse(firstSlot);
-  if (!(t > Date.now() + 30 * 60_000)) throw new Error("Pick a first publishing time at least 30 minutes from now.");
   s.startedAt = new Date().toISOString();
-  s.firstSlot = new Date(t).toISOString();
+  s.firstSlot = undefined;
+  if (firstSlot) {
+    const t = Date.parse(firstSlot);
+    if (!(t > Date.now() + 30 * 60_000)) throw new Error("Pick a first publishing time at least 30 minutes from now.");
+    s.firstSlot = new Date(t).toISOString();
+  }
   s.paused = false;
   if (!s.items.length) s.items = itemsFor(readLevels());
-  logIt(s, `Series started: first video goes public ${fmtIst(t)}.`);
+  logIt(s, s.firstSlot ? `Series started: level 1 goes public ${fmtIst(Date.parse(s.firstSlot))}.` : "Series started: level 1 (Short + YouTube) goes public as soon as you approve both.");
   writeSeries(s);
 }
 
@@ -294,33 +348,98 @@ export function retryItem(level: number, format: VideoFormat) {
 
 const fmtIst = (t: number) => new Date(t).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" });
 
-/** The publish time for item i: its 12-hour slot, never closer than 30 min from now or 12 h after the previous one. */
+/** Slot number of item i: a level's Short and YouTube video share one slot (Rahul, 29 Nov). */
+const slotNo = (s: SeriesState, i: number) => [...new Set(s.items.map((x) => x.level))].indexOf(s.items[i]!.level);
+
+/** The publish time for item i: the same time as its pair if that one is already up; else its level's
+ *  slot (firstSlot + n x slotHours), never sooner than slotHours after the previous level and never in
+ *  the past (a late video goes out about 10 minutes after it's uploaded rather than a whole slot later). */
 function slotFor(s: SeriesState, i: number, now: number) {
-  const iv = s.slotHours * HOUR;
-  let t = Date.parse(s.firstSlot!) + i * iv;
-  const prev = s.items.slice(0, i).reverse().find((x) => x.publishAt);
-  if (prev) t = Math.max(t, Date.parse(prev.publishAt!) + iv);
-  while (t < now + 30 * 60_000) t += iv;
-  return t;
+  const it = s.items[i]!;
+  const mate = s.items.find((x) => x !== it && x.level === it.level && x.publishAt);
+  if (mate) return Math.max(Date.parse(mate.publishAt!), now + 5 * 60_000);
+  let t = Date.parse(s.firstSlot!) + slotNo(s, i) * s.slotHours * HOUR;
+  const prev = s.items.slice(0, i).reverse().find((x) => x.publishAt && x.level !== it.level);
+  if (prev) t = Math.max(t, Date.parse(prev.publishAt!) + s.slotHours * HOUR);
+  return Math.max(t, now + 10 * 60_000);
 }
 
-/** YouTube lines for a series video. */
-export function seriesYoutube(L: SeriesLevel, format: VideoFormat, rounds: number) {
+const range = (a: number, b: number, unit = "") => (a === b ? `${a}${unit}` : `${a}–${b}${unit}`);
+
+/** One line per stage, worked out from levels.csv, so it stays true when Rahul edits the levels. */
+export function stageLines(levels: SeriesLevel[]): string[] {
+  const kinds: Record<SeriesLevel["type"], string> = { famous: "famous flags", "well-known": "well-known flags", matching: "look-alike twin flags" };
+  return [...new Set(levels.map((l) => l.stage))].sort((a, b) => a - b).map((st) => {
+    const ls = levels.filter((l) => l.stage === st);
+    const mn = (f: (l: SeriesLevel) => number) => Math.min(...ls.map(f));
+    const mx = (f: (l: SeriesLevel) => number) => Math.max(...ls.map(f));
+    const types = [...new Set(ls.map((l) => kinds[l.type]))].join(" and ");
+    const secs = range(mn((l) => l.flagSeconds), mx((l) => l.flagSeconds));
+    const themes = ls.map((l) => l.theme).filter((t) => !/\(.*final\)|^mix of/i.test(t)).slice(0, 3);
+    const parts = [
+      `${types.charAt(0).toUpperCase() + types.slice(1)}${themes.length ? ` (${themes.join(" · ")})` : ""}`,
+      `remember ${range(mn((l) => l.show), mx((l) => l.show))} flags and find ${range(mn((l) => l.find), mx((l) => l.find))}`,
+      `${secs} second${secs === "1" ? "" : "s"} each`,
+      `grids of up to ${mx((l) => l.grid)}`,
+      `${range(mn((l) => l.searchSeconds), mx((l) => l.searchSeconds))} seconds to search`,
+    ];
+    return `${st}. ${ls[0]!.stageName} (levels ${range(ls[0]!.n, ls[ls.length - 1]!.n)}): ${parts.join(", ")}.`;
+  });
+}
+
+/** "every 20 hours", "every day", ... */
+const everyText = (h: number) => (h === 24 ? "every day" : h % 24 === 0 ? `every ${h / 24} days` : `every ${h} hours`);
+
+/** YouTube lines for a series video (description elaborated on 29 Nov at Rahul's request). */
+export function seriesYoutube(L: SeriesLevel, format: VideoFormat, rounds: number, levels: SeriesLevel[] = [L], slotHours = 20) {
   const shorts = format !== "youtube";
   const total = L.find * (rounds - (L.warmup ? 1 : 0));
   const each = L.flagSeconds === 1 ? "one second each" : `${L.flagSeconds} seconds each`;
-  const title = `${FLAG_GAME_NAME} Level ${L.n}: ${L.name} | Can you find ${L.find === 1 ? "the flag" : `${L.find} of ${L.show} flags`} in ${L.searchSeconds} seconds?${shorts ? " #shorts" : ""}`.slice(0, 100);
+  const ask = L.find === 1 ? "the flag" : L.find === L.show ? (L.find === 2 ? "both flags" : `all ${L.find} flags`) : `${L.find} of ${L.show} flags`;
+  const find = L.find === L.show ? (L.find === 2 ? "both of them" : "all of them") : L.find === 1 ? "one of them" : `${L.find} of them`;
+  const title = `${FLAG_GAME_NAME} Level ${L.n}: ${L.name} | Can you find ${ask} in ${L.searchSeconds} seconds?${shorts ? " #shorts" : ""}`.slice(0, 100);
+  const last = Math.max(...levels.map((l) => l.n));
+  const fullRounds = SERIES_ROUNDS.youtube;
   const description = [
     `🚩⚡ ${FLAG_GAME_NAME.toUpperCase()} · LEVEL ${L.n}: ${L.name.toUpperCase()} (Stage ${L.stage}: ${L.stageName})`,
     "",
-    `${L.show} flags flash on your screen, ${each}. Then find ${L.find === L.show ? "them all" : L.find} in a grid of ${L.grid} flags, in just ${L.searchSeconds} seconds! ⏱️`,
+    `${L.show} flags flash on your screen, ${each}. Then find ${find} in a grid of ${L.grid} flags, in just ${L.searchSeconds} seconds! ⏱️`,
     `Theme: ${L.theme}.`,
-    "",
     `🏁 ${rounds} rounds${L.warmup ? ", starting with a warm-up" : ""}. Every flag in the grid has a number: shout it out when you spot one!`,
     "",
     `👇 Comment your score${total > 0 ? ` out of ${total}` : ""}! Then challenge your friends to beat it.`,
     "🤔 And the two flags at the very end: which countries are they? Answer in the comments!",
-    `🔔 Subscribe to Chaos Creators and climb all 25 levels of ${FLAG_GAME_NAME}!`,
+    // Shorts stay short; the full YouTube video carries the long story (Rahul, 29 Nov)
+    ...(shorts
+      ? ["", `🔔 Subscribe to Chaos Creators and climb all ${last} levels of ${FLAG_GAME_NAME}! Every level also has a full ${fullRounds}-round video on the channel.`]
+      : [
+    "",
+    "🧠 HOW FLAG FLASH WORKS",
+    "Flag Flash is a flag memory game that grows one small step at a time. A few flags flash on screen, they disappear, and then you hunt for them in a bigger grid before the timer runs out.",
+    `It starts with just two famous flags and slowly builds up to ${Math.max(...levels.map((l) => l.show))} flags at ${Math.min(...levels.map((l) => l.flagSeconds)) === 1 ? "one second" : `${Math.min(...levels.map((l) => l.flagSeconds))} seconds`} each, hidden in a grid of ${Math.max(...levels.map((l) => l.grid))}. Every level has a theme (stars, stripes, crescent moons, Africa, island nations and more), so flags that look alike are learned side by side. Harder levels open with an easy warm-up round to get your eyes ready.`,
+    "",
+    "📚 WHY YOU LEARN FLAGS FAST",
+    "• You recall, not just read: each flag vanishes and you have to bring it back from memory. Recalling is one of the strongest ways to make something stick.",
+    "• Quick rounds, many tries: every round takes about a minute, so one video gives you lots of practice.",
+    "• Instant answers: after every search the hidden flags pop up with their number and country name, so you check yourself straight away.",
+    "• Twins explained: in the last stage, look-alike flags are shown together with the one detail that tells them apart.",
+    "",
+    "💪 WHAT IT TRAINS",
+    "• Short-term (working) memory: holding several pictures in your mind at once",
+    "• Focus and attention to detail: colours, stripes, stars and emblems",
+    "• Visual scanning: finding a target fast in a busy grid",
+    "• Staying calm and thinking clearly against a timer",
+    "Like any brain game, the more often you play, the faster you get. Try a level again tomorrow and beat your own score!",
+    "",
+    `🗺️ THE ${new Set(levels.map((l) => l.stage)).size} STAGES OF FLAG FLASH (${last} levels)`,
+    ...stageLines(levels),
+    "Every stage ends with a final level that mixes all its flags.",
+    "",
+    "📅 HOW OFTEN",
+    `A new Flag Flash video ${everyText(slotHours)}. Every level comes twice: first as a quick Short, then as a full ${fullRounds}-round video. Start at level 1 and climb all ${last} levels to become a Flag Flash Legend!`,
+    "",
+    "🔔 Subscribe to Chaos Creators so you never miss a level.",
+        ]),
     "",
     `#flagquiz #memorygame #flagflash #geography #braingames${shorts ? " #shorts" : ""}`,
   ].join("\n");
@@ -334,16 +453,18 @@ export function shortSeconds(L: SeriesLevel, warm: SeriesLevel | null, rounds: n
   return 39 + (warm ? round(warm) + (rounds - 1) * round(L) : rounds * round(L));
 }
 
-function makeItem(it: SeriesItem, levels: SeriesLevel[]) {
+function makeItem(it: SeriesItem, levels: SeriesLevel[], slotHours: number) {
   const L = levels.find((x) => x.n === it.level)!;
   const warm = L.warmup ? levels.find((x) => x.n === L.warmup) ?? null : null;
   let n: number = SERIES_ROUNDS[it.format === "youtube" ? "youtube" : "shorts"];
   // A Short must stay under YouTube's 3 minutes: the slow levels get one round less
   if (it.format !== "youtube") while (n > 1 && shortSeconds(L, warm, n) > 172) n--;
   const seed = Math.floor(Math.random() * 1e9);
-  const rounds = pickSeriesRounds(L, warm, n, seed);
-  const ask = pickAskFlags(L, rounds, seed);
-  const yt = seriesYoutube(L, it.format, n);
+  const pairs = readTwinPairs();
+  const kept = askPairFor(L, seed, pairs);
+  const rounds = pickSeriesRounds(L, warm, n, seed, twinMap(pairs), kept && new Set(kept));
+  const ask = kept ? [...kept] : pickAskFlags(L, rounds, seed, pairs);
+  const yt = seriesYoutube(L, it.format, n, levels, slotHours);
   const job = createFlagsJob({
     title: `Flag Flash Level ${L.n}: ${L.name}`,
     format: it.format,
@@ -354,7 +475,7 @@ function makeItem(it: SeriesItem, levels: SeriesLevel[]) {
     settings: { voice: "af_heart", quiz_badge: "FLAG FLASH", voice_pack: KID_VOICE_PACK },
     youtube: { ...yt, category: "24" },
     series: seriesMeta(L, levels, ask),
-    lookalikes: LOOKALIKES,
+    lookalikes: pairs,
   });
   addFlagsLog({ jobId: job.id, title: job.title, level: TYPE_POOL[L.type], format: job.format, createdAt: job.createdAt, rounds });
   return job;
@@ -389,14 +510,15 @@ async function tick() {
     it.updatedAt = new Date().toISOString();
     changed = true;
   }
-  // 2. make the next one: one at a time, only while nothing else is being made, at most makeAhead ahead
+  // 2. make the next one: one at a time, only while nothing else is being made, at most makeAhead ahead,
+  //    and never back to back: at least makeGapMinutes after the last video finished (29 Nov)
   const firstOpen = s.items.findIndex((x) => x.status !== "scheduled");
   const ahead = s.items.filter((x) => ["review", "approved", "uploading", "making"].includes(x.status)).length;
   const next = s.items.findIndex((x) => x.status === "waiting");
-  if (next >= 0 && ahead < s.makeAhead && next < firstOpen + s.makeAhead + 1 && !listJobs().some(isRunning)) {
+  if (next >= 0 && ahead < s.makeAhead && next < firstOpen + s.makeAhead + 1 && !listJobs().some(isRunning) && now >= nextMakeAt(s)) {
     const it = s.items[next]!;
     try {
-      const job = makeItem(it, levels);
+      const job = makeItem(it, levels, s.slotHours);
       Object.assign(it, { status: "making", jobId: job.id, error: undefined, updatedAt: new Date().toISOString() });
       logIt(s, `Making level ${it.level} ${it.format === "youtube" ? "YouTube video (10 rounds)" : "Short (3 rounds)"}.`);
       if (it.format === "youtube" && s.canvaThumbnails) void canvaThumbnailForJob(job.id);
@@ -405,8 +527,18 @@ async function tick() {
     }
     changed = true;
   }
+  // 3a. zero hour: once both level-1 videos are approved, level 1 goes public ~10 minutes later
+  //     (YouTube needs a publish time in the future when the upload starts)
+  if (!s.firstSlot && s.items.length) {
+    const first = s.items.filter((x) => x.level === s.items[0]!.level);
+    if (first.every((x) => x.status === "approved")) {
+      s.firstSlot = new Date(now + 10 * 60_000).toISOString();
+      logIt(s, `Level ${first[0]!.level} approved: its Short and YouTube video go public ${fmtIst(Date.parse(s.firstSlot))}, then one level every ${s.slotHours} hours.`);
+      changed = true;
+    }
+  }
   // 3. upload approved videos in order (private, with their publish time), one at a time
-  if (!s.items.some((x) => x.status === "uploading") && youtubeConnection().connected) {
+  if (s.firstSlot && !s.items.some((x) => x.status === "uploading") && youtubeConnection().connected) {
     const i = s.items.findIndex((x) => x.status === "approved");
     // never let a later video go up before an earlier one
     if (i >= 0 && s.items.slice(0, i).every((x) => x.status === "scheduled")) {
@@ -501,7 +633,7 @@ export function seriesView() {
     return {
       ...it,
       index: i,
-      slot: s.firstSlot ? Date.parse(s.firstSlot) + i * s.slotHours * HOUR : null,
+      slot: s.firstSlot && s.items.length ? Date.parse(s.firstSlot) + slotNo(s, i) * s.slotHours * HOUR : null,
       jobStage: job?.status.stage ?? null,
       jobMessage: job?.status.message ?? null,
       duration: job?.status.result?.duration ?? null,
@@ -517,5 +649,6 @@ export function seriesView() {
     items,
     connected: youtubeConnection().connected,
     defaultFirstSlot: defaultFirstSlot(),
+    nextMakeAt: nextMakeAt(s),
   };
 }

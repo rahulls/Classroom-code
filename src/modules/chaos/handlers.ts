@@ -784,12 +784,13 @@ export const approveSeriesLevelsAction = defineAction({
 
 export const startSeriesAction = defineAction({
   permission: PERMISSION,
-  schema: z.object({ firstSlot: z.string().min(10, "Pick the first publishing time") }),
+  // no time = level 1 goes public as soon as both its videos are approved (Rahul, 29 Nov)
+  schema: z.object({ firstSlot: z.string().optional() }),
   run: async ({ firstSlot }, { user }) => {
-    // the form sends India time (datetime-local); make it an absolute time
-    const t = /[zZ]$|[+-]\d\d:\d\d$/.test(firstSlot) ? firstSlot : /T\d\d:\d\d$/.test(firstSlot) ? `${firstSlot}:00+05:30` : `${firstSlot}+05:30`;
-    const r = seriesTry(() => startSeries(t), "Series started.");
-    if (r.ok) await audit({ action: "chaos.flag_series.started", actor: user, entity: "chaos_flag_series", entityId: "series", after: { firstSlot: t } });
+    // a time from the form is India time (datetime-local); make it an absolute time
+    const t = !firstSlot ? undefined : /[zZ]$|[+-]\d\d:\d\d$/.test(firstSlot) ? firstSlot : /T\d\d:\d\d$/.test(firstSlot) ? `${firstSlot}:00+05:30` : `${firstSlot}+05:30`;
+    const r = seriesTry(() => startSeries(t), t ? "Series started." : "Series started: level 1 goes public as soon as you approve both of its videos.");
+    if (r.ok) await audit({ action: "chaos.flag_series.started", actor: user, entity: "chaos_flag_series", entityId: "series", after: { firstSlot: t ?? "on approval" } });
     return r;
   },
 });

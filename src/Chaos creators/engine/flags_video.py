@@ -16,6 +16,7 @@ A round with "warmup" (a level number) is the warm-up round: its own sizes and t
 Flag pictures: src/Chaos creators/flags/<code>.png (+ countries.json); continent silhouettes for the
 stamp: flags/geo/continent_<name>.png (Natural Earth, public domain). Fonts: engine/fonts (OFL).
 """
+import csv
 import json, math, os, pathlib, random, subprocess, sys, time, traceback
 from functools import lru_cache
 from multiprocessing import get_context
@@ -70,7 +71,7 @@ TELLS = {
     "kw": "black shape like a cup", "ae": "red bar next to the pole", "jo": "white star in the triangle", "ps": "plain triangle", "sd": "green triangle",
     "lt": "yellow on top", "bo": "red on top", "gh": "black star in the middle",
     "at": "bright red", "lv": "dark red, thin white stripe", "lb": "green cedar tree",
-    "ye": "plain, no symbol", "eg": "golden eagle", "sy": "two green stars", "iq": "green writing",
+    "ye": "plain, no symbol", "eg": "golden eagle", "sy": "green on top, three red stars", "iq": "green writing",
     "tr": "star and crescent on red", "tn": "crescent inside a white circle",
     "cn": "one big star and four small", "vn": "one big star",
     "us": "fifty stars, thirteen stripes", "lr": "one star, eleven stripes", "my": "crescent and sun",
@@ -460,9 +461,14 @@ def gf(role, size):
     return gfont(S.get("FONT", "po"), role, size)
 
 
+OUTLINE_K = 0.55   # outline width = this x what the caller asks for (29 Nov: the old one was too heavy)
+SHADOW_DY = 0.6    # drop shadow, straight down, x the outline (was 1.3)
+SHADOW_A = 0.55    # and only half opaque
+
+
 def text_sprite(parts, size, sw=0, role="t", maxw=None, shadow=True, ink=None):
-    """Outlined text on its own tight RGBA sprite: the fill, a thick outline in the stage ink behind it
-    and a hard drop shadow in ink straight down (1.3 x the outline). parts: [(text, colour)]."""
+    """Outlined text on its own tight RGBA sprite: the fill, a slim outline in the stage ink and a small,
+    half-opaque drop shadow straight down. parts: [(text, colour)]."""
     ink = ink or S["INK"]
     if isinstance(parts, str):
         parts = [(parts, WHITE)]
@@ -471,6 +477,7 @@ def text_sprite(parts, size, sw=0, role="t", maxw=None, shadow=True, ink=None):
     if key in c:
         return c[key]
     f = gf(role, size)
+    sw = max(sw * OUTLINE_K, min(sw, 0.3 * U()))   # small text keeps a readable outline
     width = lambda ff: sum(ff.getlength(t) for t, _ in parts)
     while maxw and width(f) + 2 * sw > maxw and size > 12:
         size *= 0.94
@@ -478,20 +485,25 @@ def text_sprite(parts, size, sw=0, role="t", maxw=None, shadow=True, ink=None):
         f = gf(role, size)
     asc, desc = f.getmetrics()
     sw_i = int(round(sw))
-    dy = int(round(sw * 1.3)) if (shadow and sw) else 0
+    dy = max(1, int(round(sw * SHADOW_DY))) if (shadow and sw) else 0
     w = int(width(f)) + 2 * sw_i + 8
     h = asc + desc + 2 * sw_i + dy + 8
     spr = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    d = ImageDraw.Draw(spr)
     base = sw_i + 4 + asc
-    for pass_ in (("shadow", "main") if dy else ("main",)):
+    if dy:
+        sh = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        ds = ImageDraw.Draw(sh)
         x = sw_i + 4
         for t, col in parts:
-            if pass_ == "shadow":
-                d.text((x, base + dy), t, font=f, anchor="ls", fill=ink, stroke_width=sw_i, stroke_fill=ink)
-            else:
-                d.text((x, base), t, font=f, anchor="ls", fill=col, stroke_width=sw_i, stroke_fill=ink)
+            ds.text((x, base + dy), t, font=f, anchor="ls", fill=ink, stroke_width=sw_i, stroke_fill=ink)
             x += f.getlength(t)
+        sh.putalpha(sh.getchannel("A").point(lambda v: int(v * SHADOW_A)))
+        spr.alpha_composite(sh)
+    d = ImageDraw.Draw(spr)
+    x = sw_i + 4
+    for t, col in parts:
+        d.text((x, base), t, font=f, anchor="ls", fill=col, stroke_width=sw_i, stroke_fill=ink)
+        x += f.getlength(t)
     if len(c) > 400:
         c.clear()
     c[key] = spr
@@ -549,10 +561,10 @@ def pill_sprite(text, size=None, fill=WHITE, ink=None, role="t"):
     tw = gf(role, size).getlength(text)
     px, py = size, size * 0.27
     w, h = tw + 2 * px, size * 1.1 + 2 * py
-    sh = max(2.0, size * 0.18)
+    sh = max(1.5, size * 0.08)
 
     def fn(im, d, k):
-        d.rounded_rectangle([2 * k, (2 + sh) * k, (w + 2) * k, (h + 2 + sh) * k], int(h * k / 2), fill=ink)
+        d.rounded_rectangle([2 * k, (2 + sh) * k, (w + 2) * k, (h + 2 + sh) * k], int(h * k / 2), fill=ink + (140,))
         d.rounded_rectangle([2 * k, 2 * k, (w + 2) * k, (h + 2) * k], int(h * k / 2), fill=fill)
         d.text(((w / 2 + 2) * k, (h / 2 + 2) * k), text, font=gf(role, size * k), anchor="mm", fill=ink)
     c[key] = ss_sprite(w + 4, h + sh + 4, fn)
@@ -946,9 +958,80 @@ def draw_coin(img, tt):
     img.alpha_composite(cc, (int(cx - face_c[0]), int(cy - face_c[1])))
 
 
-def route_sprite(stage, width):
-    """Five stops for the five stages, the current one highlighted."""
-    key = ("route", stage, int(width))
+def hud_parts(seg):
+    """What the top-left badge says: FLAG FLASH, plus the round while one is on."""
+    r = seg.get("r")
+    if r is None:
+        return (("FLAG FLASH", S["HI"]),)
+    rd = S["ROUNDS"][r]
+    n = len(S["ROUNDS"])
+    return (("FLAG FLASH", S["HI"]), (" · ", WHITE), ("WARM-UP" if rd.get("warmup") else f"ROUND {r + 1}/{n}", WHITE))
+
+
+def hud_base(parts):
+    """The badge body (dark glass + text), its border ring mask and each border pixel's position around it."""
+    key = ("hud", parts, S.get("FONT"))
+    c = S.setdefault("SPR", {})
+    if key in c:
+        return c[key]
+    u = U()
+    tall = S["TALL"]
+    size = (4.0 if tall else 1.7) * u
+    f = gf("t", size)
+    tw = sum(f.getlength(t) for t, _ in parts)
+    bw = (0.7 if tall else 0.3) * u
+    px, py = size * 0.95, size * 0.5
+    w, h = tw + 2 * px + 2 * bw, size * 1.05 + 2 * py + 2 * bw
+
+    def body(im, d, k):
+        d.rounded_rectangle([0, 0, w * k - 1, h * k - 1], int(h * k / 2), fill=S["INK"] + (225,))
+        x = (bw + px) * k
+        for t, col in parts:
+            d.text((x, h / 2 * k), t, font=gf("t", size * k), anchor="lm", fill=col)
+            x += gf("t", size * k).getlength(t)
+
+    def ring(im, d, k):
+        d.rounded_rectangle([0, 0, w * k - 1, h * k - 1], int(h * k / 2), fill=(255, 255, 255, 255))
+        d.rounded_rectangle([bw * k, bw * k, (w - bw) * k - 1, (h - bw) * k - 1], int((h - 2 * bw) * k / 2), fill=(0, 0, 0, 0))
+
+    b = ss_sprite(w, h, body)
+    m = np.asarray(ss_sprite(w, h, ring).getchannel("A"), np.float32) / 255
+    yy, xx = np.mgrid[0:b.height, 0:b.width].astype(np.float32)
+    ang = (np.arctan2((yy - b.height / 2) / b.height, (xx - b.width / 2) / b.width) / (2 * np.pi)) % 1.0
+    c[key] = (b, m, ang)
+    return c[key]
+
+
+def draw_hud(img, seg, tt):
+    """Rahul, 29 Nov: no level coin; "FLAG FLASH · ROUND n" top left, its border lit by two running lights."""
+    if seg["kind"] == "title":
+        return
+    u = U()
+    b, m, ang = hud_base(hud_parts(seg))
+    p = (tt / 2.6) % 1.0
+    d1 = np.abs(((ang - p) + 0.5) % 1.0 - 0.5)
+    d2 = np.abs(((ang - p - 0.5) + 0.5) % 1.0 - 0.5)
+    glow = np.exp(-(d1 / 0.07) ** 2) + np.exp(-(d2 / 0.07) ** 2)
+    hi = np.array(S["HI"], np.float32)
+    col = hi[None, None, :] * (1 - glow[..., None] * 0.6) + 255 * glow[..., None] * 0.6
+    a = m * (0.35 + 0.65 * np.clip(glow, 0, 1))
+    lay = np.dstack([col, a[..., None] * 255]).astype(np.uint8)
+    ring = Image.fromarray(lay, "RGBA")
+    out = b.copy()
+    out.alpha_composite(ring)
+    soft = ring.filter(ImageFilter.GaussianBlur(max(1.0, 0.5 * u if S["TALL"] else 0.25 * u)))
+    x0 = box()[0] if S["TALL"] else 2.2 * u
+    y0 = (4.5 if S["TALL"] else 2.2) * u
+    img.alpha_composite(soft, (int(x0), int(y0)))
+    img.alpha_composite(out, (int(x0), int(y0)))
+
+
+def route_sprite(stage, width, p=1.0, cur=1.0):
+    """Five stops for the five stages. p: how far the gold line has run from stop 1 to this stage (0-1);
+    cur: the current stop's pop (0-1). Room is left for the biggest stop and its glow (29 Nov: the
+    highlighted 5 was cut off at the top and the right)."""
+    p, cur = round(clamp01(p) * 40) / 40, round(clamp01(cur) * 20) / 20
+    key = ("route", stage, int(width), p, cur)
     c = S.setdefault("SPR", {})
     if key in c:
         return c[key]
@@ -956,32 +1039,41 @@ def route_sprite(stage, width):
     tall = S["TALL"]
     r = (6 if tall else 3) * u / 2
     bw = (0.6 if tall else 0.3) * u
-    h = r * 2 * 1.6 + 6
+    g = (0.9 if tall else 0.45) * u
+    rmax = r * 1.5 + g
+    h = 2 * rmax + 6
 
     def fn(im, d, k):
-        xs = [(r * 1.5 + i * (width - 3 * r) / 4) * k for i in range(5)]
+        xs = [(rmax + 3 + i * (width - 2 * rmax - 6) / 4) * k for i in range(5)]
         cy = h / 2 * k
         lw = max(2, int((0.7 if tall else 0.35) * u * k))
         dash = (1.5 if tall else 0.8) * u * k
         for a, b in zip(xs, xs[1:]):
             x = a + r * 1.3 * k
             while x < b - r * 1.3 * k:
-                d.rounded_rectangle([x, cy - lw / 2, min(x + dash, b - r * 1.3 * k), cy + lw / 2], int(lw / 2), fill=WHITE)
+                d.rounded_rectangle([x, cy - lw / 2, min(x + dash, b - r * 1.3 * k), cy + lw / 2], int(lw / 2), fill=(255, 255, 255, 120))
                 x += dash * 2
+        reach = xs[0] + (xs[stage - 1] - xs[0]) * ease(p)
+        if stage > 1 and p > 0:
+            gl = lw * 1.7
+            d.rounded_rectangle([xs[0], cy - gl / 2 - lw * 0.6, reach, cy + gl / 2 + lw * 0.6], int(gl), fill=S["HI"] + (70,))
+            d.rounded_rectangle([xs[0], cy - gl / 2, reach, cy + gl / 2], int(gl / 2), fill=S["HI"])
         for i, x in enumerate(xs):
             s_ = i + 1
-            rr = r * (1.35 if s_ == stage else 1) * k
-            if s_ == stage:
-                g = 0.8 * u * k
-                d.ellipse([x - rr - g, cy - rr - g, x + rr + g, cy + rr + g], fill=(255, 255, 255, 85))
-                fill, tc = S["HI"], S["INK"]
-            elif s_ < stage:
-                fill, tc = WHITE, S["INK"]
+            reached = x <= reach + 1 or s_ == 1 and p > 0
+            if s_ == stage and (p >= 1 or stage == 1):
+                ck = pop(cur) if cur < 1 else 1.0
+                rr = r * (1 + 0.35 * ck) * k
+                gg = g * k * ck
+                d.ellipse([x - rr - gg, cy - rr - gg, x + rr + gg, cy + rr + gg], fill=(255, 255, 255, 85))
+                fill, tc, fs = S["HI"], S["INK"], 1 + 0.35 * ck
+            elif s_ < stage and reached:
+                rr, fill, tc, fs = r * k, WHITE, S["INK"], 1
             else:
-                fill, tc = (255, 255, 255, 64), WHITE
+                rr, fill, tc, fs = r * k, (255, 255, 255, 64), WHITE, 1
             d.ellipse([x - rr, cy - rr, x + rr, cy + rr], fill=WHITE)
             d.ellipse([x - rr + bw * k, cy - rr + bw * k, x + rr - bw * k, cy + rr - bw * k], fill=fill)
-            d.text((x, cy), str(s_), font=gf("t", (3 if tall else 1.5) * u * k * (1.35 if s_ == stage else 1)), anchor="mm", fill=tc)
+            d.text((x, cy), str(s_), font=gf("t", (3 if tall else 1.5) * u * k * fs), anchor="mm", fill=tc)
     c[key] = ss_sprite(width, h, fn)
     return c[key]
 
@@ -1119,34 +1211,161 @@ def head_pos():
     return W / 2, 6 * u, 72 * u
 
 
+# the three how-to-play cards, each its own colour (29 Nov): teal, pink, orange (top → bottom of the gradient)
+CARD_COLOURS = [((38, 214, 214), (12, 128, 196)), ((255, 104, 170), (196, 36, 118)), ((255, 182, 64), (234, 92, 24))]
+HOWTO_DIR = FLAGS_DIR / "howto"       # Rahul's animated stickers (.gif .webp .png), tried in order per card
+HOWTO_NAMES = [["focus on flags", "eye"], ["flag selection", "magnifier"], ["stopwatch"]]   # last name = fallback icon
+
+
+def card_geom(cw, ch):
+    u = U()
+    tall = S["TALL"]
+    ir = (5 if tall else 4.6) * u   # YouTube disc bigger for Rahul's gif stickers (29 Nov)
+    # YouTube: the sticker and the text sit as one block in the middle of the card
+    icx, icy = ((3.4 * u + ir), ch / 2) if tall else (cw / 2, ch / 2 - (2 * ir + 1.4 * u + 2.6 * u) / 2 + ir)
+    return ir, icx, icy
+
+
 def card_sprite(i, lab, cw, ch):
-    key = ("card", i, lab, int(cw))
+    """A rule card: a glossy gradient in its own colour, a white rim, a white disc for the sticker."""
+    key = ("card2", i, lab, int(cw))
     c = S.setdefault("SPR", {})
     if key in c:
         return c[key]
     u = U()
     tall = S["TALL"]
-    icons = ["eye", "magnifier", "stopwatch"]
-    ir = (5 if tall else 3) * u
-    icx, icy = ((3.4 * u + ir), ch / 2) if tall else (cw / 2, 1.8 * u + ir)
-    light = S["LOOK"] == "sky"
-
-    def fn(im, d, k):
-        d.rounded_rectangle([0, 0, cw * k - 1, ch * k - 1], int((3 if tall else 1.6) * u * k),
-                            fill=(S["INK"] + (158,)) if light else (255, 255, 255, 43), outline=(255, 255, 255, 110), width=max(2, int((0.4 if tall else 0.2) * u * k)))
-        d.ellipse([(icx - ir) * k, (icy - ir + 0.6 * u) * k, (icx + ir) * k, (icy + ir + 0.6 * u) * k], fill=S["INK"])
-        d.ellipse([(icx - ir) * k, (icy - ir) * k, (icx + ir) * k, (icy + ir) * k], fill=S["HI"])
-        if tall:
-            d.text(((icx + ir + 3 * u) * k, ch / 2 * k), lab, font=gfont(S["FONT"], "s", 4.6 * u * k), anchor="lm", fill=WHITE)
-    spr = ss_sprite(cw, ch, fn)
-    ic = icon(icons[i], int(ir * 1.3))
-    if ic is not None:
-        spr.alpha_composite(ic, (int(icx - ic.width / 2), int(icy - ic.height / 2)))
-    if not tall:
-        tx = text_sprite([(lab, WHITE)], 2.1 * u, 0, "s", cw - 2 * u, shadow=False)
+    ir, icx, icy = card_geom(cw, ch)
+    rad = (3 if tall else 1.6) * u
+    top, bot = CARD_COLOURS[i % 3]
+    k = 3
+    Wk, Hk = int(cw * k), int(ch * k)
+    t = np.linspace(0, 1, Hk, dtype=np.float32)[:, None, None]
+    grad = (np.array(top, np.float32) * (1 - t) + np.array(bot, np.float32) * t) * np.ones((1, Wk, 1), np.float32)
+    big = Image.fromarray(np.dstack([grad, np.full((Hk, Wk, 1), 255, np.float32)]).astype(np.uint8), "RGBA")
+    mask = Image.new("L", (Wk, Hk), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, Wk - 1, Hk - 1], int(rad * k), fill=255)
+    big.putalpha(mask)
+    d = ImageDraw.Draw(big)
+    gloss = Image.new("RGBA", big.size, (0, 0, 0, 0))
+    ImageDraw.Draw(gloss).rounded_rectangle([int(0.5 * u * k), int(0.4 * u * k), Wk - int(0.5 * u * k), int(Hk * (0.3 if tall else 0.38))], int(rad * k * 0.8), fill=(255, 255, 255, 40))
+    big.alpha_composite(gloss)
+    d.rounded_rectangle([0, 0, Wk - 1, Hk - 1], int(rad * k), outline=(255, 255, 255, 210), width=max(2, int((0.35 if tall else 0.18) * u * k)))
+    d.ellipse([(icx - ir) * k, (icy - ir + 0.5 * u) * k, (icx + ir) * k, (icy + ir + 0.5 * u) * k], fill=(0, 0, 0, 60))
+    d.ellipse([(icx - ir) * k, (icy - ir) * k, (icx + ir) * k, (icy + ir) * k], fill=WHITE)
+    spr = big.resize((int(cw), int(ch)), Image.LANCZOS)
+    if tall:
+        tx = text_sprite([(lab, WHITE)], 4.6 * u, 0.45 * u, "s", cw - (icx + ir + 4 * u))
+        spr.alpha_composite(tx, (int(icx + ir + 3 * u), int(ch / 2 - tx.height / 2)))
+    else:
+        tx = text_sprite([(lab, WHITE)], 2.1 * u, 0.22 * u, "s", cw - 2 * u)
         spr.alpha_composite(tx, (int(cw / 2 - tx.width / 2), int(icy + ir + 1.4 * u)))
     c[key] = spr
     return spr
+
+
+def howto_sticker(i, size, tt):
+    """Rahul's animated sticker for card i (flags/howto/<name>.gif|.webp|.png, looping), else the plain icon."""
+    names = HOWTO_NAMES[i % 3]
+    name = names[-1]
+    key = ("howto", i % 3, int(size))
+    c = S.setdefault("SPR", {})
+    if key not in c:
+        frames = []
+        files = [HOWTO_DIR / f"{n}{ext}" for n in names for ext in (".gif", ".webp", ".png", ".apng")]
+        p = next((f for f in files if f.is_file()), None)
+        if p:
+            try:
+                from PIL import ImageSequence
+                im = Image.open(p)
+                raw, t0 = [], 0.0
+                for fr in ImageSequence.Iterator(im):
+                    raw.append((t0, fr.convert("RGBA")))
+                    t0 += max(0.02, (fr.info.get("duration") or 100) / 1000)
+                # crop every frame to the union of their content, so the sticker fills the disc and doesn't jump
+                boxes = [b for b in (f.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox() for _, f in raw) if b]
+                if boxes:
+                    bb = (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
+                    side = max(bb[2] - bb[0], bb[3] - bb[1])
+                    cx, cy = (bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2
+                    sq = (int(cx - side / 2), int(cy - side / 2), int(cx - side / 2) + side, int(cy - side / 2) + side)
+                    raw = [(a, f.crop(sq)) for a, f in raw]
+                for a, f in raw:
+                    frames.append((a, f.resize((int(size), int(size)), Image.LANCZOS)))
+                frames.append((t0, None))
+            except Exception as e:
+                print(f"[howto sticker] {p.name}: {e}", flush=True)
+                frames = []
+        c[key] = frames
+    frames = c[key]
+    if len(frames) > 1:
+        loop = frames[-1][0]
+        t = tt % loop
+        cur = frames[0][1]
+        for a, f in frames[:-1]:
+            if a <= t:
+                cur = f
+        return cur
+    return icon(name, int(size))
+
+
+def draw_card(img, i, lab, cw, ch, ccx, ccy, tt, k, born):
+    """One rule card: slides up and pops in, then floats gently; a shine sweeps across it now and then."""
+    u = U()
+    spr = card_sprite(i, lab, cw, ch).copy()
+    since = tt - born
+    ph = ((since - 0.6 - i * 0.5) % 3.2) / 3.2 if since > 0.6 else -1
+    if 0 <= ph < 0.3:
+        g = ph / 0.3
+        sh = Image.new("RGBA", spr.size, (0, 0, 0, 0))
+        x = (-0.3 + 1.6 * g) * spr.width
+        wb = 0.12 * spr.width
+        ImageDraw.Draw(sh).polygon([(x, 0), (x + wb, 0), (x + wb - 0.5 * spr.height, spr.height), (x - 0.5 * spr.height, spr.height)], fill=(255, 255, 255, 90))
+        sh.putalpha(Image.fromarray(np.minimum(np.asarray(sh.getchannel("A")), np.asarray(spr.getchannel("A")))))
+        spr.alpha_composite(sh)
+    ir, icx, icy = card_geom(cw, ch)
+    st = howto_sticker(i, ir * 1.45, since)
+    if st is not None:
+        animated = len(S["SPR"].get(("howto", i % 3, int(ir * 1.45)), [])) > 1   # Rahul's gifs move by themselves
+        wig = math.sin(since * 2 * math.pi / 1.6 + i) * 6 if k >= 1 and not animated else 0
+        st = st.rotate(wig, resample=Image.BICUBIC, expand=True) if wig else st
+        spr.alpha_composite(st, (int(icx - st.width / 2), int(icy - st.height / 2)))
+    bob = math.sin((tt + i * 0.8) * 2 * math.pi / 2.6) * 0.45 * u if k >= 1 else 0
+    paste_c(img, spr, ccx, ccy + (1 - ease(k)) * 3 * u + bob, max(0.05, pop(k)) if k < 1 else 1.0, clamp01(k * 2))
+
+
+def progress_sprite(n, k, frac, width):
+    """One rounded segment per flag: done ones gold, the current one filling up as its time runs, the
+    rest glass (29 Nov: the dots looked naive)."""
+    frac = round(clamp01(frac) * 24) / 24
+    key = ("prog", n, k, frac, int(width))
+    c = S.setdefault("SPR", {})
+    if key in c:
+        return c[key]
+    u = U()
+    tall = S["TALL"]
+    bh = (2.1 if tall else 1.1) * u
+    gap = (1.0 if tall else 0.5) * u
+    pad = 0.6 * u
+    sw_ = (width - (n - 1) * gap) / n
+    hi = S["HI"]
+    light = tuple(min(255, int(v + (255 - v) * 0.45)) for v in hi)
+
+    def fn(im, d, kk):
+        for j in range(n):
+            x0 = (pad + j * (sw_ + gap)) * kk
+            x1 = x0 + sw_ * kk
+            y0, y1 = pad * kk, (pad + bh) * kk
+            rad = int(bh * kk / 2)
+            d.rounded_rectangle([x0, y0, x1, y1], rad, fill=(255, 255, 255, 60), outline=(255, 255, 255, 110), width=max(1, int(0.12 * u * kk)))
+            f = 1.0 if j < k else (frac if j == k else 0.0)
+            if f > 0:
+                xe = x0 + max(bh * kk, (x1 - x0) * f)
+                if j == k:
+                    d.rounded_rectangle([x0 - 0.3 * u * kk, y0 - 0.3 * u * kk, xe + 0.3 * u * kk, y1 + 0.3 * u * kk], rad + int(0.3 * u * kk), fill=hi + (70,))
+                d.rounded_rectangle([x0, y0, xe, y1], rad, fill=hi)
+                d.rounded_rectangle([x0 + rad * 0.5, y0 + (y1 - y0) * 0.18, xe - rad * 0.5, y0 + (y1 - y0) * 0.42], int(rad * 0.4), fill=light + (200,))
+    c[key] = ss_sprite(width + 2 * pad, bh + 2 * pad, fn)
+    return c[key]
 
 
 def dots_sprite(n, k_on):
@@ -1536,15 +1755,32 @@ def build_timeline(cfg, opt, rounds, voice, job, sounds, kid=None, fmt="shorts")
     return events, mix, total
 
 
+def approved_twins():
+    """Pairs Rahul approved as real twins (flags/twin-pairs.csv, Twin = yes; 29 Nov: Syria/Iraq came up
+    as "twins" from the loose look-alike groups). No file = no twin alerts."""
+    if "TWINS" not in S:
+        ok = {}
+        p = FLAGS_DIR / "twin-pairs.csv"
+        try:
+            with p.open(encoding="utf-8-sig", newline="") as f:
+                for r in csv.DictReader(f):
+                    if (r.get("Twin") or "").strip().lower() in ("yes", "y"):
+                        a, b = r["Code 1"].strip().lower(), r["Code 2"].strip().lower()
+                        ok.setdefault(a, []).append(b)
+                        ok.setdefault(b, []).append(a)
+        except OSError:
+            pass
+        S["TWINS"] = ok
+    return S["TWINS"]
+
+
 def twin_pair(rd):
-    """A hidden flag whose look-alike is in the grid (or was shown): (hidden, twin), both with tells."""
-    groups = S.get("GROUPS") or []
+    """A hidden flag whose approved twin is in the grid (or was shown): (hidden, twin), both with tells."""
+    twins = approved_twins()
     for code in rd["find"]:
-        for g in groups:
-            if code in g:
-                for other in g:
-                    if other != code and other in TELLS and code in TELLS and (other in rd["grid"] or other in rd["show"]):
-                        return (code, other)
+        for other in twins.get(code, []):
+            if other in TELLS and code in TELLS and (other in rd["grid"] or other in rd["show"]):
+                return (code, other)
     return None
 
 
@@ -1589,12 +1825,20 @@ def draw_title(img, seg, tt):
         k = clamp01((s - 0.5) / 0.45)
         if k > 0:
             paste_c(img, big, cx, ys[2], max(0.05, pop(k)), clamp01(k * 3))
-        rt = route_sprite(ser["stage"], (x1 - x0) if tall else 0.6 * W)
-        k = clamp01((s - 0.9) / 0.4)
+        # the route: fades in, a gold line runs from stage 1 to this stage, then this stage's stop pops
+        st = ser["stage"]
+        run = 0.35 * (st - 1)
+        k = clamp01((s - 0.9) / 0.3)
         if k > 0:
-            paste_c(img, rt, cx, ys[3], 1.0, k)
-        th = text_sprite([(ser.get("theme", ""), WHITE)], (3.8 if tall else 1.9) * u, 0.25 * u, "s", x1 - x0)
-        paste_c(img, th, cx, ys[4], 1.0, clamp01((s - 1.2) * 3))
+            p = clamp01((s - 1.1) / run) if run else 1.0
+            cur = clamp01((s - 1.1 - run) / 0.4)
+            paste_c(img, route_sprite(st, (x1 - x0) if tall else 0.6 * W, p, cur), cx, ys[3], 1.0, k)
+        # the level's theme ("Striped twins"): pops in after the route, then breathes a little
+        tk = clamp01((s - 1.3 - run) / 0.4)
+        if tk > 0 and ser.get("theme"):
+            th = pill_sprite(ser["theme"].upper(), (3.6 if tall else 1.8) * u)
+            breathe = 1 + 0.025 * math.sin((s - 1.7 - run) * 2 * math.pi / 1.8) if tk >= 1 else 1.0
+            paste_c(img, th, cx, ys[4], max(0.05, pop(tk)) * breathe, clamp01(tk * 3))
     else:
         big = wrap_sprite("FLAG MEMORY CHALLENGE", (10.5 if tall else 6.4) * u, (1.5 if tall else 0.8) * u, S["HI"], x1 - x0)
         paste_c(img, big, cx, ys[2], max(0.05, pop(clamp01((s - 0.4) / 0.45))))
@@ -1620,7 +1864,7 @@ def draw_howto(img, seg, tt):
             cw, ch = (88 * u - 2 * 1.6 * u) / 3, 22 * u
             ccx, ccy = W / 2 + (i - 1) * (cw + 1.6 * u), 32 * u
         if k > 0:
-            paste_c(img, card_sprite(i, lab, cw, ch), ccx, ccy + (1 - ease(k)) * 3 * u, 1.0, k)
+            draw_card(img, i, lab, cw, ch, ccx, ccy, tt, k, c)
 
 
 def draw_round(img, seg, tt):
@@ -1678,9 +1922,11 @@ def draw_memo(img, seg, tt):
         S["SPR"][("ffsh", rd["show"][k], int(bw))] = sh
     paste_c(img, sh, cx + 0.6 * u, cy + 1.4 * u, sc, min(1, e * 1.4))
     paste_c(img, fr, cx, cy, sc, min(1, e * 1.4))
-    dy = cy + bh / 2 + (7 if tall else 3.6) * u
-    paste_c(img, dots_sprite(o["show"], k), cx, dy)
-    paste_c(img, pill_sprite(f"{k + 1} / {o['show']}"), cx, dy + (7 if tall else 3.6) * u)
+    dy = cy + bh / 2 + (6 if tall else 3.2) * u
+    pw = min(bw, (9 if tall else 4.2) * u * o["show"])
+    paste_c(img, progress_sprite(o["show"], k, s / o["fs"], pw), cx, dy)
+    lab = text_sprite([("FLAG ", WHITE), (f"{k + 1}", S["HI"]), (f" OF {o['show']}", WHITE)], (4.4 if tall else 2.0) * u, (0.6 if tall else 0.3) * u, "t")
+    paste_c(img, lab, cx, dy + (5.4 if tall else 2.7) * u)
 
 
 def grid_base(r, dim=0.0, keep=()):
@@ -1994,7 +2240,9 @@ def draw_score(img, seg, tt):
         title = f"LEVEL {ser['level']} COMPLETE!" if ser else "GAME COMPLETE!"
         paste_c(img, text_sprite([(title, S["HI"])], (7.4 if tall else 3.8) * u, (1.3 if tall else 0.65) * u, "t", tmax), tcx, (65 if tall else 9) * u, max(0.05, pop(hk)), clamp01(hk * 3))
         sub = text_sprite([("Phew! How many did you spot? Be honest!", WHITE)], (3.6 if tall else 1.9) * u, 0.3 * u, "s", tmax)
-        paste_c(img, sub, tcx, (73 if tall else 14) * u, 1.0, clamp01((s - 1.0) * 3))
+        sk_ = clamp01((s - 1.0) / 0.35)
+        if sk_ > 0:
+            paste_c(img, sub, tcx, (73 if tall else 14) * u, max(0.05, pop(sk_)), clamp01(sk_ * 3))
     bands = score_bands(seg["total"])
     bw = (x1 - x0) if tall else 50 * u
     by0, bstep = ((84 if tall else 21) * u, (10.5 if tall else 5.6) * u)
@@ -2002,13 +2250,17 @@ def draw_score(img, seg, tt):
         sk = s - 1.2 - i * 0.2
         if sk <= 0:
             continue
-        e = ease(sk / 0.35)
-        paste_c(img, band_sprite(i, stars, name, sc, top, bw), tcx + (1 - e) * 0.4 * bw, by0 + i * bstep, 1.0, clamp01(e * 1.5))
+        e = clamp01(sk / 0.35)
+        paste_c(img, band_sprite(i, stars, name, sc, top, bw), tcx, by0 + i * bstep, max(0.05, pop(e)), clamp01(e * 3))
     nk = clamp01((s - 2.0) / 0.35)
     if nk > 0:
         ny = (119 if tall else 40) * u
         txt = f"NEXT: LEVEL {ser['level'] + 1} · {ser['next_name'].upper()}" if ser and ser.get("next_name") else ("YOU FINISHED ALL 25 LEVELS!" if ser else "COMMENT YOUR SCORE BELOW!")
-        paste_c(img, pill_sprite(txt), tcx, ny, max(0.05, pop(nk)), clamp01(nk * 3))
+        # wobbles like a jelly once it's in (29 Nov)
+        w_ = s - 2.35
+        rot = 4.5 * math.sin(w_ * 2 * math.pi / 1.1) * (0.6 + 0.4 * math.cos(w_ * 2 * math.pi / 3.3)) if w_ > 0 else 0.0
+        sq = 1 + 0.035 * math.sin(w_ * 2 * math.pi / 0.55) if w_ > 0 else 1.0
+        paste_c(img, pill_sprite(txt), tcx, ny, max(0.05, pop(nk)) * sq, clamp01(nk * 3), rot=rot)
 
 
 def draw_ask(img, seg, tt):
@@ -2100,7 +2352,8 @@ def frame(tt):
     img = S["BACK"].frame(tt)
     draw_stickers(img, tt, seg["kind"])
     DRAW[seg["kind"]](img, seg, tt)
-    draw_coin(img, tt)
+    if S.get("SERIES"):
+        draw_hud(img, seg, tt)
     if tt < 0.25:
         img = Image.blend(Image.new("RGBA", img.size, (0, 0, 0, 255)), img, tt / 0.25)
     return img.convert("RGB")

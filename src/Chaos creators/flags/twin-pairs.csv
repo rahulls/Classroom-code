@@ -1,0 +1,91 @@
+﻿No,Group,Flag 1,Flag 2,Code 1,Code 2,Suggested,Twin
+1,3,Chad,Romania,td,ro,yes,yes
+2,3,Chad,Andorra,td,ad,yes,yes
+3,3,Chad,Moldova,td,md,maybe,no
+4,3,Romania,Andorra,ro,ad,yes,yes
+5,3,Romania,Moldova,ro,md,maybe,yes
+6,3,Andorra,Moldova,ad,md,yes,yes
+7,4,Indonesia,Monaco,id,mc,yes,yes
+8,4,Indonesia,Poland,id,pl,yes,yes
+9,4,Monaco,Poland,mc,pl,yes,yes
+10,5,Ireland,Ivory Coast,ie,ci,yes,yes
+11,5,Ireland,Italy,ie,it,maybe,yes
+12,5,Ireland,Mexico,ie,mx,no,no
+13,5,Ivory Coast,Italy,ci,it,no,no
+14,5,Ivory Coast,Mexico,ci,mx,no,no
+15,5,Italy,Mexico,it,mx,yes,yes
+16,6,Netherlands,Luxembourg,nl,lu,yes,yes
+17,6,Netherlands,Paraguay,nl,py,maybe,yes
+18,6,Netherlands,Croatia,nl,hr,maybe,no
+19,6,Luxembourg,Paraguay,lu,py,no,no
+20,6,Luxembourg,Croatia,lu,hr,no,no
+21,6,Paraguay,Croatia,py,hr,maybe,yes
+22,7,Australia,New Zealand,au,nz,yes,yes
+23,8,Senegal,Mali,sn,ml,yes,yes
+24,8,Senegal,Guinea,sn,gn,maybe,yes
+25,8,Senegal,Cameroon,sn,cm,yes,no
+26,8,Mali,Guinea,ml,gn,yes,yes
+27,8,Mali,Cameroon,ml,cm,maybe,no
+28,8,Guinea,Cameroon,gn,cm,maybe,no
+29,9,Norway,Iceland,no,is,yes,no
+30,9,Norway,Denmark,no,dk,yes,yes
+31,9,Norway,Finland,no,fi,no,no
+32,9,Norway,Sweden,no,se,no,no
+33,9,Iceland,Denmark,is,dk,no,no
+34,9,Iceland,Finland,is,fi,maybe,no
+35,9,Iceland,Sweden,is,se,no,no
+36,9,Denmark,Finland,dk,fi,no,no
+37,9,Denmark,Sweden,dk,se,no,no
+38,9,Finland,Sweden,fi,se,no,no
+39,10,Venezuela,Colombia,ve,co,yes,no
+40,10,Venezuela,Ecuador,ve,ec,yes,no
+41,10,Colombia,Ecuador,co,ec,yes,yes
+42,11,Slovakia,Slovenia,sk,si,yes,no
+43,11,Slovakia,Russia,sk,ru,yes,yes
+44,11,Slovakia,Serbia,sk,rs,maybe,no
+45,11,Slovenia,Russia,si,ru,yes,no
+46,11,Slovenia,Serbia,si,rs,maybe,no
+47,11,Russia,Serbia,ru,rs,yes,no
+48,12,Belgium,Germany,be,de,yes,yes
+49,13,India,Niger,in,ne,yes,yes
+50,14,Japan,Bangladesh,jp,bd,maybe,no
+51,14,Japan,Palau,jp,pw,no,no
+52,14,Bangladesh,Palau,bd,pw,yes,no
+53,15,Honduras,Nicaragua,hn,ni,yes,no
+54,15,Honduras,El Salvador,hn,sv,yes,no
+55,15,Honduras,Guatemala,hn,gt,no,no
+56,15,Honduras,Argentina,hn,ar,maybe,no
+57,15,Nicaragua,El Salvador,ni,sv,yes,yes
+58,15,Nicaragua,Guatemala,ni,gt,no,no
+59,15,Nicaragua,Argentina,ni,ar,maybe,no
+60,15,El Salvador,Guatemala,sv,gt,no,no
+61,15,El Salvador,Argentina,sv,ar,maybe,no
+62,15,Guatemala,Argentina,gt,ar,no,no
+63,16,Qatar,Bahrain,qa,bh,yes,no
+64,17,Kuwait,UAE,kw,ae,yes,yes
+65,17,Kuwait,Jordan,kw,jo,no,no
+66,17,Kuwait,Palestine,kw,ps,no,no
+67,17,Kuwait,Sudan,kw,sd,no,no
+68,17,UAE,Jordan,ae,jo,no,no
+69,17,UAE,Palestine,ae,ps,no,no
+70,17,UAE,Sudan,ae,sd,no,no
+71,17,Jordan,Palestine,jo,ps,yes,yes
+72,17,Jordan,Sudan,jo,sd,yes,yes
+73,17,Palestine,Sudan,ps,sd,yes,yes
+74,18,Lithuania,Bolivia,lt,bo,yes,no
+75,18,Lithuania,Ghana,lt,gh,no,no
+76,18,Bolivia,Ghana,bo,gh,no,no
+77,19,Austria,Latvia,at,lv,yes,yes
+78,19,Austria,Lebanon,at,lb,maybe,no
+79,19,Latvia,Lebanon,lv,lb,no,no
+80,20,Yemen,Egypt,ye,eg,yes,yes
+81,20,Yemen,Syria,ye,sy,no,no
+82,20,Yemen,Iraq,ye,iq,yes,yes
+83,20,Egypt,Syria,eg,sy,no,no
+84,20,Egypt,Iraq,eg,iq,maybe,yes
+85,20,Syria,Iraq,sy,iq,no,no
+86,21,Turkey,Tunisia,tr,tn,yes,yes
+87,22,China,Vietnam,cn,vn,yes,no
+88,23,USA,Liberia,us,lr,yes,yes
+89,23,USA,Malaysia,us,my,yes,yes
+90,23,Liberia,Malaysia,lr,my,yes,yes

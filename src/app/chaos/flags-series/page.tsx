@@ -9,7 +9,6 @@ export const dynamic = "force-dynamic";
 
 const ist = (t: number | string | null | undefined) =>
   t == null ? "" : new Date(t).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
-const istInput = (iso: string) => new Date(Date.parse(iso) + 5.5 * 3600_000).toISOString().slice(0, 16);
 
 const STATUS: Record<string, { label: string; cls: string }> = {
   waiting: { label: "Not made yet", cls: "bg-soft text-muted" },
@@ -21,7 +20,7 @@ const STATUS: Record<string, { label: string; cls: string }> = {
   failed: { label: "Failed", cls: "bg-bad/15 text-bad" },
 };
 
-/** The Flag Flash series: 25 levels × (Short + YouTube video), one going public every 12 hours. */
+/** The Flag Flash series: 25 levels × (Short + YouTube video), one going public every 20 hours (Rahul, 29 Nov). */
 export default function FlagSeriesPage() {
   const v = seriesView();
   const s = v.state;
@@ -38,7 +37,8 @@ export default function FlagSeriesPage() {
         </Link>
         <h1 className="text-2xl font-bold text-[#2a1260]">Flag Flash series</h1>
         <p className="text-sm text-muted">
-          25 levels, each made as a Short (3 rounds) and a YouTube video (10 rounds, the first a warm-up). One video goes public every {s.slotHours} hours. Videos are uploaded
+          25 levels, each made as a Short (3 rounds) and a YouTube video (10 rounds, the first a warm-up). Each level&apos;s Short and YouTube video go public together, one level every {s.slotHours} hours (about {Math.ceil(((v.levels.length - 1) * s.slotHours) / 24)} days for all {v.levels.length}). Videos are made one at a time with at least {s.makeGapMinutes} minutes&apos; break between them
+          {v.nextMakeAt > Date.now() ? <> (next one can start {ist(v.nextMakeAt)})</> : null}. Videos are uploaded
           private with a publish time, so YouTube makes them public on time even when the laptop is off.
         </p>
       </div>
@@ -142,14 +142,10 @@ export default function FlagSeriesPage() {
         {!started ? (
           <>
             <p className="text-sm text-muted">
-              Starting makes the first videos straight away. The first one goes public at the time below, then one every {s.slotHours} hours: Level 1 Short, Level 1 YouTube,
-              Level 2 Short, and so on. {v.missingRecordings > 0 && <b className="text-warn">{v.missingRecordings} kid lines aren&apos;t recorded yet: you asked to start after the recordings.</b>}
+              Starting makes the first videos straight away. Level 1 (its Short and its YouTube video) goes public about 10 minutes after you approve both of them, then
+              one level every {s.slotHours} hours. {v.missingRecordings > 0 && <b className="text-warn">{v.missingRecordings} kid lines aren&apos;t recorded yet: you asked to start after the recordings.</b>}
             </p>
             <ActionForm action={startSeriesAction} className="flex flex-wrap items-end gap-3">
-              <label className="text-sm">
-                <span className="mb-1 block font-medium">First video goes public (India time)</span>
-                <input name="firstSlot" type="datetime-local" className="input" defaultValue={istInput(v.defaultFirstSlot)} />
-              </label>
               {v.levelsApproved && <SubmitButton>Start the series</SubmitButton>}
               <FormMessage />
             </ActionForm>
@@ -158,7 +154,7 @@ export default function FlagSeriesPage() {
         ) : (
           <div className="flex flex-wrap items-center gap-3 text-sm">
             <span>
-              Started {ist(s.startedAt)} · first video public {ist(s.firstSlot)}
+              Started {ist(s.startedAt)} · {s.firstSlot ? <>level 1 public {ist(s.firstSlot)}</> : "level 1 goes public as soon as you approve both of its videos"}
             </span>
             <Switch what="paused" on={s.paused} onLabel="Resume" offLabel="Pause" />
           </div>
