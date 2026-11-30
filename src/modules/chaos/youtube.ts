@@ -25,7 +25,8 @@ const fileFor = (ch: Channel) => (ch === "edu" ? path.join(CHAOS_HOME, "youtube-
 const where = (ch: Channel) => (ch === "edu" ? "Edu videos → Settings" : "Chaos Creators → YouTube");
 const P_SECRET = "chaos.youtube.clientSecret";
 const P_REFRESH = "chaos.youtube.refreshToken";
-export const YT_SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly"];
+// force-ssl (30 Nov): lets the Flag Flash series move an uploaded video's publish time (videos.update)
+export const YT_SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly", "https://www.googleapis.com/auth/youtube.force-ssl"];
 export const CALLBACK_PATH = "/chaos/youtube/callback";
 export const STATE_COOKIE = "chaos_yt_state";
 
@@ -217,6 +218,8 @@ async function apiError(r: Response | { status: number; text: string }, what: st
     invalidTitle: "YouTube didn't accept the title.",
     invalidDescription: "YouTube didn't accept the description.",
     invalidTags: "YouTube didn't accept the tags.",
+    insufficientPermissions: "YouTube needs one more permission to change uploaded videos: connect YouTube again (Chaos Creators → YouTube).",
+    invalidPublishAt: "YouTube didn't accept the new publish time.",
   };
   return known[reason] ?? `YouTube error ${r.status}${reason ? ` (${reason})` : ""}: ${message}`;
 }
@@ -384,6 +387,36 @@ export async function setThumbnailFile(videoId: string, file: string, ch: Channe
     console.error(`[youtube thumbnail] ${videoId}: ${r.status} ${text.slice(0, 600)}`);
     throw new UserError(await apiError({ status: r.status, text }, "thumbnail"));
   }
+}
+
+/**
+ * Moves a still-private video's scheduled publish time (and, when given, swaps its description).
+ * Returns "public" without changing anything if the video is no longer private.
+ */
+export async function reschedulePublish(videoId: string, publishAt: string, description?: string, ch: Channel = "chaos"): Promise<"done" | "public"> {
+  const token = await accessToken(ch);
+  const got = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,status&id=${encodeURIComponent(videoId)}`, { headers: { Authorization: `Bearer ${token}` } });
+  if (!got.ok) throw new UserError(await apiError(got, "video"));
+  type Sn = { title?: string; tags?: string[]; categoryId?: string; defaultLanguage?: string; defaultAudioLanguage?: string };
+  type St = { privacyStatus?: string; embeddable?: boolean; license?: string; publicStatsViewable?: boolean };
+  const v = ((await got.json()) as { items?: { snippet: Sn; status: St }[] }).items?.[0];
+  if (!v) throw new UserError(`YouTube can't find video ${videoId} (deleted?).`);
+  if (v.status.privacyStatus !== "private") return "public";
+  // an update replaces the whole part, so everything that should stay is sent back
+  const body = {
+    id: videoId,
+    status: { privacyStatus: "private", publishAt, selfDeclaredMadeForKids: false, embeddable: v.status.embeddable ?? true, license: v.status.license ?? "youtube", publicStatsViewable: v.status.publicStatsViewable ?? true },
+    ...(description !== undefined
+      ? { snippet: { title: v.snippet.title, description: clean(description), tags: v.snippet.tags, categoryId: v.snippet.categoryId, defaultLanguage: v.snippet.defaultLanguage, defaultAudioLanguage: v.snippet.defaultAudioLanguage } }
+      : {}),
+  };
+  const r = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=${description !== undefined ? "snippet,status" : "status"}`, {
+    method: "PUT",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json; charset=UTF-8" },
+    body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new UserError(await apiError(r, "video"));
+  return "done";
 }
 
 /**

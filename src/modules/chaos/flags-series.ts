@@ -7,7 +7,7 @@ import { COUNTRIES, FLAG_POOLS, TWIN_PAIRS, SERIES_ROUNDS, TYPE_POOL, levelOptio
 import { addFlagsLog } from "./flags-log";
 import { CHAOS_ASSETS, createFlagsJob, getJob, isRunning, jobDir, listJobs, thumbPath, videoPath } from "./jobs";
 import type { VideoFormat } from "./csv";
-import { uploadVideoFile, youtubeConnection, type UploadState } from "./youtube";
+import { reschedulePublish, uploadVideoFile, youtubeConnection, type UploadState } from "./youtube";
 import { canvaThumbnailForJob } from "./canva-jobs";
 
 // The Flag Flash series (Rahul, 28 Nov 2026): 25 levels in levels.csv, each made as a Short (3 rounds)
@@ -241,6 +241,11 @@ export type SeriesState = {
   startedAt?: string;
   firstSlot?: string;
   slotHours: number;
+  /** "HH:MM" India time: one level (its Short + YouTube video) goes public every night at this time,
+   *  instead of every slotHours (Rahul, 30 Nov: 8 pm). Already-uploaded videos are moved to match. */
+  dailyAtIst?: string;
+  /** Why moving uploaded videos to their new time last failed (e.g. YouTube needs reconnecting) */
+  rescheduleProblem?: { at: string; text: string };
   autoApprove: boolean;
   paused: boolean;
   /** Videos made ahead of the next upload */
@@ -252,7 +257,7 @@ export type SeriesState = {
   log: { at: string; text: string }[];
 };
 
-const fresh = (): SeriesState => ({ slotHours: 20, autoApprove: false, paused: false, makeAhead: 4, makeGapMinutes: 60, canvaThumbnails: true, items: [], log: [] });
+const fresh = (): SeriesState => ({ slotHours: 24, dailyAtIst: "20:00", autoApprove: false, paused: false, makeAhead: 4, makeGapMinutes: 60, canvaThumbnails: true, items: [], log: [] });
 
 export function readSeries(): SeriesState {
   try {
@@ -358,10 +363,114 @@ function slotFor(s: SeriesState, i: number, now: number) {
   const it = s.items[i]!;
   const mate = s.items.find((x) => x !== it && x.level === it.level && x.publishAt);
   if (mate) return Math.max(Date.parse(mate.publishAt!), now + 5 * 60_000);
+  if (s.dailyAtIst) {
+    const prevD = s.items.slice(0, i).reverse().find((x) => x.publishAt && x.level !== it.level);
+    // level 1 keeps its zero hour; every next level: the first night after the one before it
+    return prevD ? nextDaily(s.dailyAtIst, Math.max(Date.parse(prevD.publishAt!) + HOUR, now + 10 * 60_000)) : Math.max(Date.parse(s.firstSlot!), now + 10 * 60_000);
+  }
   let t = Date.parse(s.firstSlot!) + slotNo(s, i) * s.slotHours * HOUR;
   const prev = s.items.slice(0, i).reverse().find((x) => x.publishAt && x.level !== it.level);
   if (prev) t = Math.max(t, Date.parse(prev.publishAt!) + s.slotHours * HOUR);
   return Math.max(t, now + 10 * 60_000);
+}
+
+/** The first dailyAt ("HH:MM" India time) at or after t. */
+function nextDaily(dailyAt: string, t: number) {
+  const [h, m] = dailyAt.split(":").map(Number);
+  const day = Math.floor((t + IST) / (24 * HOUR)) * 24 * HOUR - IST; // midnight India time
+  let at = day + (h! * 60 + (m ?? 0)) * 60_000;
+  while (at < t) at += 24 * HOUR;
+  return at;
+}
+
+/** Nightly mode: when each level should go public. A level whose video is public (or about to be) keeps
+ *  its time; every later level gets the first night after the level before it. index -> time. */
+export function plannedTimes(s: SeriesState, now: number): Map<number, number> {
+  const out = new Map<number, number>();
+  const byLevel = new Map<number, number>();
+  let prev = 0;
+  s.items.forEach((it, i) => {
+    let t = byLevel.get(it.level);
+    if (t === undefined) {
+      const fixed = s.items.filter((x) => x.level === it.level && x.publishAt && Date.parse(x.publishAt) <= now + 15 * 60_000);
+      if (fixed.length) t = Math.min(...fixed.map((x) => Date.parse(x.publishAt!)));
+      else if (!prev) t = s.firstSlot ? Date.parse(s.firstSlot) : NaN;
+      else t = nextDaily(s.dailyAtIst!, Math.max(prev + HOUR, now + 15 * 60_000));
+      byLevel.set(it.level, t);
+      if (!Number.isNaN(t)) prev = t;
+    }
+    if (!Number.isNaN(t)) out.set(i, t);
+  });
+  return out;
+}
+
+const ampm = (hhmm: string) => {
+  const [h, m] = hhmm.split(":").map(Number);
+  return `${((h! + 11) % 12) + 1}${m ? `:${String(m).padStart(2, "0")}` : ""} ${h! < 12 ? "am" : "pm"}`;
+};
+
+/** "every night at 8 pm (India time)" / "every 20 hours", for the descriptions and the page. */
+export const howOften = (s: Pick<SeriesState, "dailyAtIst" | "slotHours">) => (s.dailyAtIst ? `every night at ${ampm(s.dailyAtIst)} (India time)` : everyText(s.slotHours));
+
+/** The "📅 HOW OFTEN" sentence of a full video's description (the line it is in also says how to climb). */
+const oftenSentence = (often: string, fullRounds: number) => `A new Flag Flash level ${often}, as a quick Short and a full ${fullRounds}-round video.`;
+const OFTEN_RE = /^A new Flag Flash (?:video|level) .*?(?= Start at level 1)/m;
+
+/**
+ * Nightly mode: moves uploaded, still-private videos to their planned night (Rahul, 30 Nov: "the ones
+ * which are uploaded also") and brings their "how often" line up to date. A few per tick; reads and
+ * writes the state fresh around every YouTube call so nothing else's change is lost.
+ */
+async function rescheduleUploaded() {
+  let s = readSeries();
+  if (!s.dailyAtIst || !s.firstSlot || !youtubeConnection().connected || s.items.some((x) => x.status === "uploading")) return;
+  const p = s.rescheduleProblem;
+  const conn = youtubeConnection();
+  // after a failure wait 30 minutes, or until YouTube is connected again
+  if (p && Date.now() - Date.parse(p.at) < 30 * 60_000 && !(conn.connectedAt && conn.connectedAt > p.at)) return;
+  const now = Date.now();
+  const plan = plannedTimes(s, now);
+  const often = howOften(s);
+  let moved = 0;
+  for (let i = 0; i < s.items.length && moved < 6; i++) {
+    const it = s.items[i]!;
+    const at = plan.get(i);
+    if (it.status !== "scheduled" || !it.videoId || !it.publishAt || at === undefined || Date.parse(it.publishAt) <= now + 15 * 60_000) continue;
+    const metaFile = it.jobId ? path.join(jobDir(it.jobId), "youtube-meta.json") : "";
+    let meta: { description: string } | null = null;
+    try {
+      meta = metaFile ? (JSON.parse(fs.readFileSync(metaFile, "utf8")) as { description: string }) : null;
+    } catch {
+      /* no meta: only the time is moved */
+    }
+    const newDesc = meta && it.format === "youtube" ? meta.description.replace(OFTEN_RE, oftenSentence(often, SERIES_ROUNDS.youtube)) : undefined;
+    const descChanged = newDesc !== undefined && newDesc !== meta!.description;
+    if (Math.abs(Date.parse(it.publishAt) - at) < 60_000 && !descChanged) continue;
+    try {
+      const r = await reschedulePublish(it.videoId, new Date(at).toISOString(), descChanged ? newDesc : undefined);
+      s = readSeries();
+      const it2 = s.items.find((x) => x.level === it.level && x.format === it.format)!;
+      if (r === "public") {
+        it2.publishAt = new Date(Math.min(now, Date.parse(it2.publishAt!))).toISOString(); // went public some other way: keep it
+        logIt(s, `Level ${it.level} ${it.format === "youtube" ? "YouTube video" : "Short"} is already public, so its time stays.`);
+      } else {
+        const was = it2.publishAt!;
+        Object.assign(it2, { publishAt: new Date(at).toISOString(), updatedAt: new Date().toISOString() });
+        if (descChanged) fs.writeFileSync(metaFile, JSON.stringify({ ...meta, description: newDesc }, null, 1), "utf8");
+        logIt(s, `Level ${it.level} ${it.format === "youtube" ? "YouTube video" : "Short"} moved: public ${fmtIst(at)} (was ${fmtIst(Date.parse(was))}).`);
+      }
+      s.rescheduleProblem = undefined;
+      writeSeries(s);
+      moved++;
+    } catch (e) {
+      s = readSeries();
+      const text = e instanceof Error ? e.message : String(e);
+      if (s.rescheduleProblem?.text !== text) logIt(s, `Couldn't move uploaded videos to their new time: ${text}`);
+      s.rescheduleProblem = { at: new Date().toISOString(), text };
+      writeSeries(s);
+      return;
+    }
+  }
 }
 
 const range = (a: number, b: number, unit = "") => (a === b ? `${a}${unit}` : `${a}–${b}${unit}`);
@@ -391,7 +500,7 @@ export function stageLines(levels: SeriesLevel[]): string[] {
 const everyText = (h: number) => (h === 24 ? "every day" : h % 24 === 0 ? `every ${h / 24} days` : `every ${h} hours`);
 
 /** YouTube lines for a series video (description elaborated on 29 Nov at Rahul's request). */
-export function seriesYoutube(L: SeriesLevel, format: VideoFormat, rounds: number, levels: SeriesLevel[] = [L], slotHours = 20) {
+export function seriesYoutube(L: SeriesLevel, format: VideoFormat, rounds: number, levels: SeriesLevel[] = [L], often = "every night at 8 pm (India time)") {
   const shorts = format !== "youtube";
   const total = L.find * (rounds - (L.warmup ? 1 : 0));
   const each = L.flagSeconds === 1 ? "one second each" : `${L.flagSeconds} seconds each`;
@@ -436,7 +545,7 @@ export function seriesYoutube(L: SeriesLevel, format: VideoFormat, rounds: numbe
     "Every stage ends with a final level that mixes all its flags.",
     "",
     "📅 HOW OFTEN",
-    `A new Flag Flash video ${everyText(slotHours)}. Every level comes twice: first as a quick Short, then as a full ${fullRounds}-round video. Start at level 1 and climb all ${last} levels to become a Flag Flash Legend!`,
+    `${oftenSentence(often, fullRounds)} Start at level 1 and climb all ${last} levels to become a Flag Flash Legend!`,
     "",
     "🔔 Subscribe to Chaos Creators so you never miss a level.",
         ]),
@@ -453,7 +562,7 @@ export function shortSeconds(L: SeriesLevel, warm: SeriesLevel | null, rounds: n
   return 39 + (warm ? round(warm) + (rounds - 1) * round(L) : rounds * round(L));
 }
 
-function makeItem(it: SeriesItem, levels: SeriesLevel[], slotHours: number) {
+function makeItem(it: SeriesItem, levels: SeriesLevel[], often: string) {
   const L = levels.find((x) => x.n === it.level)!;
   const warm = L.warmup ? levels.find((x) => x.n === L.warmup) ?? null : null;
   let n: number = SERIES_ROUNDS[it.format === "youtube" ? "youtube" : "shorts"];
@@ -464,7 +573,7 @@ function makeItem(it: SeriesItem, levels: SeriesLevel[], slotHours: number) {
   const kept = askPairFor(L, seed, pairs);
   const rounds = pickSeriesRounds(L, warm, n, seed, twinMap(pairs), kept && new Set(kept));
   const ask = kept ? [...kept] : pickAskFlags(L, rounds, seed, pairs);
-  const yt = seriesYoutube(L, it.format, n, levels, slotHours);
+  const yt = seriesYoutube(L, it.format, n, levels, often);
   const job = createFlagsJob({
     title: `Flag Flash Level ${L.n}: ${L.name}`,
     format: it.format,
@@ -484,15 +593,18 @@ function makeItem(it: SeriesItem, levels: SeriesLevel[], slotHours: number) {
 const g = globalThis as unknown as { flagSeriesTimer?: ReturnType<typeof setInterval>; flagSeriesTicking?: boolean };
 
 async function tick() {
-  const s = readSeries();
-  if (!s.startedAt || s.paused) return;
-  if (s.levelsHash !== levelsHash()) {
-    if (!s.log.at(-1)?.text.startsWith("levels.csv changed")) {
-      logIt(s, "levels.csv changed since it was approved: the series waits until you approve it again.");
-      writeSeries(s);
+  const s0 = readSeries();
+  if (!s0.startedAt || s0.paused) return;
+  if (s0.levelsHash !== levelsHash()) {
+    if (!s0.log.at(-1)?.text.startsWith("levels.csv changed")) {
+      logIt(s0, "levels.csv changed since it was approved: the series waits until you approve it again.");
+      writeSeries(s0);
     }
     return;
   }
+  // 0. nightly mode: move already-uploaded videos to their night (reads and writes its own state)
+  await rescheduleUploaded();
+  const s = readSeries();
   const levels = readLevels();
   const now = Date.now();
   let changed = false;
@@ -518,7 +630,7 @@ async function tick() {
   if (next >= 0 && ahead < s.makeAhead && next < firstOpen + s.makeAhead + 1 && !listJobs().some(isRunning) && now >= nextMakeAt(s)) {
     const it = s.items[next]!;
     try {
-      const job = makeItem(it, levels, s.slotHours);
+      const job = makeItem(it, levels, howOften(s));
       Object.assign(it, { status: "making", jobId: job.id, error: undefined, updatedAt: new Date().toISOString() });
       logIt(s, `Making level ${it.level} ${it.format === "youtube" ? "YouTube video (10 rounds)" : "Short (3 rounds)"}.`);
       if (it.format === "youtube" && s.canvaThumbnails) void canvaThumbnailForJob(job.id);
@@ -533,7 +645,7 @@ async function tick() {
     const first = s.items.filter((x) => x.level === s.items[0]!.level);
     if (first.every((x) => x.status === "approved")) {
       s.firstSlot = new Date(now + 10 * 60_000).toISOString();
-      logIt(s, `Level ${first[0]!.level} approved: its Short and YouTube video go public ${fmtIst(Date.parse(s.firstSlot))}, then one level every ${s.slotHours} hours.`);
+      logIt(s, `Level ${first[0]!.level} approved: its Short and YouTube video go public ${fmtIst(Date.parse(s.firstSlot))}, then one level ${howOften(s)}.`);
       changed = true;
     }
   }
@@ -628,12 +740,13 @@ export function seriesView() {
   }
   const recs = levels.length ? recordingList(levels) : [];
   const hash = fs.existsSync(LEVELS_FILE) ? levelsHash() : "";
+  const plan = s.dailyAtIst ? plannedTimes(s, Date.now()) : null;
   const items = (s.items.length ? s.items : itemsFor(levels)).map((it, i) => {
     const job = it.jobId ? getJob(it.jobId) : null;
     return {
       ...it,
       index: i,
-      slot: s.firstSlot && s.items.length ? Date.parse(s.firstSlot) + slotNo(s, i) * s.slotHours * HOUR : null,
+      slot: !s.firstSlot || !s.items.length ? null : plan ? plan.get(i) ?? null : Date.parse(s.firstSlot) + slotNo(s, i) * s.slotHours * HOUR,
       jobStage: job?.status.stage ?? null,
       jobMessage: job?.status.message ?? null,
       duration: job?.status.result?.duration ?? null,
@@ -650,5 +763,6 @@ export function seriesView() {
     connected: youtubeConnection().connected,
     defaultFirstSlot: defaultFirstSlot(),
     nextMakeAt: nextMakeAt(s),
+    howOften: howOften(s),
   };
 }

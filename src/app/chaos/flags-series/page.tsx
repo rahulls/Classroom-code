@@ -37,7 +37,7 @@ export default function FlagSeriesPage() {
         </Link>
         <h1 className="text-2xl font-bold text-[#2a1260]">Flag Flash series</h1>
         <p className="text-sm text-muted">
-          25 levels, each made as a Short (3 rounds) and a YouTube video (10 rounds, the first a warm-up). Each level&apos;s Short and YouTube video go public together, one level every {s.slotHours} hours (about {Math.ceil(((v.levels.length - 1) * s.slotHours) / 24)} days for all {v.levels.length}). Videos are made one at a time with at least {s.makeGapMinutes} minutes&apos; break between them
+          25 levels, each made as a Short (3 rounds) and a YouTube video (10 rounds, the first a warm-up). Each level&apos;s Short and YouTube video go public together, one level {v.howOften} (about {Math.ceil(((v.levels.length - 1) * (s.dailyAtIst ? 24 : s.slotHours)) / 24)} days for all {v.levels.length}). Videos are made one at a time with at least {s.makeGapMinutes} minutes&apos; break between them
           {v.nextMakeAt > Date.now() ? <> (next one can start {ist(v.nextMakeAt)})</> : null}. Videos are uploaded
           private with a publish time, so YouTube makes them public on time even when the laptop is off.
         </p>
@@ -139,11 +139,19 @@ export default function FlagSeriesPage() {
       <section className="card space-y-3">
         <h2 className="font-semibold text-[#2a1260]">3 · Schedule</h2>
         {!v.connected && <p className="text-sm text-bad">The YouTube channel isn&apos;t connected. Connect it on the YouTube page first.</p>}
+        {s.rescheduleProblem && (
+          <p className="text-sm text-bad">
+            Uploaded videos can&apos;t be moved to their new time yet: {s.rescheduleProblem.text}{" "}
+            <Link href="/chaos/youtube" className="underline">
+              YouTube page
+            </Link>
+          </p>
+        )}
         {!started ? (
           <>
             <p className="text-sm text-muted">
               Starting makes the first videos straight away. Level 1 (its Short and its YouTube video) goes public about 10 minutes after you approve both of them, then
-              one level every {s.slotHours} hours. {v.missingRecordings > 0 && <b className="text-warn">{v.missingRecordings} kid lines aren&apos;t recorded yet: you asked to start after the recordings.</b>}
+              one level {v.howOften}. {v.missingRecordings > 0 && <b className="text-warn">{v.missingRecordings} kid lines aren&apos;t recorded yet: you asked to start after the recordings.</b>}
             </p>
             <ActionForm action={startSeriesAction} className="flex flex-wrap items-end gap-3">
               {v.levelsApproved && <SubmitButton>Start the series</SubmitButton>}

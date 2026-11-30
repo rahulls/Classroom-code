@@ -4308,6 +4308,4522 @@
      ]
     }
    ]
+  },
+  {
+   "jobId": "mx24zcswf1457f3e",
+   "title": "Flag Flash Level 12: Safari Route",
+   "level": "medium",
+   "format": "shorts",
+   "createdAt": "2026-11-29T17:52:07.572Z",
+   "rounds": [
+    {
+     "show": [
+      "mv",
+      "nz",
+      "ht",
+      "ph",
+      "bh"
+     ],
+     "find": [
+      "ph",
+      "mv"
+     ],
+     "grid": [
+      "cu",
+      "pt",
+      "za",
+      "bg",
+      "au",
+      "ph",
+      "gb",
+      "it",
+      "om",
+      "mc",
+      "ba",
+      "mv"
+     ],
+     "flagSeconds": 2,
+     "searchSeconds": 20,
+     "warmup": 11
+    },
+    {
+     "show": [
+      "ma",
+      "zm",
+      "lr",
+      "et",
+      "mz"
+     ],
+     "find": [
+      "mz",
+      "zm"
+     ],
+     "grid": [
+      "ao",
+      "me",
+      "th",
+      "nl",
+      "sd",
+      "mx",
+      "ro",
+      "cn",
+      "zw",
+      "no",
+      "jm",
+      "zm",
+      "td",
+      "ar",
+      "mz",
+      "cm",
+      "pe",
+      "it",
+      "bg",
+      "rs"
+     ]
+    }
+   ]
+  },
+  {
+   "jobId": "mx27ohvjeff78272",
+   "title": "Flag Flash Level 12: Safari Route",
+   "level": "medium",
+   "format": "youtube",
+   "createdAt": "2026-11-29T19:07:39.807Z",
+   "rounds": [
+    {
+     "show": [
+      "bs",
+      "ph",
+      "tt",
+      "gb",
+      "nz"
+     ],
+     "find": [
+      "gb",
+      "nz"
+     ],
+     "grid": [
+      "au",
+      "sn",
+      "mx",
+      "cr",
+      "hr",
+      "ad",
+      "sg",
+      "zm",
+      "gb",
+      "bg",
+      "ru",
+      "nz"
+     ],
+     "flagSeconds": 2,
+     "searchSeconds": 20,
+     "warmup": 11
+    },
+    {
+     "show": [
+      "zw",
+      "gh",
+      "na",
+      "ly",
+      "ci"
+     ],
+     "find": [
+      "ly",
+      "ci"
+     ],
+     "grid": [
+      "td",
+      "bd",
+      "ch",
+      "cd",
+      "mz",
+      "pw",
+      "ie",
+      "ly",
+      "cy",
+      "sd",
+      "co",
+      "us",
+      "et",
+      "eg",
+      "cg",
+      "ar",
+      "ro",
+      "ci",
+      "in",
+      "ua"
+     ]
+    },
+    {
+     "show": [
+      "cg",
+      "bw",
+      "sn",
+      "td",
+      "ma"
+     ],
+     "find": [
+      "td",
+      "sn"
+     ],
+     "grid": [
+      "fi",
+      "cn",
+      "sd",
+      "pa",
+      "lv",
+      "br",
+      "il",
+      "kw",
+      "td",
+      "cy",
+      "sn",
+      "np",
+      "mk",
+      "it",
+      "lb",
+      "zm",
+      "py",
+      "ye",
+      "ro",
+      "tz"
+     ]
+    },
+    {
+     "show": [
+      "ne",
+      "eg",
+      "mz",
+      "ke",
+      "cm"
+     ],
+     "find": [
+      "ke",
+      "ne"
+     ],
+     "grid": [
+      "iq",
+      "in",
+      "gt",
+      "ke",
+      "tr",
+      "ml",
+      "pl",
+      "de",
+      "lk",
+      "ne",
+      "cz",
+      "hr",
+      "at",
+      "ro",
+      "ie",
+      "za",
+      "si",
+      "kr",
+      "md",
+      "ee"
+     ]
+    },
+    {
+     "show": [
+      "ao",
+      "za",
+      "tz",
+      "ng",
+      "zm"
+     ],
+     "find": [
+      "ao",
+      "za"
+     ],
+     "grid": [
+      "ie",
+      "ao",
+      "ye",
+      "om",
+      "sk",
+      "lr",
+      "ru",
+      "la",
+      "iq",
+      "ee",
+      "kz",
+      "br",
+      "ht",
+      "me",
+      "id",
+      "kw",
+      "tn",
+      "za",
+      "pe",
+      "at"
+     ]
+    },
+    {
+     "show": [
+      "tn",
+      "et",
+      "lr",
+      "cd",
+      "gn"
+     ],
+     "find": [
+      "cd",
+      "gn"
+     ],
+     "grid": [
+      "sn",
+      "sv",
+      "mn",
+      "bt",
+      "cd",
+      "ro",
+      "qa",
+      "gt",
+      "af",
+      "by",
+      "ad",
+      "at",
+      "lk",
+      "hn",
+      "se",
+      "pw",
+      "gr",
+      "gn",
+      "bg",
+      "it"
+     ]
+    },
+    {
+     "show": [
+      "ml",
+      "dz",
+      "sd",
+      "ug",
+      "ro"
+     ],
+     "find": [
+      "ml",
+      "dz"
+     ],
+     "grid": [
+      "sa",
+      "it",
+      "ht",
+      "th",
+      "kr",
+      "ec",
+      "id",
+      "lt",
+      "lb",
+      "si",
+      "me",
+      "mx",
+      "hu",
+      "td",
+      "dz",
+      "pa",
+      "bt",
+      "np",
+      "gn",
+      "ml"
+     ]
+    },
+    {
+     "show": [
+      "nl",
+      "kr",
+      "hr",
+      "lv",
+      "ht"
+     ],
+     "find": [
+      "hr",
+      "kr"
+     ],
+     "grid": [
+      "kr",
+      "pk",
+      "de",
+      "it",
+      "py",
+      "ge",
+      "lu",
+      "be",
+      "bh",
+      "dk",
+      "md",
+      "cu",
+      "se",
+      "id",
+      "kz",
+      "al",
+      "pt",
+      "hr",
+      "sk",
+      "ir"
+     ]
+    },
+    {
+     "show": [
+      "pk",
+      "mt",
+      "bt",
+      "us",
+      "au"
+     ],
+     "find": [
+      "bt",
+      "us"
+     ],
+     "grid": [
+      "be",
+      "cr",
+      "us",
+      "bg",
+      "gt",
+      "bt",
+      "pa",
+      "mx",
+      "is",
+      "uy",
+      "ye",
+      "me",
+      "cl",
+      "sy",
+      "ch",
+      "by",
+      "my",
+      "ve",
+      "rs",
+      "nz"
+     ]
+    },
+    {
+     "show": [
+      "om",
+      "bo",
+      "pt",
+      "bd",
+      "sy"
+     ],
+     "find": [
+      "bd",
+      "bo"
+     ],
+     "grid": [
+      "kh",
+      "gr",
+      "rs",
+      "al",
+      "cz",
+      "az",
+      "lt",
+      "bd",
+      "sk",
+      "il",
+      "bo",
+      "bh",
+      "gt",
+      "fr",
+      "mc",
+      "tr",
+      "ad",
+      "ae",
+      "pl",
+      "np"
+     ]
+    }
+   ]
+  },
+  {
+   "jobId": "mx2bptpg55c7aa7b",
+   "title": "Flag Flash Level 13: Animal Island",
+   "level": "medium",
+   "format": "shorts",
+   "createdAt": "2026-11-29T21:00:40.229Z",
+   "rounds": [
+    {
+     "show": [
+      "ht",
+      "sg",
+      "ie",
+      "do",
+      "cy"
+     ],
+     "find": [
+      "sg",
+      "ie"
+     ],
+     "grid": [
+      "lr",
+      "ie",
+      "am",
+      "sg",
+      "ad",
+      "id",
+      "bw",
+      "ci",
+      "kz",
+      "hu",
+      "na",
+      "cu"
+     ],
+     "flagSeconds": 2,
+     "searchSeconds": 20,
+     "warmup": 11
+    },
+    {
+     "show": [
+      "al",
+      "bt",
+      "ug",
+      "md",
+      "kz"
+     ],
+     "find": [
+      "md",
+      "bt",
+      "ug",
+      "kz",
+      "al"
+     ],
+     "grid": [
+      "vn",
+      "ro",
+      "bt",
+      "mv",
+      "tr",
+      "md",
+      "za",
+      "si",
+      "cg",
+      "my",
+      "bo",
+      "ye",
+      "at",
+      "lb",
+      "kz",
+      "zm",
+      "ug",
+      "jm",
+      "bw",
+      "al"
+     ]
+    }
+   ]
+  },
+  {
+   "jobId": "mx2e3zzrfc048fc6",
+   "title": "Flag Flash Level 13: Animal Island",
+   "level": "medium",
+   "format": "youtube",
+   "createdAt": "2026-11-29T22:07:40.793Z",
+   "rounds": [
+    {
+     "show": [
+      "cy",
+      "jp",
+      "gb",
+      "cu",
+      "mt"
+     ],
+     "find": [
+      "cu",
+      "cy"
+     ],
+     "grid": [
+      "tr",
+      "vn",
+      "si",
+      "gr",
+      "cu",
+      "gn",
+      "kr",
+      "ge",
+      "cd",
+      "za",
+      "am",
+      "cy"
+     ],
+     "flagSeconds": 2,
+     "searchSeconds": 20,
+     "warmup": 11
+    },
+    {
+     "show": [
+      "al",
+      "zm",
+      "kz",
+      "me",
+      "rs"
+     ],
+     "find": [
+      "zm",
+      "rs",
+      "me",
+      "kz",
+      "al"
+     ],
+     "grid": [
+      "ua",
+      "sa",
+      "kz",
+      "ba",
+      "pt",
+      "lt",
+      "lr",
+      "rs",
+      "al",
+      "az",
+      "pe",
+      "ve",
+      "ir",
+      "me",
+      "ae",
+      "tn",
+      "uz",
+      "cz",
+      "gr",
+      "zm"
+     ]
+    },
+    {
+     "show": [
+      "eg",
+      "ad",
+      "zw",
+      "lk",
+      "ec"
+     ],
+     "find": [
+      "zw",
+      "eg",
+      "ec",
+      "lk",
+      "ad"
+     ],
+     "grid": [
+      "eg",
+      "ma",
+      "uy",
+      "ca",
+      "kh",
+      "tr",
+      "ph",
+      "py",
+      "np",
+      "pt",
+      "sa",
+      "ng",
+      "zw",
+      "lk",
+      "gt",
+      "ci",
+      "ad",
+      "co",
+      "qa",
+      "ec"
+     ]
+    },
+    {
+     "show": [
+      "bo",
+      "mx",
+      "md",
+      "ug",
+      "bt"
+     ],
+     "find": [
+      "md",
+      "mx",
+      "ug",
+      "bo",
+      "bt"
+     ],
+     "grid": [
+      "no",
+      "tt",
+      "id",
+      "ug",
+      "cd",
+      "pe",
+      "ly",
+      "fi",
+      "lu",
+      "jo",
+      "mx",
+      "it",
+      "bt",
+      "ca",
+      "pt",
+      "md",
+      "tn",
+      "nz",
+      "vn",
+      "bo"
+     ]
+    },
+    {
+     "show": [
+      "lt",
+      "ru",
+      "bh",
+      "nz",
+      "do"
+     ],
+     "find": [
+      "ru",
+      "nz",
+      "lt",
+      "bh",
+      "do"
+     ],
+     "grid": [
+      "bd",
+      "lt",
+      "ie",
+      "ar",
+      "pl",
+      "au",
+      "il",
+      "ru",
+      "tt",
+      "do",
+      "nz",
+      "es",
+      "cn",
+      "ch",
+      "uy",
+      "ke",
+      "sy",
+      "sk",
+      "in",
+      "bh"
+     ]
+    },
+    {
+     "show": [
+      "ne",
+      "cd",
+      "ae",
+      "gt",
+      "cl"
+     ],
+     "find": [
+      "ae",
+      "ne",
+      "gt",
+      "cl",
+      "cd"
+     ],
+     "grid": [
+      "sg",
+      "ly",
+      "gt",
+      "cd",
+      "gr",
+      "kh",
+      "ae",
+      "br",
+      "cl",
+      "co",
+      "et",
+      "lu",
+      "ro",
+      "ne",
+      "kw",
+      "cz",
+      "ng",
+      "qa",
+      "my",
+      "ke"
+     ]
+    },
+    {
+     "show": [
+      "sa",
+      "ar",
+      "id",
+      "tz",
+      "ml"
+     ],
+     "find": [
+      "id",
+      "ml",
+      "tz",
+      "sa",
+      "ar"
+     ],
+     "grid": [
+      "bs",
+      "gr",
+      "ml",
+      "tt",
+      "ht",
+      "ca",
+      "ar",
+      "tz",
+      "ma",
+      "dz",
+      "si",
+      "my",
+      "ch",
+      "id",
+      "lr",
+      "pl",
+      "sn",
+      "fi",
+      "cn",
+      "sa"
+     ]
+    },
+    {
+     "show": [
+      "bd",
+      "mk",
+      "ni",
+      "sy",
+      "ke"
+     ],
+     "find": [
+      "mk",
+      "ni",
+      "sy",
+      "bd",
+      "ke"
+     ],
+     "grid": [
+      "za",
+      "bd",
+      "af",
+      "pt",
+      "ci",
+      "my",
+      "am",
+      "lb",
+      "ee",
+      "ni",
+      "ke",
+      "sv",
+      "gr",
+      "co",
+      "sy",
+      "tn",
+      "qa",
+      "mk",
+      "ng",
+      "at"
+     ]
+    },
+    {
+     "show": [
+      "np",
+      "sn",
+      "th",
+      "bs",
+      "gh"
+     ],
+     "find": [
+      "sn",
+      "bs",
+      "gh",
+      "np",
+      "th"
+     ],
+     "grid": [
+      "ml",
+      "ng",
+      "qa",
+      "ci",
+      "gh",
+      "th",
+      "bs",
+      "pt",
+      "in",
+      "ro",
+      "np",
+      "et",
+      "nl",
+      "bg",
+      "pe",
+      "es",
+      "sn",
+      "la",
+      "co",
+      "pk"
+     ]
+    },
+    {
+     "show": [
+      "tn",
+      "dz",
+      "sk",
+      "jo",
+      "za"
+     ],
+     "find": [
+      "dz",
+      "za",
+      "sk",
+      "tn",
+      "jo"
+     ],
+     "grid": [
+      "is",
+      "sg",
+      "za",
+      "dz",
+      "sk",
+      "ba",
+      "jo",
+      "ch",
+      "hr",
+      "kh",
+      "af",
+      "cn",
+      "na",
+      "tn",
+      "tt",
+      "mn",
+      "ee",
+      "lr",
+      "la",
+      "ru"
+     ]
+    }
+   ]
+  },
+  {
+   "jobId": "mx2hbrlz185e5625",
+   "title": "Flag Flash Level 14: Ten Ports",
+   "level": "medium",
+   "format": "shorts",
+   "createdAt": "2026-11-29T23:37:42.024Z",
+   "rounds": [
+    {
+     "show": [
+      "mv",
+      "bs",
+      "gb",
+      "tt",
+      "jm"
+     ],
+     "find": [
+      "gb",
+      "bs"
+     ],
+     "grid": [
+      "cy",
+      "sk",
+      "pw",
+      "bs",
+      "il",
+      "by",
+      "lr",
+      "hn",
+      "de",
+      "ge",
+      "gn",
+      "gb"
+     ],
+     "flagSeconds": 2,
+     "searchSeconds": 20,
+     "warmup": 11
+    },
+    {
+     "show": [
+      "uz",
+      "qa",
+      "sy",
+      "iq",
+      "kw",
+      "jo",
+      "bh",
+      "om",
+      "lb",
+      "az"
+     ],
+     "find": [
+      "lb",
+      "bh"
+     ],
+     "grid": [
+      "ee",
+      "bh",
+      "am",
+      "lb",
+      "ca",
+      "fr",
+      "lr",
+      "af",
+      "in",
+      "kz",
+      "bw",
+      "fi",
+      "ir",
+      "cd",
+      "gr",
+      "be",
+      "ps",
+      "lt",
+      "si",
+      "lu"
+     ]
+    }
+   ]
+  },
+  {
+   "jobId": "mx2jpxy1b2ef13be",
+   "title": "Flag Flash Level 14: Ten Ports",
+   "level": "medium",
+   "format": "youtube",
+   "createdAt": "2026-11-30T00:44:42.650Z",
+   "rounds": [
+    {
+     "show": [
+      "bs",
+      "jm",
+      "ht",
+      "mt",
+      "ph"
+     ],
+     "find": [
+      "ph",
+      "bs"
+     ],
+     "grid": [
+      "kr",
+      "md",
+      "bs",
+      "sd",
+      "br",
+      "gh",
+      "ph",
+      "bw",
+      "mz",
+      "ae",
+      "na",
+      "ye"
+     ],
+     "flagSeconds": 2,
+     "searchSeconds": 20,
+     "warmup": 11
+    },
+    {
+     "show": [
+      "jo",
+      "af",
+      "sy",
+      "uz",
+      "ye",
+      "ir",
+      "bh",
+      "il",
+      "lb",
+      "am"
+     ],
+     "find": [
+      "am",
+      "il"
+     ],
+     "grid": [
+      "am",
+      "co",
+      "la",
+      "cg",
+      "pa",
+      "az",
+      "il",
+      "dk",
+      "ro",
+      "sa",
+      "lu",
+      "pe",
+      "eg",
+      "ps",
+      "gt",
+      "es",
+      "no",
+      "sg",
+      "iq",
+      "tt"
+     ]
+    },
+    {
+     "show": [
+      "ae",
+      "tr",
+      "ge",
+      "kz",
+      "om",
+      "sa",
+      "az",
+      "iq",
+      "qa",
+      "ru"
+     ],
+     "find": [
+      "az",
+      "ae"
+     ],
+     "grid": [
+      "dk",
+      "th",
+      "nl",
+      "ca",
+      "ae",
+      "gr",
+      "ng",
+      "cn",
+      "cu",
+      "az",
+      "nz",
+      "ug",
+      "pk",
+      "tn",
+      "ao",
+      "ye",
+      "ni",
+      "za",
+      "kw",
+      "gn"
+     ]
+    },
+    {
+     "show": [
+      "kw",
+      "cn",
+      "ao",
+      "lv",
+      "bg",
+      "mk",
+      "et",
+      "ve",
+      "ro",
+      "np"
+     ],
+     "find": [
+      "ro",
+      "kw"
+     ],
+     "grid": [
+      "ae",
+      "co",
+      "at",
+      "kw",
+      "se",
+      "hr",
+      "dz",
+      "au",
+      "pt",
+      "my",
+      "ro",
+      "sg",
+      "nz",
+      "bw",
+      "ua",
+      "cy",
+      "dk",
+      "zm",
+      "pl",
+      "za"
+     ]
+    },
+    {
+     "show": [
+      "nz",
+      "fr",
+      "cz",
+      "cd",
+      "gb",
+      "hu",
+      "vn",
+      "th",
+      "gt",
+      "by"
+     ],
+     "find": [
+      "cz",
+      "vn"
+     ],
+     "grid": [
+      "mz",
+      "me",
+      "mx",
+      "ly",
+      "na",
+      "co",
+      "cz",
+      "cm",
+      "us",
+      "ca",
+      "ci",
+      "dk",
+      "my",
+      "nl",
+      "vn",
+      "gn",
+      "la",
+      "hn",
+      "pt",
+      "tz"
+     ]
+    },
+    {
+     "show": [
+      "si",
+      "pa",
+      "bo",
+      "jp",
+      "ne",
+      "uy",
+      "ec",
+      "dk",
+      "mm",
+      "td"
+     ],
+     "find": [
+      "ne",
+      "bo"
+     ],
+     "grid": [
+      "cm",
+      "de",
+      "ly",
+      "bo",
+      "in",
+      "pw",
+      "ne",
+      "hr",
+      "cy",
+      "tz",
+      "cg",
+      "mn",
+      "ba",
+      "be",
+      "mv",
+      "sk",
+      "ch",
+      "cr",
+      "ni",
+      "eg"
+     ]
+    },
+    {
+     "show": [
+      "cm",
+      "pe",
+      "gh",
+      "mx",
+      "zm",
+      "me",
+      "ug",
+      "in",
+      "ie",
+      "pk"
+     ],
+     "find": [
+      "ie",
+      "ug"
+     ],
+     "grid": [
+      "ni",
+      "ua",
+      "pl",
+      "dz",
+      "co",
+      "be",
+      "ne",
+      "kr",
+      "fi",
+      "ie",
+      "hr",
+      "it",
+      "cl",
+      "ch",
+      "mz",
+      "py",
+      "ug",
+      "la",
+      "kh",
+      "sg"
+     ]
+    },
+    {
+     "show": [
+      "ba",
+      "do",
+      "lu",
+      "bw",
+      "tz",
+      "ly",
+      "ch",
+      "id",
+      "bd",
+      "be"
+     ],
+     "find": [
+      "ch",
+      "do"
+     ],
+     "grid": [
+      "mv",
+      "de",
+      "sg",
+      "br",
+      "nl",
+      "es",
+      "ci",
+      "dz",
+      "pl",
+      "mz",
+      "ma",
+      "tn",
+      "cr",
+      "se",
+      "pw",
+      "do",
+      "mn",
+      "ch",
+      "ar",
+      "eg"
+     ]
+    },
+    {
+     "show": [
+      "tn",
+      "ma",
+      "co",
+      "cg",
+      "gr",
+      "ua",
+      "za",
+      "ci",
+      "sg",
+      "au"
+     ],
+     "find": [
+      "gr",
+      "tn"
+     ],
+     "grid": [
+      "tn",
+      "es",
+      "se",
+      "nl",
+      "cu",
+      "gr",
+      "py",
+      "it",
+      "lt",
+      "tr",
+      "rs",
+      "ml",
+      "sd",
+      "al",
+      "fi",
+      "de",
+      "kh",
+      "nz",
+      "mc",
+      "dz"
+     ]
+    },
+    {
+     "show": [
+      "sv",
+      "py",
+      "us",
+      "md",
+      "kh",
+      "kr",
+      "br",
+      "pw",
+      "mz",
+      "pl"
+     ],
+     "find": [
+      "py",
+      "sv"
+     ],
+     "grid": [
+      "sk",
+      "mc",
+      "gn",
+      "eg",
+      "cr",
+      "ml",
+      "lk",
+      "py",
+      "sn",
+      "ro",
+      "hn",
+      "cl",
+      "nl",
+      "lt",
+      "zw",
+      "rs",
+      "se",
+      "sv",
+      "fi",
+      "at"
+     ]
+    }
+   ]
+  },
+  {
+   "jobId": "mx2msk5j0504e468",
+   "title": "Flag Flash Level 15: Captain's Challenge",
+   "level": "medium",
+   "format": "shorts",
+   "createdAt": "2026-11-30T02:10:43.593Z",
+   "rounds": [
+    {
+     "show": [
+      "id",
+      "ht",
+      "tt",
+      "ie",
+      "mv"
+     ],
+     "find": [
+      "mv",
+      "ht"
+     ],
+     "grid": [
+      "ht",
+      "mc",
+      "nl",
+      "ng",
+      "ci",
+      "uz",
+      "vn",
+      "hu",
+      "mm",
+      "us",
+      "dz",
+      "mv"
+     ],
+     "flagSeconds": 2,
+     "searchSeconds": 20,
+     "warmup": 11
+    },
+    {
+     "show": [
+      "ci",
+      "me",
+      "np",
+      "cg",
+      "fi",
+      "md",
+      "ua",
+      "ge",
+      "ml",
+      "az"
+     ],
+     "find": [
+      "ci",
+      "az",
+      "ge",
+      "fi",
+      "ua"
+     ],
+     "grid": [
+      "jm",
+      "tr",
+      "ge",
+      "de",
+      "gh",
+      "mk",
+      "hr",
+      "ua",
+      "ni",
+      "ch",
+      "it",
+      "cn",
+      "be",
+      "na",
+      "fi",
+      "ci",
+      "ro",
+      "no",
+      "ke",
+      "az"
+     ]
+    }
+   ]
+  },
+  {
+   "jobId": "mx2p80tj80945a3a",
+   "title": "Flag Flash Level 15: Captain's Challenge",
+   "level": "medium",
+   "format": "youtube",
+   "createdAt": "2026-11-30T03:18:44.273Z",
+   "rounds": [
+    {
+     "show": [
+      "ht",
+      "bh",
+      "sg",
+      "jm",
+      "ph"
+     ],
+     "find": [
+      "ph",
+      "sg"
+     ],
+     "grid": [
+      "td",
+      "dz",
+      "sy",
+      "ph",
+      "es",
+      "sg",
+      "hr",
+      "gb",
+      "mk",
+      "cm",
+      "zm",
+      "ml"
+     ],
+     "flagSeconds": 2,
+     "searchSeconds": 20,
+     "warmup": 11
+    },
+    {
+     "show": [
+      "ci",
+      "si",
+      "sd",
+      "az",
+      "is",
+      "cg",
+      "ke",
+      "gn",
+      "cu",
+      "ca"
+     ],
+     "find": [
+      "cu",
+      "si",
+      "is",
+      "gn",
+      "cg"
+     ],
+     "grid": [
+      "kh",
+      "bw",
+      "gn",
+      "lv",
+      "ar",
+      "sk",
+      "nl",
+      "si",
+      "gt",
+      "is",
+      "us",
+      "cu",
+      "tt",
+      "cg",
+      "ni",
+      "zw",
+      "au",
+      "uz",
+      "id",
+      "ve"
+     ]
+    },
+    {
+     "show": [
+      "br",
+      "ad",
+      "bg",
+      "hr",
+      "fr",
+      "kh",
+      "nz",
+      "ni",
+      "eg",
+      "fi"
+     ],
+     "find": [
+      "nz",
+      "bg",
+      "kh",
+      "br",
+      "ni"
+     ],
+     "grid": [
+      "bg",
+      "ch",
+      "lb",
+      "mv",
+      "cn",
+      "iq",
+      "kh",
+      "uz",
+      "br",
+      "bt",
+      "td",
+      "bs",
+      "be",
+      "id",
+      "it",
+      "nz",
+      "ae",
+      "ni",
+      "cm",
+      "mt"
+     ]
+    },
+    {
+     "show": [
+      "sy",
+      "de",
+      "no",
+      "mz",
+      "ro",
+      "ge",
+      "lu",
+      "il",
+      "py",
+      "af"
+     ],
+     "find": [
+      "de",
+      "py",
+      "no",
+      "lu",
+      "sy"
+     ],
+     "grid": [
+      "lu",
+      "be",
+      "cr",
+      "qa",
+      "py",
+      "gh",
+      "ml",
+      "no",
+      "uz",
+      "de",
+      "sv",
+      "it",
+      "hr",
+      "sa",
+      "lk",
+      "sy",
+      "mm",
+      "do",
+      "pe",
+      "pt"
+     ]
+    },
+    {
+     "show": [
+      "es",
+      "mx",
+      "ly",
+      "pk",
+      "ae",
+      "cy",
+      "my",
+      "ir",
+      "ao",
+      "md"
+     ],
+     "find": [
+      "mx",
+      "ao",
+      "ae",
+      "ly",
+      "cy"
+     ],
+     "grid": [
+      "ae",
+      "sv",
+      "zw",
+      "cd",
+      "cy",
+      "mx",
+      "id",
+      "rs",
+      "sk",
+      "kw",
+      "cn",
+      "ml",
+      "ly",
+      "lr",
+      "do",
+      "la",
+      "ye",
+      "lv",
+      "cz",
+      "ao"
+     ]
+    },
+    {
+     "show": [
+      "mt",
+      "mc",
+      "jp",
+      "gr",
+      "me",
+      "lt",
+      "sa",
+      "th",
+      "kr",
+      "sv"
+     ],
+     "find": [
+      "mc",
+      "mt",
+      "lt",
+      "th",
+      "sv"
+     ],
+     "grid": [
+      "sv",
+      "co",
+      "hn",
+      "mn",
+      "ru",
+      "ng",
+      "ye",
+      "mc",
+      "th",
+      "tn",
+      "bt",
+      "pe",
+      "hu",
+      "bs",
+      "mt",
+      "lv",
+      "au",
+      "lt",
+      "gt",
+      "tz"
+     ]
+    },
+    {
+     "show": [
+      "lk",
+      "uy",
+      "ve",
+      "pa",
+      "ee",
+      "bo",
+      "za",
+      "zw",
+      "id",
+      "lv"
+     ],
+     "find": [
+      "za",
+      "pa",
+      "zw",
+      "id",
+      "ee"
+     ],
+     "grid": [
+      "zm",
+      "be",
+      "bw",
+      "pa",
+      "ie",
+      "zw",
+      "za",
+      "id",
+      "au",
+      "hu",
+      "ml",
+      "cn",
+      "ee",
+      "jo",
+      "pe",
+      "mk",
+      "na",
+      "ma",
+      "td",
+      "uz"
+     ]
+    },
+    {
+     "show": [
+      "in",
+      "ye",
+      "do",
+      "gb",
+      "cm",
+      "us",
+      "jo",
+      "hn",
+      "mv",
+      "gh"
+     ],
+     "find": [
+      "jo",
+      "mv",
+      "us",
+      "do",
+      "cm"
+     ],
+     "grid": [
+      "tt",
+      "jo",
+      "us",
+      "ar",
+      "dz",
+      "mm",
+      "cr",
+      "iq",
+      "pw",
+      "pl",
+      "do",
+      "la",
+      "cm",
+      "ru",
+      "ie",
+      "mv",
+      "tn",
+      "ps",
+      "bt",
+      "td"
+     ]
+    },
+    {
+     "show": [
+      "tt",
+      "rs",
+      "cr",
+      "ne",
+      "ma",
+      "kz",
+      "bt",
+      "at",
+      "et",
+      "bw"
+     ],
+     "find": [
+      "kz",
+      "tt",
+      "et",
+      "bt",
+      "ma"
+     ],
+     "grid": [
+      "mn",
+      "au",
+      "kz",
+      "ar",
+      "tt",
+      "bt",
+      "ma",
+      "et",
+      "it",
+      "pt",
+      "pe",
+      "dz",
+      "vn",
+      "lb",
+      "uz",
+      "tz",
+      "be",
+      "hu",
+      "zm",
+      "pl"
+     ]
+    },
+    {
+     "show": [
+      "co",
+      "pw",
+      "cl",
+      "tr",
+      "lr",
+      "ch",
+      "la",
+      "lb",
+      "ie",
+      "ua"
+     ],
+     "find": [
+      "ie",
+      "tr",
+      "cl",
+      "lr",
+      "pw"
+     ],
+     "grid": [
+      "ba",
+      "td",
+      "ie",
+      "dz",
+      "cd",
+      "hu",
+      "tr",
+      "pw",
+      "sn",
+      "cl",
+      "tn",
+      "sk",
+      "cn",
+      "ng",
+      "al",
+      "au",
+      "np",
+      "lr",
+      "by",
+      "pl"
+     ]
+    }
+   ]
+  },
+  {
+   "jobId": "mx2sl3169524479f",
+   "title": "Flag Flash Level 16: Turbo Start",
+   "level": "medium",
+   "format": "shorts",
+   "createdAt": "2026-11-30T04:52:52.507Z",
+   "rounds": [
+    {
+     "show": [
+      "ie",
+      "gb",
+      "bs",
+      "mt",
+      "nz"
+     ],
+     "find": [
+      "ie",
+      "nz"
+     ],
+     "grid": [
+      "pw",
+      "na",
+      "gr",
+      "au",
+      "bo",
+      "ie",
+      "be",
+      "dk",
+      "eg",
+      "ci",
+      "br",
+      "nz"
+     ],
+     "flagSeconds": 2,
+     "searchSeconds": 20,
+     "warmup": 11
+    },
+    {
+     "show": [
+      "se",
+      "dk",
+      "jm",
+      "au",
+      "fi"
+     ],
+     "find": [
+      "jm",
+      "au"
+     ],
+     "grid": [
+      "ma",
+      "me",
+      "tr",
+      "nz",
+      "no",
+      "bg",
+      "jm",
+      "ae",
+      "au",
+      "ro",
+      "sk",
+      "cg",
+      "ge",
+      "za",
+      "pw",
+      "ne",
+      "qa",
+      "iq",
+      "pa",
+      "ve"
+     ]
+    }
+   ]
+  },
+  {
+   "jobId": "mx2uwpgd537849d5",
+   "title": "Flag Flash Level 16: Turbo Start",
+   "level": "medium",
+   "format": "youtube",
+   "createdAt": "2026-11-30T05:57:54.014Z",
+   "rounds": [
+    {
+     "show": [
+      "jm",
+      "cu",
+      "id",
+      "mv",
+      "lk"
+     ],
+     "find": [
+      "lk",
+      "id"
+     ],
+     "grid": [
+      "lk",
+      "mz",
+      "sv",
+      "ma",
+      "zw",
+      "us",
+      "at",
+      "ly",
+      "jp",
+      "bd",
+      "pl",
+      "id"
+     ],
+     "flagSeconds": 2,
+     "searchSeconds": 20,
+     "warmup": 11
+    },
+    {
+     "show": [
+      "is",
+      "fi",
+      "se",
+      "dk",
+      "gb"
+     ],
+     "find": [
+      "gb",
+      "is"
+     ],
+     "grid": [
+      "az",
+      "vn",
+      "by",
+      "is",
+      "no",
+      "mn",
+      "np",
+      "gb",
+      "tr",
+      "md",
+      "ua",
+      "ch",
+      "eg",
+      "ph",
+      "in",
+      "it",
+      "lb",
+      "uy",
+      "ma",
+      "gn"
+     ]
+    },
+    {
+     "show": [
+      "mt",
+      "au",
+      "ch",
+      "ge",
+      "gr"
+     ],
+     "find": [
+      "au",
+      "mt"
+     ],
+     "grid": [
+      "cd",
+      "sa",
+      "ie",
+      "ht",
+      "zw",
+      "mt",
+      "mn",
+      "pw",
+      "hu",
+      "au",
+      "nz",
+      "ee",
+      "bd",
+      "cg",
+      "cr",
+      "it",
+      "za",
+      "be",
+      "cm",
+      "na"
+     ]
+    },
+    {
+     "show": [
+      "no",
+      "do",
+      "nz",
+      "iq",
+      "es"
+     ],
+     "find": [
+      "nz",
+      "do"
+     ],
+     "grid": [
+      "td",
+      "bt",
+      "tz",
+      "do",
+      "by",
+      "cd",
+      "cl",
+      "kz",
+      "bs",
+      "kr",
+      "dz",
+      "eg",
+      "ae",
+      "ug",
+      "nl",
+      "pa",
+      "bo",
+      "rs",
+      "nz",
+      "ht"
+     ]
+    },
+    {
+     "show": [
+      "ru",
+      "ua",
+      "ly",
+      "ml",
+      "pl"
+     ],
+     "find": [
+      "ua",
+      "ml"
+     ],
+     "grid": [
+      "be",
+      "ml",
+      "fr",
+      "ao",
+      "lb",
+      "in",
+      "ae",
+      "sv",
+      "sa",
+      "tt",
+      "pa",
+      "am",
+      "mc",
+      "ve",
+      "bd",
+      "uy",
+      "ua",
+      "cl",
+      "ee",
+      "id"
+     ]
+    },
+    {
+     "show": [
+      "mk",
+      "gn",
+      "sy",
+      "pa",
+      "rs"
+     ],
+     "find": [
+      "mk",
+      "pa"
+     ],
+     "grid": [
+      "za",
+      "md",
+      "bt",
+      "lr",
+      "in",
+      "us",
+      "br",
+      "cd",
+      "mk",
+      "pw",
+      "ht",
+      "jp",
+      "ao",
+      "mz",
+      "uy",
+      "pa",
+      "sk",
+      "il",
+      "ad",
+      "cy"
+     ]
+    },
+    {
+     "show": [
+      "pe",
+      "ao",
+      "ca",
+      "ae",
+      "mn"
+     ],
+     "find": [
+      "pe",
+      "ae"
+     ],
+     "grid": [
+      "zm",
+      "ae",
+      "lb",
+      "hn",
+      "by",
+      "pe",
+      "ma",
+      "pk",
+      "bw",
+      "kw",
+      "ph",
+      "ec",
+      "bt",
+      "ir",
+      "am",
+      "gh",
+      "ng",
+      "my",
+      "cz",
+      "np"
+     ]
+    },
+    {
+     "show": [
+      "me",
+      "mx",
+      "dz",
+      "us",
+      "cr"
+     ],
+     "find": [
+      "mx",
+      "me"
+     ],
+     "grid": [
+      "om",
+      "mm",
+      "mx",
+      "ni",
+      "bh",
+      "pt",
+      "am",
+      "mc",
+      "sd",
+      "kw",
+      "me",
+      "co",
+      "et",
+      "it",
+      "cg",
+      "ht",
+      "ad",
+      "al",
+      "np",
+      "tn"
+     ]
+    },
+    {
+     "show": [
+      "cy",
+      "bw",
+      "sk",
+      "af",
+      "uy"
+     ],
+     "find": [
+      "af",
+      "cy"
+     ],
+     "grid": [
+      "bd",
+      "af",
+      "ad",
+      "ni",
+      "nl",
+      "mz",
+      "jp",
+      "ug",
+      "ng",
+      "de",
+      "cd",
+      "il",
+      "pw",
+      "cz",
+      "ir",
+      "sn",
+      "cy",
+      "ke",
+      "lu",
+      "py"
+     ]
+    },
+    {
+     "show": [
+      "pt",
+      "cd",
+      "by",
+      "tn",
+      "cl"
+     ],
+     "find": [
+      "cd",
+      "cl"
+     ],
+     "grid": [
+      "cm",
+      "th",
+      "az",
+      "at",
+      "tt",
+      "za",
+      "cz",
+      "co",
+      "ph",
+      "zw",
+      "cl",
+      "cd",
+      "zm",
+      "ni",
+      "fr",
+      "lv",
+      "np",
+      "eg",
+      "kh",
+      "gt"
+     ]
+    }
+   ]
+  },
+  {
+   "jobId": "mx2xoc70bd2c8d2d",
+   "title": "Flag Flash Level 17: Neon Moon",
+   "level": "medium",
+   "format": "shorts",
+   "createdAt": "2026-11-30T07:15:22.431Z",
+   "rounds": [
+    {
+     "show": [
+      "nz",
+      "is",
+      "fi",
+      "ch",
+      "jm"
+     ],
+     "find": [
+      "jm",
+      "nz"
+     ],
+     "grid": [
+      "cn",
+      "ao",
+      "mv",
+      "au",
+      "sy",
+      "kz",
+      "ly",
+      "bs",
+      "sa",
+      "mm",
+      "dz",
+      "ua",
+      "zw",
+      "qa",
+      "bt",
+      "nz",
+      "uz",
+      "jm",
+      "lu",
+      "lt"
+     ],
+     "flagSeconds": 2,
+     "searchSeconds": 20,
+     "warmup": 16
+    },
+    {
+     "show": [
+      "ly",
+      "sg",
+      "az",
+      "tn",
+      "mv"
+     ],
+     "find": [
+      "sg",
+      "mv",
+      "ly",
+      "tn",
+      "az"
+     ],
+     "grid": [
+      "bo",
+      "az",
+      "in",
+      "lt",
+      "ar",
+      "pt",
+      "gb",
+      "ly",
+      "ba",
+      "ne",
+      "tn",
+      "ca",
+      "ci",
+      "sg",
+      "dk",
+      "mz",
+      "pk",
+      "tr",
+      "gn",
+      "mv"
+     ]
+    }
+   ]
+  },
+  {
+   "jobId": "mx30197w2b8110a5",
+   "title": "Flag Flash Level 17: Neon Moon",
+   "level": "medium",
+   "format": "youtube",
+   "createdAt": "2026-11-30T08:21:24.334Z",
+   "rounds": [
+    {
+     "show": [
+      "se",
+      "is",
+      "nz",
+      "gr",
+      "mt"
+     ],
+     "find": [
+      "mt",
+      "nz"
+     ],
+     "grid": [
+      "ie",
+      "mt",
+      "cl",
+      "za",
+      "me",
+      "hn",
+      "th",
+      "ar",
+      "br",
+      "rs",
+      "in",
+      "my",
+      "dz",
+      "nz",
+      "ec",
+      "au",
+      "sy",
+      "fi",
+      "ao",
+      "ly"
+     ],
+     "flagSeconds": 2,
+     "searchSeconds": 20,
+     "warmup": 16
+    },
+    {
+     "show": [
+      "ly",
+      "pk",
+      "uz",
+      "dz",
+      "tn"
+     ],
+     "find": [
+      "dz",
+      "ly",
+      "pk",
+      "tn",
+      "uz"
+     ],
+     "grid": [
+      "uz",
+      "lr",
+      "th",
+      "mk",
+      "ml",
+      "sv",
+      "lk",
+      "ht",
+      "al",
+      "tr",
+      "pk",
+      "pt",
+      "iq",
+      "tn",
+      "dz",
+      "na",
+      "kh",
+      "ca",
+      "ly",
+      "de"
+     ]
+    },
+    {
+     "show": [
+      "sg",
+      "mv",
+      "az",
+      "my",
+      "tr"
+     ],
+     "find": [
+      "tr",
+      "sg",
+      "my",
+      "mv",
+      "az"
+     ],
+     "grid": [
+      "tr",
+      "by",
+      "my",
+      "ci",
+      "bd",
+      "ht",
+      "au",
+      "mv",
+      "br",
+      "sg",
+      "ne",
+      "bt",
+      "in",
+      "bs",
+      "kz",
+      "bg",
+      "ke",
+      "tn",
+      "uy",
+      "az"
+     ]
+    },
+    {
+     "show": [
+      "ca",
+      "bg",
+      "za",
+      "cy",
+      "fr"
+     ],
+     "find": [
+      "fr",
+      "cy",
+      "bg",
+      "za",
+      "ca"
+     ],
+     "grid": [
+      "za",
+      "om",
+      "bg",
+      "cy",
+      "pw",
+      "th",
+      "no",
+      "fr",
+      "ca",
+      "hr",
+      "zw",
+      "vn",
+      "ir",
+      "jo",
+      "ro",
+      "cd",
+      "ba",
+      "ke",
+      "iq",
+      "ni"
+     ]
+    },
+    {
+     "show": [
+      "kh",
+      "es",
+      "us",
+      "at",
+      "by"
+     ],
+     "find": [
+      "by",
+      "kh",
+      "at",
+      "us",
+      "es"
+     ],
+     "grid": [
+      "rs",
+      "at",
+      "mk",
+      "sd",
+      "cl",
+      "pe",
+      "ro",
+      "es",
+      "lv",
+      "cg",
+      "us",
+      "kh",
+      "ye",
+      "by",
+      "id",
+      "kw",
+      "ug",
+      "mn",
+      "lr",
+      "ir"
+     ]
+    },
+    {
+     "show": [
+      "bo",
+      "sk",
+      "mn",
+      "sd",
+      "cd"
+     ],
+     "find": [
+      "cd",
+      "sk",
+      "sd",
+      "mn",
+      "bo"
+     ],
+     "grid": [
+      "hu",
+      "cd",
+      "mn",
+      "dk",
+      "jo",
+      "zm",
+      "om",
+      "lt",
+      "md",
+      "ng",
+      "ir",
+      "it",
+      "af",
+      "sk",
+      "bo",
+      "ru",
+      "hn",
+      "sd",
+      "rs",
+      "bw"
+     ]
+    },
+    {
+     "show": [
+      "sv",
+      "am",
+      "cm",
+      "cl",
+      "si"
+     ],
+     "find": [
+      "am",
+      "sv",
+      "cm",
+      "si",
+      "cl"
+     ],
+     "grid": [
+      "si",
+      "rs",
+      "cz",
+      "ni",
+      "mk",
+      "ht",
+      "lr",
+      "lu",
+      "sv",
+      "td",
+      "cl",
+      "am",
+      "kr",
+      "lb",
+      "mc",
+      "ec",
+      "et",
+      "al",
+      "cm",
+      "bh"
+     ]
+    },
+    {
+     "show": [
+      "il",
+      "zm",
+      "ve",
+      "au",
+      "ne"
+     ],
+     "find": [
+      "ve",
+      "zm",
+      "il",
+      "au",
+      "ne"
+     ],
+     "grid": [
+      "fi",
+      "ie",
+      "sn",
+      "mm",
+      "in",
+      "jm",
+      "ve",
+      "rs",
+      "ne",
+      "il",
+      "zm",
+      "cg",
+      "cu",
+      "bt",
+      "np",
+      "vn",
+      "au",
+      "td",
+      "tt",
+      "ro"
+     ]
+    },
+    {
+     "show": [
+      "na",
+      "py",
+      "ht",
+      "cu",
+      "sa"
+     ],
+     "find": [
+      "ht",
+      "sa",
+      "na",
+      "py",
+      "cu"
+     ],
+     "grid": [
+      "hn",
+      "bd",
+      "cu",
+      "ma",
+      "na",
+      "ht",
+      "bs",
+      "py",
+      "kz",
+      "kw",
+      "sa",
+      "ug",
+      "zw",
+      "gn",
+      "cr",
+      "nl",
+      "jp",
+      "mx",
+      "ar",
+      "al"
+     ]
+    },
+    {
+     "show": [
+      "it",
+      "ar",
+      "om",
+      "td",
+      "no"
+     ],
+     "find": [
+      "td",
+      "it",
+      "om",
+      "no",
+      "ar"
+     ],
+     "grid": [
+      "dk",
+      "pl",
+      "ye",
+      "ba",
+      "sn",
+      "jm",
+      "td",
+      "pa",
+      "do",
+      "ad",
+      "no",
+      "bd",
+      "om",
+      "cr",
+      "ee",
+      "it",
+      "id",
+      "mz",
+      "ar",
+      "ie"
+     ]
+    }
+   ]
+  },
+  {
+   "jobId": "mx333yw827546534",
+   "title": "Flag Flash Level 18: Ten in a Blink",
+   "level": "medium",
+   "format": "shorts",
+   "createdAt": "2026-11-30T09:47:29.770Z",
+   "rounds": [
+    {
+     "show": [
+      "au",
+      "ch",
+      "mt",
+      "gr",
+      "gb"
+     ],
+     "find": [
+      "ch",
+      "au"
+     ],
+     "grid": [
+      "mz",
+      "gt",
+      "au",
+      "ba",
+      "tt",
+      "rs",
+      "no",
+      "mk",
+      "al",
+      "bo",
+      "is",
+      "ch",
+      "by",
+      "et",
+      "se",
+      "nz",
+      "cl",
+      "us",
+      "ao",
+      "lv"
+     ],
+     "flagSeconds": 2,
+     "searchSeconds": 20,
+     "warmup": 16
+    },
+    {
+     "show": [
+      "pl",
+      "bg",
+      "ru",
+      "lt",
+      "md",
+      "mk",
+      "ee",
+      "me",
+      "hr",
+      "ua"
+     ],
+     "find": [
+      "ee",
+      "pl"
+     ],
+     "grid": [
+      "mc",
+      "co",
+      "ro",
+      "ci",
+      "af",
+      "bw",
+      "zw",
+      "lv",
+      "ir",
+      "ee",
+      "iq",
+      "cu",
+      "bt",
+      "bh",
+      "bd",
+      "it",
+      "pl",
+      "az",
+      "sa",
+      "fi"
+     ]
+    }
+   ]
+  },
+  {
+   "jobId": "mx35ftu7e0883e9e",
+   "title": "Flag Flash Level 18: Ten in a Blink",
+   "level": "medium",
+   "format": "youtube",
+   "createdAt": "2026-11-30T10:52:42.321Z",
+   "rounds": [
+    {
+     "show": [
+      "se",
+      "do",
+      "ch",
+      "ge",
+      "is"
+     ],
+     "find": [
+      "is",
+      "ge"
+     ],
+     "grid": [
+      "cy",
+      "kr",
+      "kw",
+      "is",
+      "si",
+      "ni",
+      "bt",
+      "lk",
+      "by",
+      "hr",
+      "bg",
+      "iq",
+      "kz",
+      "jp",
+      "nl",
+      "sv",
+      "ua",
+      "ge",
+      "ba",
+      "cu"
+     ],
+     "flagSeconds": 2,
+     "searchSeconds": 20,
+     "warmup": 16
+    },
+    {
+     "show": [
+      "sk",
+      "me",
+      "ba",
+      "si",
+      "bg",
+      "ee",
+      "cz",
+      "al",
+      "hu",
+      "md"
+     ],
+     "find": [
+      "cz",
+      "me"
+     ],
+     "grid": [
+      "mz",
+      "cd",
+      "jp",
+      "gt",
+      "ca",
+      "ir",
+      "pw",
+      "cl",
+      "hr",
+      "nl",
+      "me",
+      "cz",
+      "nz",
+      "th",
+      "pl",
+      "de",
+      "ua",
+      "ht",
+      "ae",
+      "td"
+     ]
+    },
+    {
+     "show": [
+      "ru",
+      "hr",
+      "lv",
+      "mk",
+      "ro",
+      "ua",
+      "lt",
+      "pl",
+      "by",
+      "rs"
+     ],
+     "find": [
+      "ua",
+      "pl"
+     ],
+     "grid": [
+      "gh",
+      "sk",
+      "sg",
+      "ve",
+      "jm",
+      "jo",
+      "pe",
+      "hn",
+      "ua",
+      "kr",
+      "iq",
+      "td",
+      "th",
+      "pl",
+      "pk",
+      "py",
+      "bw",
+      "ye",
+      "bs",
+      "id"
+     ]
+    },
+    {
+     "show": [
+      "be",
+      "il",
+      "mm",
+      "sv",
+      "kw",
+      "cr",
+      "at",
+      "uy",
+      "pa",
+      "th"
+     ],
+     "find": [
+      "be",
+      "at"
+     ],
+     "grid": [
+      "dz",
+      "cy",
+      "ar",
+      "no",
+      "bs",
+      "ae",
+      "at",
+      "pk",
+      "ye",
+      "id",
+      "ec",
+      "ne",
+      "bt",
+      "be",
+      "mv",
+      "nz",
+      "hn",
+      "sd",
+      "am",
+      "bw"
+     ]
+    },
+    {
+     "show": [
+      "fi",
+      "ke",
+      "gb",
+      "az",
+      "bt",
+      "pw",
+      "pe",
+      "ly",
+      "ca",
+      "gr"
+     ],
+     "find": [
+      "fi",
+      "pe"
+     ],
+     "grid": [
+      "ad",
+      "bs",
+      "fr",
+      "fi",
+      "ph",
+      "uz",
+      "ht",
+      "ml",
+      "tr",
+      "br",
+      "pe",
+      "kz",
+      "in",
+      "lb",
+      "tn",
+      "lk",
+      "sa",
+      "dk",
+      "et",
+      "nz"
+     ]
+    },
+    {
+     "show": [
+      "dz",
+      "sg",
+      "pt",
+      "de",
+      "eg",
+      "mz",
+      "am",
+      "om",
+      "ci",
+      "ar"
+     ],
+     "find": [
+      "sg",
+      "ci"
+     ],
+     "grid": [
+      "sn",
+      "tn",
+      "in",
+      "uz",
+      "dk",
+      "ao",
+      "sg",
+      "ci",
+      "qa",
+      "vn",
+      "mv",
+      "ne",
+      "gt",
+      "td",
+      "iq",
+      "cy",
+      "no",
+      "et",
+      "nl",
+      "cd"
+     ]
+    },
+    {
+     "show": [
+      "jm",
+      "np",
+      "ng",
+      "ml",
+      "zm",
+      "qa",
+      "lk",
+      "et",
+      "es",
+      "lb"
+     ],
+     "find": [
+      "zm",
+      "es"
+     ],
+     "grid": [
+      "vn",
+      "iq",
+      "cg",
+      "sn",
+      "zm",
+      "bh",
+      "ae",
+      "ie",
+      "gn",
+      "mx",
+      "kh",
+      "ph",
+      "nz",
+      "ye",
+      "it",
+      "za",
+      "ir",
+      "kz",
+      "jp",
+      "es"
+     ]
+    },
+    {
+     "show": [
+      "jp",
+      "mn",
+      "ad",
+      "hn",
+      "bh",
+      "mt",
+      "mv",
+      "ec",
+      "ve",
+      "fr"
+     ],
+     "find": [
+      "mt",
+      "fr"
+     ],
+     "grid": [
+      "bd",
+      "fr",
+      "tz",
+      "cy",
+      "ao",
+      "mt",
+      "jo",
+      "dk",
+      "pk",
+      "bs",
+      "cl",
+      "gh",
+      "lu",
+      "br",
+      "kr",
+      "py",
+      "bo",
+      "gn",
+      "in",
+      "la"
+     ]
+    },
+    {
+     "show": [
+      "ug",
+      "tt",
+      "br",
+      "ao",
+      "gn",
+      "ma",
+      "za",
+      "ne",
+      "lu",
+      "uz"
+     ],
+     "find": [
+      "uz",
+      "ma"
+     ],
+     "grid": [
+      "ph",
+      "id",
+      "in",
+      "cy",
+      "cn",
+      "my",
+      "cg",
+      "us",
+      "cl",
+      "na",
+      "zw",
+      "ye",
+      "sn",
+      "lr",
+      "kh",
+      "uz",
+      "ni",
+      "vn",
+      "sy",
+      "ma"
+     ]
+    },
+    {
+     "show": [
+      "cd",
+      "jo",
+      "ie",
+      "lr",
+      "id",
+      "gh",
+      "ph",
+      "kz",
+      "co",
+      "td"
+     ],
+     "find": [
+      "cd",
+      "td"
+     ],
+     "grid": [
+      "cl",
+      "ci",
+      "kh",
+      "my",
+      "td",
+      "mc",
+      "py",
+      "bw",
+      "ro",
+      "tr",
+      "au",
+      "vn",
+      "cd",
+      "nz",
+      "ir",
+      "in",
+      "ni",
+      "tn",
+      "iq",
+      "pl"
+     ]
+    }
+   ]
+  },
+  {
+   "jobId": "mx38r4h3c7ec8007",
+   "title": "Flag Flash Level 19: Big Grid Blitz",
+   "level": "medium",
+   "format": "shorts",
+   "createdAt": "2026-11-30T12:25:28.171Z",
+   "rounds": [
+    {
+     "show": [
+      "se",
+      "nz",
+      "no",
+      "do",
+      "is"
+     ],
+     "find": [
+      "do",
+      "se"
+     ],
+     "grid": [
+      "py",
+      "ir",
+      "ru",
+      "au",
+      "lv",
+      "rs",
+      "gb",
+      "lb",
+      "se",
+      "qa",
+      "es",
+      "np",
+      "hr",
+      "ao",
+      "pt",
+      "ge",
+      "do",
+      "et",
+      "kw",
+      "ua"
+     ],
+     "flagSeconds": 2,
+     "searchSeconds": 20,
+     "warmup": 16
+    },
+    {
+     "show": [
+      "cl",
+      "py",
+      "co",
+      "pa",
+      "jm",
+      "cr",
+      "ht",
+      "bs",
+      "bo",
+      "ar"
+     ],
+     "find": [
+      "bo",
+      "bs",
+      "jm",
+      "ar",
+      "cl"
+     ],
+     "grid": [
+      "bs",
+      "sa",
+      "jo",
+      "kr",
+      "bo",
+      "vn",
+      "ly",
+      "mt",
+      "kh",
+      "cl",
+      "pw",
+      "nl",
+      "bt",
+      "bg",
+      "jm",
+      "zm",
+      "fr",
+      "kw",
+      "sg",
+      "ar",
+      "na",
+      "cu",
+      "al",
+      "la",
+      "tr",
+      "ne",
+      "ec",
+      "ci",
+      "lb",
+      "pl"
+     ]
+    }
+   ]
+  },
+  {
+   "jobId": "mx3bckpn5c4549af",
+   "title": "Flag Flash Level 19: Big Grid Blitz",
+   "level": "medium",
+   "format": "youtube",
+   "createdAt": "2026-11-30T13:38:08.221Z",
+   "rounds": [
+    {
+     "show": [
+      "is",
+      "dk",
+      "nz",
+      "se",
+      "do"
+     ],
+     "find": [
+      "do",
+      "se"
+     ],
+     "grid": [
+      "jp",
+      "ir",
+      "gn",
+      "ht",
+      "hn",
+      "se",
+      "eg",
+      "ma",
+      "tt",
+      "sv",
+      "br",
+      "ec",
+      "do",
+      "no",
+      "ee",
+      "am",
+      "fr",
+      "ge",
+      "ch",
+      "sd"
+     ],
+     "flagSeconds": 2,
+     "searchSeconds": 20,
+     "warmup": 16
+    },
+    {
+     "show": [
+      "cl",
+      "ec",
+      "uy",
+      "mx",
+      "hn",
+      "pa",
+      "gt",
+      "py",
+      "bo",
+      "bs"
+     ],
+     "find": [
+      "bs",
+      "py",
+      "gt",
+      "mx",
+      "pa"
+     ],
+     "grid": [
+      "co",
+      "hu",
+      "py",
+      "pt",
+      "es",
+      "lk",
+      "ao",
+      "al",
+      "ni",
+      "id",
+      "gt",
+      "sa",
+      "eg",
+      "ye",
+      "mv",
+      "uz",
+      "bs",
+      "pa",
+      "mk",
+      "kw",
+      "td",
+      "ve",
+      "iq",
+      "ru",
+      "fi",
+      "mx",
+      "ae",
+      "bt",
+      "ge",
+      "lb"
+     ]
+    },
+    {
+     "show": [
+      "tt",
+      "pe",
+      "jm",
+      "ar",
+      "co",
+      "ni",
+      "br",
+      "cu",
+      "cr",
+      "ve"
+     ],
+     "find": [
+      "pe",
+      "ar",
+      "br",
+      "ni",
+      "ve"
+     ],
+     "grid": [
+      "ni",
+      "bw",
+      "ie",
+      "sv",
+      "ar",
+      "ir",
+      "be",
+      "mt",
+      "it",
+      "jo",
+      "na",
+      "ee",
+      "vn",
+      "ec",
+      "ye",
+      "au",
+      "gr",
+      "hu",
+      "tr",
+      "gn",
+      "ne",
+      "br",
+      "ve",
+      "ru",
+      "pe",
+      "bh",
+      "kw",
+      "ma",
+      "la",
+      "jp"
+     ]
+    },
+    {
+     "show": [
+      "ht",
+      "sv",
+      "kh",
+      "lb",
+      "ch",
+      "mt",
+      "cm",
+      "cg",
+      "by",
+      "ca"
+     ],
+     "find": [
+      "ht",
+      "cm",
+      "by",
+      "lb",
+      "kh"
+     ],
+     "grid": [
+      "sa",
+      "cy",
+      "la",
+      "ng",
+      "bw",
+      "ml",
+      "lu",
+      "ly",
+      "kr",
+      "td",
+      "rs",
+      "by",
+      "ni",
+      "tr",
+      "lb",
+      "cm",
+      "kh",
+      "it",
+      "ht",
+      "cd",
+      "au",
+      "sk",
+      "jo",
+      "kw",
+      "th",
+      "il",
+      "ir",
+      "hr",
+      "ug",
+      "fr"
+     ]
+    },
+    {
+     "show": [
+      "il",
+      "no",
+      "ad",
+      "us",
+      "la",
+      "vn",
+      "mm",
+      "hu",
+      "mz",
+      "be"
+     ],
+     "find": [
+      "mz",
+      "vn",
+      "il",
+      "ad",
+      "us"
+     ],
+     "grid": [
+      "gh",
+      "mz",
+      "lr",
+      "mc",
+      "ie",
+      "sd",
+      "ly",
+      "na",
+      "tz",
+      "my",
+      "az",
+      "np",
+      "kw",
+      "af",
+      "hr",
+      "il",
+      "zw",
+      "bh",
+      "pt",
+      "gr",
+      "ml",
+      "vn",
+      "us",
+      "cz",
+      "ci",
+      "am",
+      "ad",
+      "bt",
+      "ug",
+      "rs"
+     ]
+    },
+    {
+     "show": [
+      "ae",
+      "dz",
+      "af",
+      "iq",
+      "tz",
+      "my",
+      "ge",
+      "ro",
+      "mv",
+      "tn"
+     ],
+     "find": [
+      "my",
+      "ge",
+      "mv",
+      "ro",
+      "ae"
+     ],
+     "grid": [
+      "ma",
+      "my",
+      "gb",
+      "tr",
+      "sd",
+      "kz",
+      "jo",
+      "am",
+      "ke",
+      "sk",
+      "md",
+      "np",
+      "sy",
+      "pl",
+      "bt",
+      "za",
+      "mv",
+      "ly",
+      "ro",
+      "pw",
+      "lr",
+      "bg",
+      "ir",
+      "lt",
+      "ge",
+      "ae",
+      "cd",
+      "lv",
+      "kw",
+      "zm"
+     ]
+    },
+    {
+     "show": [
+      "pt",
+      "ke",
+      "ie",
+      "eg",
+      "gb",
+      "ru",
+      "zw",
+      "mn",
+      "zm",
+      "pk"
+     ],
+     "find": [
+      "mn",
+      "zm",
+      "pt",
+      "ke",
+      "gb"
+     ],
+     "grid": [
+      "mk",
+      "az",
+      "ml",
+      "kw",
+      "rs",
+      "ug",
+      "sn",
+      "zm",
+      "sd",
+      "sk",
+      "gb",
+      "qa",
+      "mn",
+      "md",
+      "gn",
+      "bt",
+      "in",
+      "ke",
+      "hr",
+      "ao",
+      "mc",
+      "gr",
+      "td",
+      "ly",
+      "tr",
+      "ir",
+      "ci",
+      "pt",
+      "np",
+      "iq"
+     ]
+    },
+    {
+     "show": [
+      "cy",
+      "bg",
+      "th",
+      "om",
+      "tr",
+      "bt",
+      "am",
+      "bd",
+      "de",
+      "in"
+     ],
+     "find": [
+      "tr",
+      "bd",
+      "in",
+      "am",
+      "de"
+     ],
+     "grid": [
+      "gn",
+      "lv",
+      "sd",
+      "ug",
+      "np",
+      "au",
+      "it",
+      "lt",
+      "na",
+      "bd",
+      "jp",
+      "in",
+      "kz",
+      "za",
+      "am",
+      "ne",
+      "de",
+      "cn",
+      "me",
+      "tr",
+      "az",
+      "es",
+      "lr",
+      "hr",
+      "nl",
+      "sk",
+      "ye",
+      "gh",
+      "uz",
+      "be"
+     ]
+    },
+    {
+     "show": [
+      "cd",
+      "qa",
+      "ir",
+      "np",
+      "ao",
+      "ly",
+      "kz",
+      "nl",
+      "sa",
+      "sk"
+     ],
+     "find": [
+      "ly",
+      "ir",
+      "np",
+      "sa",
+      "sk"
+     ],
+     "grid": [
+      "it",
+      "py",
+      "sg",
+      "lr",
+      "es",
+      "ug",
+      "kw",
+      "ci",
+      "ne",
+      "za",
+      "np",
+      "md",
+      "ly",
+      "ng",
+      "cz",
+      "ml",
+      "fr",
+      "lu",
+      "sk",
+      "pl",
+      "sn",
+      "jo",
+      "ir",
+      "sy",
+      "sa",
+      "lt",
+      "at",
+      "ma",
+      "gh",
+      "az"
+     ]
+    },
+    {
+     "show": [
+      "lt",
+      "kw",
+      "si",
+      "it",
+      "mc",
+      "ml",
+      "ma",
+      "fi",
+      "es",
+      "ug"
+     ],
+     "find": [
+      "fi",
+      "lt",
+      "es",
+      "mc",
+      "kw"
+     ],
+     "grid": [
+      "ne",
+      "ph",
+      "lv",
+      "me",
+      "es",
+      "cn",
+      "ee",
+      "mc",
+      "au",
+      "ie",
+      "ye",
+      "uz",
+      "za",
+      "fi",
+      "hr",
+      "ua",
+      "gr",
+      "bw",
+      "at",
+      "rs",
+      "kw",
+      "et",
+      "ng",
+      "kr",
+      "md",
+      "lt",
+      "ba",
+      "fr",
+      "id",
+      "td"
+     ]
+    }
+   ]
+  },
+  {
+   "jobId": "mx3esfj0c8d1d0d2",
+   "title": "Flag Flash Level 20: Speed Demon",
+   "level": "medium",
+   "format": "shorts",
+   "createdAt": "2026-11-30T15:14:26.848Z",
+   "rounds": [
+    {
+     "show": [
+      "do",
+      "se",
+      "fi",
+      "ge",
+      "ch"
+     ],
+     "find": [
+      "ge",
+      "do"
+     ],
+     "grid": [
+      "es",
+      "pk",
+      "cl",
+      "mm",
+      "mn",
+      "ml",
+      "pa",
+      "ro",
+      "gn",
+      "be",
+      "sg",
+      "sn",
+      "bd",
+      "kw",
+      "cd",
+      "ge",
+      "co",
+      "td",
+      "br",
+      "do"
+     ],
+     "flagSeconds": 2,
+     "searchSeconds": 20,
+     "warmup": 16
+    },
+    {
+     "show": [
+      "cu",
+      "be",
+      "sn",
+      "kr",
+      "mc",
+      "co",
+      "by",
+      "ar",
+      "kz",
+      "pw"
+     ],
+     "find": [
+      "cu",
+      "kr",
+      "be",
+      "pw",
+      "sn"
+     ],
+     "grid": [
+      "nz",
+      "kr",
+      "be",
+      "om",
+      "is",
+      "ie",
+      "sv",
+      "eg",
+      "cu",
+      "lt",
+      "sn",
+      "gb",
+      "jo",
+      "zm",
+      "ke",
+      "gr",
+      "gn",
+      "ba",
+      "cd",
+      "pt",
+      "za",
+      "al",
+      "ua",
+      "es",
+      "md",
+      "pw",
+      "tr",
+      "mx",
+      "af",
+      "sy"
+     ]
+    }
+   ]
+  },
+  {
+   "jobId": "mx3h72879fda2232",
+   "title": "Flag Flash Level 20: Speed Demon",
+   "level": "medium",
+   "format": "youtube",
+   "createdAt": "2026-11-30T16:21:48.681Z",
+   "rounds": [
+    {
+     "show": [
+      "ge",
+      "is",
+      "nz",
+      "fi",
+      "do"
+     ],
+     "find": [
+      "do",
+      "is"
+     ],
+     "grid": [
+      "dk",
+      "cl",
+      "pl",
+      "au",
+      "kz",
+      "pt",
+      "zw",
+      "by",
+      "bg",
+      "lr",
+      "tn",
+      "is",
+      "al",
+      "ar",
+      "do",
+      "bw",
+      "bo",
+      "hu",
+      "tt",
+      "uy"
+     ],
+     "flagSeconds": 2,
+     "searchSeconds": 20,
+     "warmup": 16
+    },
+    {
+     "show": [
+      "jp",
+      "mc",
+      "hn",
+      "kh",
+      "mz",
+      "gt",
+      "qa",
+      "sa",
+      "za",
+      "ph"
+     ],
+     "find": [
+      "mc",
+      "mz",
+      "za",
+      "sa",
+      "ph"
+     ],
+     "grid": [
+      "sd",
+      "za",
+      "kz",
+      "bh",
+      "na",
+      "sn",
+      "de",
+      "ca",
+      "mv",
+      "pw",
+      "mm",
+      "ph",
+      "uz",
+      "bt",
+      "cz",
+      "eg",
+      "ru",
+      "td",
+      "jo",
+      "ec",
+      "ir",
+      "sy",
+      "dk",
+      "af",
+      "cu",
+      "th",
+      "sa",
+      "mc",
+      "mt",
+      "mz"
+     ]
+    },
+    {
+     "show": [
+      "mv",
+      "sg",
+      "sd",
+      "at",
+      "na",
+      "bd",
+      "cg",
+      "no",
+      "jm",
+      "dz"
+     ],
+     "find": [
+      "jm",
+      "bd",
+      "no",
+      "cg",
+      "dz"
+     ],
+     "grid": [
+      "ir",
+      "hr",
+      "cg",
+      "ar",
+      "eg",
+      "mm",
+      "ec",
+      "jm",
+      "lt",
+      "ni",
+      "mx",
+      "zw",
+      "no",
+      "dz",
+      "tt",
+      "np",
+      "cm",
+      "ae",
+      "bg",
+      "bh",
+      "es",
+      "us",
+      "br",
+      "al",
+      "ug",
+      "ch",
+      "md",
+      "gr",
+      "bd",
+      "it"
+     ]
+    },
+    {
+     "show": [
+      "mk",
+      "kr",
+      "by",
+      "ni",
+      "th",
+      "tr",
+      "cy",
+      "ua",
+      "de",
+      "pl"
+     ],
+     "find": [
+      "cy",
+      "mk",
+      "tr",
+      "th",
+      "kr"
+     ],
+     "grid": [
+      "mk",
+      "th",
+      "md",
+      "nl",
+      "kr",
+      "eg",
+      "ke",
+      "vn",
+      "ci",
+      "lb",
+      "ca",
+      "cy",
+      "es",
+      "ro",
+      "cm",
+      "ar",
+      "kz",
+      "ve",
+      "tr",
+      "cr",
+      "bg",
+      "us",
+      "cn",
+      "ng",
+      "tn",
+      "be",
+      "zm",
+      "pe",
+      "cd",
+      "gr"
+     ]
+    },
+    {
+     "show": [
+      "lr",
+      "ch",
+      "lb",
+      "bo",
+      "gb",
+      "tt",
+      "ht",
+      "kw",
+      "ci",
+      "cd"
+     ],
+     "find": [
+      "ci",
+      "cd",
+      "ch",
+      "ht",
+      "lr"
+     ],
+     "grid": [
+      "az",
+      "ht",
+      "gr",
+      "al",
+      "zm",
+      "pw",
+      "iq",
+      "mt",
+      "ve",
+      "cu",
+      "mm",
+      "cd",
+      "am",
+      "vn",
+      "us",
+      "co",
+      "cn",
+      "sk",
+      "ir",
+      "mx",
+      "om",
+      "ci",
+      "jo",
+      "ly",
+      "lr",
+      "ch",
+      "bt",
+      "cr",
+      "ke",
+      "be"
+     ]
+    },
+    {
+     "show": [
+      "ma",
+      "zw",
+      "ug",
+      "pt",
+      "rs",
+      "sk",
+      "cr",
+      "az",
+      "it",
+      "td"
+     ],
+     "find": [
+      "td",
+      "cr",
+      "sk",
+      "az",
+      "rs"
+     ],
+     "grid": [
+      "pw",
+      "nl",
+      "rs",
+      "ly",
+      "az",
+      "ve",
+      "sy",
+      "ad",
+      "ee",
+      "ie",
+      "il",
+      "sv",
+      "pk",
+      "mx",
+      "cn",
+      "sk",
+      "ro",
+      "in",
+      "es",
+      "md",
+      "ba",
+      "tn",
+      "br",
+      "la",
+      "lu",
+      "jo",
+      "pa",
+      "td",
+      "cr",
+      "id"
+     ]
+    },
+    {
+     "show": [
+      "fr",
+      "pw",
+      "np",
+      "ec",
+      "pe",
+      "la",
+      "lu",
+      "mx",
+      "sv",
+      "ro"
+     ],
+     "find": [
+      "np",
+      "fr",
+      "pe",
+      "la",
+      "ec"
+     ],
+     "grid": [
+      "ml",
+      "ru",
+      "al",
+      "iq",
+      "mn",
+      "np",
+      "fr",
+      "ca",
+      "id",
+      "tz",
+      "ye",
+      "bt",
+      "md",
+      "bh",
+      "nl",
+      "pa",
+      "ve",
+      "si",
+      "co",
+      "ir",
+      "it",
+      "ec",
+      "zm",
+      "la",
+      "cz",
+      "tn",
+      "et",
+      "ao",
+      "pe",
+      "mt"
+     ]
+    },
+    {
+     "show": [
+      "kz",
+      "gh",
+      "al",
+      "zm",
+      "ne",
+      "ao",
+      "br",
+      "cl",
+      "mn",
+      "cm"
+     ],
+     "find": [
+      "kz",
+      "ao",
+      "cm",
+      "cl",
+      "gh"
+     ],
+     "grid": [
+      "il",
+      "id",
+      "se",
+      "es",
+      "lv",
+      "ad",
+      "bg",
+      "jo",
+      "pk",
+      "cl",
+      "et",
+      "gh",
+      "nl",
+      "ml",
+      "gn",
+      "cm",
+      "kz",
+      "cz",
+      "uz",
+      "py",
+      "af",
+      "in",
+      "si",
+      "hr",
+      "ao",
+      "ng",
+      "lt",
+      "tz",
+      "mt",
+      "md"
+     ]
+    },
+    {
+     "show": [
+      "id",
+      "tz",
+      "tn",
+      "gr",
+      "dk",
+      "us",
+      "ie",
+      "et",
+      "lt",
+      "ad"
+     ],
+     "find": [
+      "tz",
+      "ie",
+      "dk",
+      "gr",
+      "lt"
+     ],
+     "grid": [
+      "af",
+      "ae",
+      "cu",
+      "ie",
+      "ve",
+      "au",
+      "mm",
+      "om",
+      "il",
+      "vn",
+      "ke",
+      "am",
+      "eg",
+      "jo",
+      "no",
+      "dk",
+      "si",
+      "ba",
+      "lt",
+      "ye",
+      "md",
+      "uy",
+      "pl",
+      "bg",
+      "gr",
+      "gn",
+      "ee",
+      "cn",
+      "tz",
+      "ca"
+     ]
+    },
+    {
+     "show": [
+      "il",
+      "sn",
+      "uy",
+      "vn",
+      "pk",
+      "cu",
+      "ae",
+      "ly",
+      "lv",
+      "si"
+     ],
+     "find": [
+      "pk",
+      "sn",
+      "ae",
+      "uy",
+      "ly"
+     ],
+     "grid": [
+      "pa",
+      "pk",
+      "uz",
+      "ml",
+      "eg",
+      "sy",
+      "ng",
+      "mt",
+      "ae",
+      "ve",
+      "in",
+      "se",
+      "jo",
+      "ir",
+      "ee",
+      "bw",
+      "bs",
+      "mm",
+      "au",
+      "af",
+      "ke",
+      "be",
+      "nl",
+      "bh",
+      "sn",
+      "hu",
+      "uy",
+      "ru",
+      "co",
+      "ly"
+     ]
+    }
+   ]
   }
  ]
 }
