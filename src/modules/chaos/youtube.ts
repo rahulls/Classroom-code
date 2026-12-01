@@ -26,7 +26,13 @@ const where = (ch: Channel) => (ch === "edu" ? "Edu videos → Settings" : "Chao
 const P_SECRET = "chaos.youtube.clientSecret";
 const P_REFRESH = "chaos.youtube.refreshToken";
 // force-ssl (30 Nov): lets the Flag Flash series move an uploaded video's publish time (videos.update)
-export const YT_SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly", "https://www.googleapis.com/auth/youtube.force-ssl"];
+// yt-analytics.readonly (1 Dec): channel insights (age, gender, countries, watch time) for Rahul
+export const YT_SCOPES = [
+  "https://www.googleapis.com/auth/youtube.upload",
+  "https://www.googleapis.com/auth/youtube.readonly",
+  "https://www.googleapis.com/auth/youtube.force-ssl",
+  "https://www.googleapis.com/auth/yt-analytics.readonly",
+];
 export const CALLBACK_PATH = "/chaos/youtube/callback";
 export const STATE_COOKIE = "chaos_yt_state";
 
@@ -159,12 +165,14 @@ export async function finishConnect(code: string, redirectUri: string, chan: Cha
   return item.snippet?.title ?? "your channel";
 }
 
-const cachedToken = new Map<Channel, { token: string; until: number }>();
+// conn = the connectedAt the token came from: the series timer can live in a different module copy than the
+// page that reconnects (Next.js bundles), so a reconnect is noticed from the file, not only by delete() (1 Dec)
+const cachedToken = new Map<Channel, { token: string; until: number; conn?: string }>();
 
 async function accessToken(ch: Channel = "chaos") {
   const hit = cachedToken.get(ch);
-  if (hit && hit.until > Date.now()) return hit.token;
   const s = readStored(ch);
+  if (hit && hit.until > Date.now() && hit.conn === s.connectedAt) return hit.token;
   if (!s.refreshToken) throw new UserError(`YouTube isn't connected. Connect it first (${where(ch)}).`);
   const c = client();
   const t = await tokenRequest({ refresh_token: decrypt(s.refreshToken, P_REFRESH), client_id: c.id, client_secret: c.secret, grant_type: "refresh_token" });
@@ -177,7 +185,7 @@ async function accessToken(ch: Channel = "chaos") {
     if (t.error === "invalid_client" || t.error === "unauthorized_client") throw new UserError("Google rejected the client ID or secret. Check them on the YouTube page.");
     throw new UserError(`Google sign-in failed (${t.error ?? "no answer"}). Try again in a minute.`);
   }
-  cachedToken.set(ch, { token: t.access_token, until: Date.now() + ((t.expires_in ?? 3600) - 120) * 1000 });
+  cachedToken.set(ch, { token: t.access_token, until: Date.now() + ((t.expires_in ?? 3600) - 120) * 1000, conn: s.connectedAt });
   return t.access_token;
 }
 
