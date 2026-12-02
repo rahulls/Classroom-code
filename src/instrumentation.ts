@@ -30,5 +30,11 @@ export async function register() {
       const { startEduScheduler } = await import("@/modules/edu/scheduler");
       startEduScheduler();
     }
+    // Satisfying videos (daily physics animations for their own channel): production only, like Edu.
+    // SATISFY_SCHEDULER=off stops it.
+    if (process.env.NODE_ENV === "production" && process.env.SATISFY_SCHEDULER !== "off") {
+      const { startSatisfyScheduler } = await import("@/modules/satisfy/scheduler");
+      startSatisfyScheduler();
+    }
   }
 }

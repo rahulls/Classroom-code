@@ -100,10 +100,12 @@ try {
     "chaos/venv", "chaos/anim-venv", "chaos/models", "logs", "backups",
     "*.mp4", "*.wav", "*.mov", "*.mkv", "*.lock",
     "chaos/jobs/*.png", "chaos/jobs/*.jpg", "chaos/explainers/*.png", "edu/items/*.png", "edu/items/*.jpg",
+    "satisfy/items/*.png", "satisfy/items/*.jpg", "satisfy/previews",
     "__pycache__",
   ];
   const tar = path.join(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe");
-  const parts = ["edu", "exam-prep", "chaos"].filter((d) => fs.existsSync(path.join(APP, d)));
+  // satisfy = Satisfying videos (plans, settings, the YouTube login; not the videos or frames)
+  const parts = ["edu", "exam-prep", "chaos", "satisfy"].filter((d) => fs.existsSync(path.join(APP, d)));
   execFileSync(tar, ["-czf", tmp, ...ex.flatMap((x) => ["--exclude", x]), "-C", APP, ...parts], { stdio: ["ignore", "ignore", "pipe"] });
   fs.renameSync(tmp, tarFile);
   log(`  app-data.tar.gz ${(fs.statSync(tarFile).size / 1024 / 1024).toFixed(1)} MB`);

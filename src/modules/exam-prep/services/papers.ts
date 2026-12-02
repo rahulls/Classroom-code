@@ -5,7 +5,10 @@ import { pdf } from "../adapters/pdf";
 import { storage } from "../adapters/storage";
 import { audit } from "../audit";
 import { epdb } from "../db";
+import fs from "node:fs";
+import path from "node:path";
 import { checkPaper, paperId as makePaperId, SUBJECT_CODE } from "../domain/programme";
+import { IT402_SECTIONS, isIt402, it402Body, it402Problems } from "../domain/it402-layout";
 import { getSettings } from "../settings";
 import { rowsTotal, type AnswerRow } from "../domain/answer-rows";
 import { esc, pageHtml } from "./html";
@@ -58,6 +61,13 @@ export async function setChapterList(klass: number, subject: string, board: stri
 
 // ------------------------------ papers ------------------------------
 
+/** Quizzes have one MCQ section, IT 402 papers use its two sections, everything else follows the board pattern. */
+function sectionList(p: { kind?: string; subject: string }, pattern: { name: string; type: string }[]): { name: string; type: string }[] {
+  if (p.kind === "quiz") return [{ name: "A", type: "mcq" }];
+  if (isIt402(p.subject)) return IT402_SECTIONS;
+  return pattern;
+}
+
 export async function createPaper(p: { klass: number; subject: string; board: string; number: number; title?: string; kind?: "paper" | "mock" | "quiz"; mockMinutes?: number; opensAt?: Date; dueAt?: Date; uploadOnly?: boolean; totalMarks?: number }) {
   const s = await getSettings();
   const id = makePaperId(p);
@@ -86,7 +96,7 @@ export async function createPaper(p: { klass: number; subject: string; board: st
       uploadOnly: !!p.uploadOnly,
       totalMarks: p.uploadOnly ? totalMarks : null,
       ...(fmtRows ? { answerRows: fmtRows } : {}),
-      sections: { create: (p.kind === "quiz" ? [{ name: "A", type: "mcq" as const }] : pattern).map((sec, i) => ({ name: sec.name, type: sec.type, order: i })) },
+      sections: { create: sectionList(p, pattern).map((sec, i) => ({ name: sec.name, type: sec.type, order: i })) },
     },
   });
   await audit({ action: "paper.created", entity: "Paper", entityId: id, new: { klass: p.klass, subject: p.subject, board: p.board, number: p.number, kind: paper.kind } });
@@ -431,15 +441,38 @@ ${mode === "paper" ? `<p class="muted">Write your student code, class and paper 
   return head + secs;
 }
 
+/** The tuition logo (module assets) for the IT 402 header; undefined if the file is missing. */
+function logoDataUri() {
+  try {
+    return `data:image/png;base64,${fs.readFileSync(path.join(process.cwd(), "src", "modules", "exam-prep", "assets", "rs-logo.png")).toString("base64")}`;
+  } catch {
+    return undefined;
+  }
+}
+
 export async function paperPdfs(id: string) {
   const p = await paperWithQuestions(id);
   if (!p) throw new EpError("Paper not found.");
   if (p.uploadOnly) return {}; // the tutor's own files are used as they are
   const s = await getSettings();
   const out: Record<string, string> = {};
+  // IT 402 papers print in the school sample layout (question paper only). If the items don't fit that layout, the generic layout is used and the reason is printed on it.
+  const itProblems = isIt402(p.subject) ? it402Problems(p.items.map((i) => ({ number: i.number, marks: i.question.marks, type: i.question.type, text: i.question.text, options: i.question.options }))) : [];
+  const useIt402 = isIt402(p.subject) && itProblems.length === 0;
   for (const mode of ["paper", "key", "solutions"] as const) {
     const rel = `papers/${p.id}/${p.id}-${mode}.pdf`;
-    await storage.save(rel, await pdf.fromHtml(pageHtml({ title: `${p.id} ${mode}`, body: paperBody(p, mode), footer: `${esc(s["brand.tuitionName"])} · ${esc(p.id)}` })));
+    const footer = `${esc(s["brand.tuitionName"])} · ${esc(p.id)}`;
+    let html: string;
+    if (useIt402 && mode === "paper") {
+      html = pageHtml({
+        title: `${p.id} paper`,
+        body: it402Body({ title: p.title, code: p.id, klass: p.klass, board: p.board, tuition: s["brand.tuitionName"], logoDataUri: logoDataUri(), items: p.items.map((i) => ({ number: i.number, marks: i.question.marks, type: i.question.type, text: i.question.text, options: i.question.options })) }),
+      });
+    } else {
+      const note = isIt402(p.subject) && mode === "paper" ? `<p class="muted"><b>IT 402 layout not applied:</b> ${itProblems.map(esc).join(" ")}</p>` : "";
+      html = pageHtml({ title: `${p.id} ${mode}`, body: note + paperBody(p, mode), footer });
+    }
+    await storage.save(rel, await pdf.fromHtml(html));
     out[mode] = rel;
   }
   return out;

@@ -20,9 +20,12 @@ const FILE = path.join(CHAOS_HOME, "youtube.json");
  * channel). Both use the same Google OAuth client (kept in youtube.json); each channel keeps its
  * own sign-in. The Edu channel's lives in youtube-edu.json.
  */
-export type Channel = "chaos" | "edu";
-const fileFor = (ch: Channel) => (ch === "edu" ? path.join(CHAOS_HOME, "youtube-edu.json") : FILE);
-const where = (ch: Channel) => (ch === "edu" ? "Edu videos → Settings" : "Chaos Creators → YouTube");
+export type Channel = "chaos" | "edu" | "satisfy";
+export const CHANNELS: Channel[] = ["chaos", "edu", "satisfy"];
+// satisfy (2 Dec): the Satisfying videos channel (src/modules/satisfy), login in youtube-satisfy.json
+const fileFor = (ch: Channel) => (ch === "chaos" ? FILE : path.join(CHAOS_HOME, `youtube-${ch}.json`));
+const CHANNEL_NAME: Record<Channel, string> = { chaos: "Chaos Creators", edu: "the Edu videos channel", satisfy: "the Satisfying videos channel" };
+const where = (ch: Channel) => (ch === "edu" ? "Edu videos → Settings" : ch === "satisfy" ? "Satisfying videos → Settings" : "Chaos Creators → YouTube");
 const P_SECRET = "chaos.youtube.clientSecret";
 const P_REFRESH = "chaos.youtube.refreshToken";
 // force-ssl (30 Nov): lets the Flag Flash series move an uploaded video's publish time (videos.update)
@@ -145,14 +148,13 @@ export async function finishConnect(code: string, redirectUri: string, chan: Cha
   const body = (await ch.json().catch(() => ({}))) as { items?: { id: string; snippet?: { title?: string } }[]; error?: { message?: string } };
   if (!ch.ok) throw new UserError(`Couldn't read your channel: ${body.error?.message ?? ch.status}`);
   const item = body.items?.[0];
-  if (!item) throw new UserError(`That Google account has no YouTube channel. Connect again and choose the account (or brand account) that owns ${chan === "edu" ? "the Edu videos channel" : "Chaos Creators"}.`);
-  const other = readStored(chan === "edu" ? "chaos" : "edu");
-  if (other.refreshToken && other.channelId === item.id)
-    throw new UserError(
-      chan === "edu"
-        ? `That is the Chaos Creators channel (${item.snippet?.title ?? item.id}). Connect again and pick the new Edu videos channel on Google's account list.`
-        : `That channel (${item.snippet?.title ?? item.id}) is connected to Edu videos. Connect again and pick Chaos Creators.`,
-    );
+  if (!item) throw new UserError(`That Google account has no YouTube channel. Connect again and choose the account (or brand account) that owns ${CHANNEL_NAME[chan]}.`);
+  for (const o of CHANNELS) {
+    if (o === chan) continue;
+    const other = readStored(o);
+    if (other.refreshToken && other.channelId === item.id)
+      throw new UserError(`That channel (${item.snippet?.title ?? item.id}) is already connected as ${CHANNEL_NAME[o]}. Connect again and pick ${CHANNEL_NAME[chan]} on Google's account list.`);
+  }
   writeStored({
     ...readStored(chan),
     refreshToken: encrypt(t.refresh_token, P_REFRESH),
@@ -198,7 +200,7 @@ export async function disconnect(ch: Channel = "chaos") {
       body: new URLSearchParams({ token: decrypt(s.refreshToken, P_REFRESH) }),
     }).catch(() => undefined);
   }
-  writeStored(ch === "edu" ? {} : { clientId: s.clientId, clientSecret: s.clientSecret }, ch);
+  writeStored(ch !== "chaos" ? {} : { clientId: s.clientId, clientSecret: s.clientSecret }, ch);
   cachedToken.delete(ch);
 }
 

@@ -7,10 +7,13 @@ import { STATE_COOKIE, authUrl, redirectUriFor } from "@/modules/chaos/youtube";
 export async function GET(req: Request) {
   await requirePermission("settings.manage");
   const q = new URL(req.url).searchParams;
-  const channel = q.get("channel") === "edu" ? "edu" : "chaos"; // the Edu videos channel reuses this sign-in flow
+  // the Edu videos and Satisfying videos channels reuse this sign-in flow
+  const asked = q.get("channel");
+  const channel = asked === "edu" || asked === "satisfy" ? asked : "chaos";
   const back = q.get("back") ?? "";
-  const home = channel === "edu" ? "/edu/settings" : "/chaos/youtube";
-  const returnTo = (channel === "edu" ? /^\/edu(\/[a-z0-9/]*)?$/ : /^\/chaos(\/[a-z0-9/]*)?$/).test(back) ? back : home;
+  const home = channel === "edu" ? "/edu/settings" : channel === "satisfy" ? "/satisfy/settings" : "/chaos/youtube";
+  const area = channel === "chaos" ? "chaos" : channel;
+  const returnTo = new RegExp(`^/${area}(/[a-z0-9/]*)?$`).test(back) ? back : home;
   const redirectUri = redirectUriFor(req.headers);
   const state = randomBytes(24).toString("base64url");
   let url: string;

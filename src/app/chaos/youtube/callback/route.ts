@@ -12,8 +12,8 @@ export async function GET(req: Request) {
   const redirectUri = redirectUriFor(req.headers);
   const raw = /(?:^|;\s*)chaos_yt_state=([^;]+)/.exec(req.headers.get("cookie") ?? "")?.[1] ?? "";
   const [expected = "", backEnc = "", chan = ""] = raw.split(".");
-  const channel = chan === "edu" ? "edu" : "chaos";
-  const home = channel === "edu" ? "/edu/settings" : "/chaos/youtube";
+  const channel = chan === "edu" || chan === "satisfy" ? chan : "chaos";
+  const home = channel === "edu" ? "/edu/settings" : channel === "satisfy" ? "/satisfy/settings" : "/chaos/youtube";
   const back = decodeURIComponent(backEnc || encodeURIComponent(home));
   const clear = `${STATE_COOKIE}=; Path=/chaos/youtube; HttpOnly; SameSite=Lax; Max-Age=0${COOKIE_SECURE ? "; Secure" : ""}`;
   const go = (path: string, params: Record<string, string>) => {
@@ -31,7 +31,7 @@ export async function GET(req: Request) {
   if (!code) return go(home, { yt: "error", msg: "Google didn't send a sign-in code." });
   try {
     const title = await finishConnect(code, redirectUri, channel);
-    await audit({ action: channel === "edu" ? "edu.youtube.connected" : "chaos.youtube.connected", actor: user, entity: channel === "edu" ? "edu_youtube" : "chaos_youtube", entityId: "channel", after: { channel: title } });
+    await audit({ action: `${channel}.youtube.connected`, actor: user, entity: `${channel}_youtube`, entityId: "channel", after: { channel: title } });
     return go(back, { yt: "connected" });
   } catch (e) {
     console.error("[chaos youtube connect]", e);
