@@ -285,6 +285,191 @@ def geo_hull(top, bottom, ytop, ybot):
     return g
 
 
+EMPTY = (np.zeros((0, 3), "f4"), np.zeros((0, 3), "f4"), np.zeros((0, 2), "f4"))
+
+
+def geo_torus(R, r, seg=64, rseg=20):
+    """A ring around the y axis (in the x/z plane)."""
+    a = np.linspace(0, 2 * math.pi, rseg + 1)
+    return geo_lathe(R + r * np.cos(a), r * np.sin(a), seg)
+
+
+def instances(geo, pos, scale=None, rot=None, uv=None, lift=None):
+    """Many copies of one geometry merged into one: copy k = rot[k] @ (geo * scale[k]) + pos[k].
+    scale: (K,) or (K,3); rot: (K,3,3); uv: (K,2) replaces each copy's uv (colour, glow for pattern 10);
+    lift: (K,) moves the vertices above y = 0 up by that much (columns that keep their rounded tops)."""
+    p, n, t = (np.asarray(a, "f4") for a in geo)
+    pos = np.asarray(pos, "f4").reshape(-1, 3)
+    K = len(pos)
+    if K == 0 or len(p) == 0:
+        return EMPTY
+    P = np.repeat(p[None], K, 0)
+    N = np.repeat(n[None], K, 0)
+    if lift is not None:
+        top = p[:, 1] > 0
+        P[:, top, 1] += np.asarray(lift, "f4").reshape(K, 1)
+    if scale is not None:
+        s = np.asarray(scale, "f4")
+        s = s.reshape(K, 1, 1) if s.ndim == 1 else s.reshape(K, 1, 3)
+        P = P * s
+        N = N / s
+    if rot is not None:
+        R = np.asarray(rot, "f4")
+        P = np.einsum("kij,kvj->kvi", R, P)
+        N = np.einsum("kij,kvj->kvi", R, N)
+    if scale is not None or rot is not None:
+        N /= np.maximum(np.linalg.norm(N, axis=2, keepdims=True), 1e-9)
+    P += pos[:, None, :]
+    if uv is None:
+        UV = np.repeat(t[None], K, 0)
+    else:
+        UV = np.repeat(np.asarray(uv, "f4").reshape(K, 1, 2), len(t), 1)
+    return P.reshape(-1, 3), N.reshape(-1, 3), UV.reshape(-1, 2)
+
+
+def align_many(D):
+    """(K,3) directions -> (K,3,3) rotations that turn +y into each direction."""
+    D = np.asarray(D, float)
+    D = D / np.maximum(np.linalg.norm(D, axis=1, keepdims=True), 1e-12)
+    y = np.array([0.0, 1.0, 0.0])
+    v = np.cross(y, D)
+    c = D[:, 1]
+    K = np.zeros((len(D), 3, 3))
+    K[:, 0, 1], K[:, 0, 2], K[:, 1, 0] = -v[:, 2], v[:, 1], v[:, 2]
+    K[:, 1, 2], K[:, 2, 0], K[:, 2, 1] = -v[:, 0], -v[:, 1], v[:, 0]
+    f = 1.0 / np.maximum(1.0 + c, 1e-9)
+    R = np.eye(3)[None] + K + (K @ K) * f[:, None, None]
+    flip = c < -0.9999
+    R[flip] = np.diag([1.0, -1.0, -1.0])
+    return R
+
+
+def tube_frames(pts):
+    """Parallel-transport frames along a polyline (no twisting): tangents, normals, binormals."""
+    pts = np.asarray(pts, float)
+    Tg = np.gradient(pts, axis=0)
+    Tg /= np.maximum(np.linalg.norm(Tg, axis=1, keepdims=True), 1e-12)
+    Nn = np.zeros_like(pts)
+    ref = np.array([0.0, 1.0, 0.0]) if abs(Tg[0, 1]) < 0.9 else np.array([1.0, 0.0, 0.0])
+    n = np.cross(Tg[0], ref)
+    n /= np.linalg.norm(n)
+    Nn[0] = n
+    for i in range(1, len(pts)):
+        n = n - Tg[i] * np.dot(n, Tg[i])
+        ln = np.linalg.norm(n)
+        if ln < 1e-9:
+            n = np.cross(Tg[i], ref)
+            ln = np.linalg.norm(n)
+        n = n / ln
+        Nn[i] = n
+    return Tg, Nn, np.cross(Tg, Nn)
+
+
+def geo_polytube(pts, r, seg=8, u=None, glow=None, frames=None):
+    """A round tube along a polyline. Triangles come out point by point, so the first
+    6*seg*(i) vertices are the tube up to point i (draw a growing line by slicing)."""
+    pts = np.asarray(pts, float)
+    if len(pts) < 2:
+        return EMPTY
+    Tg, Nn, Bn = frames if frames is not None else tube_frames(pts)
+    a = np.linspace(0, 2 * math.pi, seg + 1)
+    ring = np.cos(a)[None, :, None] * Nn[:, None, :] + np.sin(a)[None, :, None] * Bn[:, None, :]
+    rr = np.broadcast_to(np.asarray(r, float), (len(pts),))[:, None, None]
+    P = pts[:, None, :] + ring * rr
+    uu = np.zeros(len(pts)) if u is None else np.broadcast_to(np.asarray(u, float), (len(pts),))
+    gg = np.zeros(len(pts)) if glow is None else np.broadcast_to(np.asarray(glow, float), (len(pts),))
+    UV = np.stack([np.repeat(uu[:, None], seg + 1, 1), np.repeat(gg[:, None], seg + 1, 1)], -1)
+    return _grid_tris(P, ring, UV)
+
+
+def triangulate(poly):
+    """Ear clipping for a simple polygon -> list of index triples (counter-clockwise)."""
+    pts = np.asarray(poly, float)
+    n = len(pts)
+    area = 0.5 * np.sum(pts[:, 0] * np.roll(pts[:, 1], -1) - np.roll(pts[:, 0], -1) * pts[:, 1])
+    idx = list(range(n)) if area > 0 else list(range(n))[::-1]
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+    tris = []
+    guard = 0
+    while len(idx) > 3 and guard < 5 * n * n:
+        guard += 1
+        m = len(idx)
+        for k in range(m):
+            a, b, c = idx[k - 1], idx[k], idx[(k + 1) % m]
+            A, B, C = pts[a], pts[b], pts[c]
+            if cross(A, B, C) <= 1e-12:
+                continue
+            if any(cross(A, B, pts[j]) >= 0 and cross(B, C, pts[j]) >= 0 and cross(C, A, pts[j]) >= 0 for j in idx if j not in (a, b, c)):
+                continue
+            tris.append((a, b, c))
+            idx.pop(k)
+            break
+        else:
+            break
+    if len(idx) == 3:
+        tris.append(tuple(idx))
+    return tris
+
+
+def geo_prism(poly, depth):
+    """Any simple polygon (x/y) extruded along z, flat shaded (chess-piece silhouettes)."""
+    poly = np.asarray(poly, float)
+    if 0.5 * np.sum(poly[:, 0] * np.roll(poly[:, 1], -1) - np.roll(poly[:, 0], -1) * poly[:, 1]) < 0:
+        poly = poly[::-1]
+    tri = np.array(triangulate(poly))
+    z0, z1 = -depth / 2, depth / 2
+    parts = []
+    for z, sgn, order in ((z1, 1, [0, 1, 2]), (z0, -1, [0, 2, 1])):
+        t = poly[tri[:, order]].reshape(-1, 2)
+        P = np.column_stack([t, np.full(len(t), z)])
+        N = np.zeros_like(P)
+        N[:, 2] = sgn
+        parts.append((P, N, t))
+    nxt = np.roll(poly, -1, 0)
+    e = nxt - poly
+    nrm = np.column_stack([e[:, 1], -e[:, 0], np.zeros(len(e))])
+    nrm /= np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-12)
+    a0 = np.column_stack([poly, np.full(len(poly), z0)])
+    b0 = np.column_stack([nxt, np.full(len(poly), z0)])
+    a1 = np.column_stack([poly, np.full(len(poly), z1)])
+    b1 = np.column_stack([nxt, np.full(len(poly), z1)])
+    q = np.stack([a0, b0, b1, a0, b1, a1], 1).reshape(-1, 3)
+    parts.append((q, np.repeat(nrm, 6, 0), q[:, :2]))
+    return merge(parts)
+
+
+def geo_tri_prisms(A, B, C, y0, y1):
+    """Many triangular prisms at once: triangles (A, B, C) in x/z, from height y0 to y1 (per prism)."""
+    A, B, C = (np.asarray(v, float) for v in (A, B, C))
+    K = len(A)
+    if K == 0:
+        return EMPTY
+    y0 = np.broadcast_to(np.asarray(y0, float), (K,))
+    y1 = np.broadcast_to(np.asarray(y1, float), (K,))
+
+    def v3(p, y):
+        return np.column_stack([p[:, 0], y, p[:, 1]])
+
+    tops = [v3(A, y1), v3(B, y1), v3(C, y1)]
+    bots = [v3(A, y0), v3(B, y0), v3(C, y0)]
+    tris = [np.stack(tops, 1), np.stack(bots[::-1], 1)]
+    for i in range(3):
+        j = (i + 1) % 3
+        tris.append(np.stack([bots[i], bots[j], tops[j]], 1))
+        tris.append(np.stack([bots[i], tops[j], tops[i]], 1))
+    Tt = np.concatenate(tris, 0)  # (8K, 3, 3)
+    n = np.cross(Tt[:, 1] - Tt[:, 0], Tt[:, 2] - Tt[:, 0])
+    n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+    cen = np.tile(np.column_stack([(A + B + C)[:, 0] / 3, (y0 + y1) / 2, (A + B + C)[:, 1] / 3]), (8, 1))
+    flip = np.einsum("ij,ij->i", n, Tt.mean(1) - cen) < 0
+    n[flip] *= -1
+    P = Tt.reshape(-1, 3)
+    return P, np.repeat(n, 3, 0), P[:, [0, 2]]
+
+
 # ------------------------------------------------------------------------------ meshes
 
 class Mesh:
@@ -295,6 +480,9 @@ class Mesh:
 
     def set(self, geo, idx=None):
         p, n, uv = geo
+        if len(p) == 0:
+            self.count = 0
+            return
         data = np.hstack([np.asarray(p, "f4"), np.asarray(n, "f4"), np.asarray(uv, "f4")]).astype("f4").tobytes()
         ctx = gl()
         if self.vbo is not None and self.vbo.size == len(data):
@@ -449,6 +637,15 @@ void main() {
     extra = alb * (0.18 + 0.5 * pow(1.0 - NdV0, 1.5)) * pp.x;
   } else if (pattern == 8) {     // water
     f0s = 0.02;
+  } else if (pattern == 10) {    // per-vertex colour: uv.x picks it (palette cols, or a rainbow), uv.y = glow
+    float u = v_uv.x * (pq.x != 0.0 ? pq.x : 1.0) + pq.y; vec3 c;
+    if (ncols > 0) {
+      float x = clamp(u, 0.0, 1.0) * float(ncols - 1); int i = int(floor(x)); int j = min(i + 1, ncols - 1);
+      c = mix(cols[i], cols[j], fract(x));
+    } else c = clamp(abs(mod(u * 6.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0);
+    c = mix(c, vec3(1.0), pp.z);
+    alb = lin(c);
+    extra = alb * (pp.x + pp.y * v_uv.y);
   } else if (pattern == 9) {     // gem / crystal
     f0s = 0.09; dscale = 0.22;
     vec3 Rr = refract(-V, N, 0.67);
@@ -608,7 +805,7 @@ class Renderer:
 
     def add(self, m, M=None, color=(1, 1, 1), metal=0.0, rough=0.5, pattern=0, pp=(0, 0, 0, 0), pq=(0, 0, 0, 0),
             emit=(0, 0, 0), alpha=1.0, cast=True, two=False, cols=None):
-        if M is not None and abs(np.linalg.det(M[:3, :3])) < 1e-12:
+        if getattr(m, "count", 1) == 0 or (M is not None and abs(np.linalg.det(M[:3, :3])) < 1e-12):
             return  # zero-size (just born / fully shrunk): nothing to draw
         self.items.append((m, np.eye(4) if M is None else M, tuple(color), float(metal), float(rough), int(pattern), tuple(pp), tuple(pq),
                            tuple(emit), float(alpha), bool(cast), bool(two), cols))
@@ -715,7 +912,9 @@ class Renderer:
                 _set(mp, "emit", tuple(map(float, emit)))
                 _set(mp, "alpha", alpha)
                 _set(mp, "twosided", 1 if two else 0)
-                if cols is not None:
+                if cols is None:
+                    _set(mp, "ncols", 0)
+                else:
                     a = np.zeros((8, 3), "f4")
                     cc = np.asarray(cols, "f4")[:8]
                     a[:len(cc)] = cc

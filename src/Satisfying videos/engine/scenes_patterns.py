@@ -200,22 +200,95 @@ class KochSnowflake(Scene):
 # Snowflakes growing: six-fold ice crystals branch out, sparkle and drift down.
 # =====================================================================================
 
+def _winter_bg(rng):
+    """A winter night: deep blue sky, moon, stars, snowy hills with pine trees, a snow field."""
+    s = cairo.ImageSurface(cairo.FORMAT_RGB24, DW, DH)
+    c = cairo.Context(s)
+    g = cairo.LinearGradient(0, 0, 0, DH)
+    g.add_color_stop_rgb(0, 0.02, 0.04, 0.12)
+    g.add_color_stop_rgb(0.55, 0.1, 0.17, 0.33)
+    g.add_color_stop_rgb(1, 0.2, 0.3, 0.48)
+    c.set_source(g)
+    c.paint()
+    for _ in range(150):
+        x, y = rng.uniform(0, DW), rng.uniform(0, DH * 0.55)
+        circle(c, x, y, rng.uniform(0.8, 2.2), (1, 1, 1), rng.uniform(0.3, 0.9))
+    mx, my = 1540, 170
+    soft_glow(c, mx, my, 260, (0.75, 0.85, 1.0), 0.35)
+    circle(c, mx, my, 62, (0.96, 0.97, 1.0))
+    circle(c, mx - 18, my - 10, 12, (0.86, 0.88, 0.95), 0.6)
+    circle(c, mx + 20, my + 18, 8, (0.86, 0.88, 0.95), 0.5)
+
+    def hill(base, amp, f, ph, col, top=None):
+        xs = np.linspace(0, DW, 160)
+        ys = base - amp * (0.6 * np.sin(xs * f + ph) + 0.4 * np.sin(xs * f * 2.3 + ph * 1.7))
+        c.new_path()
+        c.move_to(0, DH)
+        for x, y in zip(xs, ys):
+            c.line_to(x, y)
+        c.line_to(DW, DH)
+        c.close_path()
+        gg = cairo.LinearGradient(0, base - amp, 0, DH)
+        gg.add_color_stop_rgb(0, *(top or col))
+        gg.add_color_stop_rgb(1, *col)
+        c.set_source(gg)
+        c.fill()
+        return xs, ys
+
+    def pine(x, y, h):
+        c.new_path()
+        for k in range(4):
+            w = h * (0.42 - k * 0.08)
+            yy = y - k * h * 0.22
+            c.move_to(x - w, yy)
+            c.line_to(x, yy - h * 0.42)
+            c.line_to(x + w, yy)
+            c.close_path()
+        c.set_source_rgb(0.05, 0.14, 0.18)
+        c.fill()
+        for k in range(4):
+            w = h * (0.42 - k * 0.08)
+            yy = y - k * h * 0.22
+            c.new_path()
+            c.move_to(x - w * 0.55, yy - h * 0.18)
+            c.line_to(x, yy - h * 0.42)
+            c.line_to(x + w * 0.55, yy - h * 0.18)
+            c.set_source_rgba(0.9, 0.95, 1.0, 0.85)
+            c.set_line_width(max(1.5, h * 0.03))
+            c.stroke()
+
+    hill(800, 70, 0.004, 0.6, (0.32, 0.42, 0.6), (0.7, 0.78, 0.9))
+    xs, ys = hill(880, 55, 0.006, 2.1, (0.45, 0.55, 0.72), (0.82, 0.88, 0.96))
+    for _ in range(22):
+        i = int(rng.integers(0, len(xs)))
+        pine(xs[i], ys[i] + 12, rng.uniform(60, 120))
+    xs, ys = hill(985, 30, 0.003, 4.0, (0.7, 0.78, 0.9), (0.95, 0.97, 1.0))
+    for _ in range(7):
+        i = int(rng.integers(0, len(xs)))
+        pine(xs[i], ys[i] + 18, rng.uniform(130, 200))
+    s.flush()
+    return s
+
+
 class SnowflakeGrowth(Scene):
     title = "Snowflakes Growing"
 
     def setup(self):
         p = self.params
-        n = int(P(p, "flakes", 6, 2, 10, int))
+        n = int(P(p, "flakes", 10, 2, 16, int))
         rng = self.rng
+        self.bg = _winter_bg(np.random.default_rng(int(rng.integers(0, 1 << 30))))
+        sn = 170
+        self.snow = np.column_stack([rng.uniform(0, DW, sn), rng.uniform(0, DH, sn), rng.uniform(0.4, 1.0, sn), rng.uniform(0, TAU, sn)])
         self.flakes = []
         spots = []
         for i in range(n):
-            for _ in range(40):
-                x, y = rng.uniform(260, 1660), rng.uniform(220, 760)
-                if all(math.hypot(x - a, y - b) > 330 for a, b in spots):
+            R = float(rng.uniform(95, 165)) if n > 6 else (float(rng.uniform(150, 230)) if n > 3 else float(rng.uniform(230, 300)))
+            for _ in range(60):
+                x, y = rng.uniform(180 + R * 0.5, 1740 - R * 0.5), rng.uniform(150, 640)
+                if all(math.hypot(x - a, y - b) > (R + rr) * 0.92 for a, b, rr in spots):
                     break
-            spots.append((x, y))
-            R = float(rng.uniform(150, 230)) if n > 3 else float(rng.uniform(230, 300))
+            spots.append((x, y, R))
             t0 = i * self.dur * 0.75 / n
             grow = float(min(9.0, self.dur * 0.3))
             br = []
@@ -258,6 +331,14 @@ class SnowflakeGrowth(Scene):
                     ctx.line_to(sx + sl, sy)
 
     def draw(self, ctx, t):
+        ctx.save()
+        ctx.set_source_surface(self.bg, 0, 0)
+        ctx.paint()
+        ctx.restore()
+        sx = (self.snow[:, 0] + 25 * np.sin(t * 0.5 + self.snow[:, 3]) + 12 * t * self.snow[:, 2]) % DW
+        sy = (self.snow[:, 1] + 55 * t * self.snow[:, 2]) % DH
+        for x, y, z in zip(sx, sy, self.snow[:, 2]):
+            circle(ctx, x, y, 1.2 + 2.4 * z, (1, 1, 1), 0.35 + 0.5 * z)
         for f in self.flakes:
             age = t - f["t0"]
             if age < 0:
@@ -827,10 +908,116 @@ class PythagorasTree(Scene):
 # Apollonian circles: circles filling the gaps between circles, forever smaller.
 # =====================================================================================
 
+def _outer_path(ctx, kind, cx, cy, R):
+    ctx.new_path()
+    if kind == "heart":
+        for k in range(200):
+            a = TAU * k / 200
+            x = 16 * math.sin(a) ** 3
+            y = -(13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a) - math.cos(4 * a))
+            ctx.line_to(cx + x * R / 16.5, cy + 30 + y * R / 16.5)
+    elif kind in ("triangle", "hexagon", "square"):
+        n = {"triangle": 3, "hexagon": 6, "square": 4}[kind]
+        a0 = -math.pi / 2 if n != 4 else -math.pi / 4
+        RR = R * (1.12 if n == 3 else (1.0 if n == 6 else 1.18))
+        dy = R * 0.16 if n == 3 else 0
+        for k in range(n):
+            ctx.line_to(cx + RR * math.cos(a0 + TAU * k / n), cy + dy + RR * math.sin(a0 + TAU * k / n))
+    else:
+        ctx.arc(cx, cy, R, 0, TAU)
+    ctx.close_path()
+
+
+def _piece_path(ctx, kind, x, y, s, rot):
+    ctx.new_path()
+    if kind == "hexagon":
+        for k in range(6):
+            ctx.line_to(x + s * math.cos(rot + TAU * k / 6), y + s * math.sin(rot + TAU * k / 6))
+    elif kind == "star":
+        for k in range(10):
+            rr = s if k % 2 == 0 else s * 0.48
+            a = rot - math.pi / 2 + TAU * k / 10
+            ctx.line_to(x + rr * math.cos(a), y + rr * math.sin(a))
+    elif kind == "square":
+        h = s * 0.7
+        for k in range(4):
+            a = rot + math.pi / 4 + TAU * k / 4
+            ctx.line_to(x + s * 0.98 * math.cos(a), y + s * 0.98 * math.sin(a))
+        del h
+    elif kind == "heart":
+        for k in range(28):
+            a = TAU * k / 28
+            hx = 16 * math.sin(a) ** 3
+            hy = -(13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a) - math.cos(4 * a))
+            ctx.line_to(x + hx * s / 17, y + s * 0.12 + hy * s / 17)
+    else:
+        ctx.arc(x, y, s, 0, TAU)
+        return
+    ctx.close_path()
+
+
+def _pack(outer, cx, cy, R, minr, nmax=1400):
+    """Greedy packing: again and again, the biggest circle that still fits (pieces sit inside these)."""
+    from scipy.ndimage import distance_transform_edt
+
+    st = 3.0
+    W, H = int(DW / st), int(DH / st)
+    surf = cairo.ImageSurface(cairo.FORMAT_A8, W, H)
+    c = cairo.Context(surf)
+    c.scale(1 / st, 1 / st)
+    _outer_path(c, outer, cx, cy, R)
+    c.fill()
+    surf.flush()
+    mask = np.frombuffer(surf.get_data(), np.uint8).reshape(H, surf.get_stride())[:, :W] > 127
+    D = distance_transform_edt(mask) * st - st * 0.5
+    X = (np.arange(W) + 0.5) * st
+    Y = (np.arange(H) + 0.5) * st
+    out = []
+    for _ in range(nmax):
+        idx = int(np.argmax(D))
+        r = float(D.flat[idx])
+        if r < minr:
+            break
+        y0, x0 = divmod(idx, W)
+        x, y = X[x0], Y[y0]
+        out.append((x, y, r - 1.5))
+        win = int((2 * r + 6) / st) + 1
+        ya, yb, xa, xb = max(0, y0 - win), min(H, y0 + win + 1), max(0, x0 - win), min(W, x0 + win + 1)
+        d = np.hypot(X[None, xa:xb] - x, Y[ya:yb, None] - y) - r
+        D[ya:yb, xa:xb] = np.minimum(D[ya:yb, xa:xb], d)
+    return out
+
+
 class Apollonian(Scene):
     title = "Apollonian Circles"
+    COMBOS = [("heart", "hexagon"), ("triangle", "star"), ("square", "heart"), ("hexagon", "square"), ("circle", "star")]
 
     def setup(self):
+        self._classic()
+        p = self.params
+        k = max(2, min(5, int(round(self.dur / 18))))
+        first = str(p.get("shape") or "heart")
+        i0 = next((i for i, cb in enumerate(self.COMBOS) if cb[0] == first), 0)
+        self.stages = [("circle", "circle", [(z.real, z.imag, r) for z, r in self.circles])]
+        minr = P(p, "min_radius", 3.0, 2.0, 8.0) + 1.0
+        for j in range(k - 1):
+            outer, piece = self.COMBOS[(i0 + j) % len(self.COMBOS)]
+            self.stages.append((outer, piece, _pack(outer, 960.0, 545.0, 470.0, minr)))
+        self.Ts = self.dur / len(self.stages)
+        self.fill = self.Ts * 0.66
+        ti, sid = [], []
+        for s_, (_, _, cs) in enumerate(self.stages):
+            n = len(cs)
+            ti.append(s_ * self.Ts + 0.5 + self.fill * (np.arange(n) / max(1, n)) ** 0.5)
+            sid.append(np.full(n, s_))
+        self.ti = np.concatenate(ti)
+        self.sid = np.concatenate(sid)
+        self.rads = np.concatenate([[c[2] for c in cs] for _, _, cs in self.stages])
+        self.rot0 = self.rng.uniform(0, TAU, len(self.ti))
+        self.off = np.concatenate([[0], np.cumsum([len(cs) for _, _, cs in self.stages])])
+        self.shown = 0
+
+    def _classic(self):
         p = self.params
         R = 480.0
         c = complex(960, 545)
@@ -877,16 +1064,15 @@ class Apollonian(Scene):
         circ.sort(key=lambda e: -1 / e[0])
         self.R, self.c = R, c
         self.circles = [(e[1] / e[0], 1 / e[0]) for e in circ]
-        n = len(self.circles)
-        self.fill = self.dur * 0.62
-        self.ti = 0.5 + self.fill * (np.arange(n) / n) ** 0.5
-        self.shown = 0
 
     def step(self, t, dt):
         idx = np.nonzero((self.ti > t) & (self.ti <= t + dt))[0]
-        self.shown += len(idx)
+        s_ = min(len(self.stages) - 1, int((t + dt) / self.Ts))
+        self.shown = int(np.sum((self.ti <= t + dt) & (self.sid == s_)))
+        if int(t / self.Ts) != int((t + dt) / self.Ts) and t > 0:
+            self.sound(t + dt, "whoosh", 1, 0.4)
         for i in idx[:3]:
-            r = self.circles[i][1]
+            r = self.rads[i]
             if r > 30:
                 self.sound(self.ti[i], "pop", max(0, 14 - int(r / 25)), 0.6)
                 self.sound(self.ti[i], "bell", max(2, 16 - int(r / 20)), 0.3)
@@ -894,26 +1080,55 @@ class Apollonian(Scene):
                 self.sound(self.ti[i], "tick", 12 + int(30 - r) % 8, 0.2)
 
     def draw(self, ctx, t):
-        rot = 0.03 * max(0.0, t - self.fill)
+        s_ = min(len(self.stages) - 1, int(t / self.Ts))
+        outer, piece, cs_ = self.stages[s_]
+        lt = t - s_ * self.Ts
+        fade = clamp01((self.Ts - lt) / 0.6) if s_ < len(self.stages) - 1 else 1.0
+        intro = clamp01(lt / 0.5)
+        rot = 0.03 * max(0.0, lt - self.fill) if outer == "circle" else 0.0
         cs, sn = math.cos(rot), math.sin(rot)
-        ring(ctx, self.c.real, self.c.imag, self.R, lighter(self.pal.color(0), 0.4), 4, 0.9)
-        for i in np.nonzero(self.ti <= t)[0]:
-            z, r = self.circles[i]
-            d = z - self.c
-            x = self.c.real + d.real * cs - d.imag * sn
-            y = self.c.imag + d.real * sn + d.imag * cs
-            s = r * ease_out_back(clamp01((t - self.ti[i]) / 0.35))
-            col = self.pal.at((math.log(r) - math.log(3)) / (math.log(self.R) - math.log(3)))
+        cx, cy = 960.0, 545.0
+        _outer_path(ctx, outer, cx, cy, 480.0 if outer == "circle" else 470.0)
+        ctx.set_source_rgba(*lighter(self.pal.color(0), 0.4), 0.9 * fade * intro)
+        ctx.set_line_width(4)
+        ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+        ctx.stroke()
+        a0 = self.off[s_]
+        lo, hi = math.log(3), math.log(480)
+        for i in np.nonzero((self.ti <= t) & (self.sid == s_))[0]:
+            x0, y0, r = cs_[i - a0]
+            dx, dy = x0 - cx, y0 - cy
+            x, y = cx + dx * cs - dy * sn, cy + dx * sn + dy * cs
+            s = r * ease_out_back(clamp01((t - self.ti[i]) / 0.35)) * fade
+            if s <= 0.3:
+                continue
+            col = self.pal.at((math.log(max(r, 3)) - lo) / (hi - lo))
+            if piece == "circle":
+                if r > 14:
+                    glossy(ctx, x, y, s * 0.96, col, glow=False)
+                else:
+                    circle(ctx, x, y, s * 0.92, lighter(col, 0.15))
+                continue
+            _piece_path(ctx, piece, x, y, s * 0.95, self.rot0[i] + 0.2 * lt * (1 if i % 2 else -1) * (r < 60))
             if r > 14:
-                glossy(ctx, x, y, s * 0.96, col, glow=False)
+                g = cairo.RadialGradient(x - s * 0.35, y - s * 0.4, s * 0.05, x, y, s * 1.1)
+                g.add_color_stop_rgb(0, *lighter(col, 0.55))
+                g.add_color_stop_rgb(0.55, *col)
+                g.add_color_stop_rgb(1, *darker(col, 0.35))
+                ctx.set_source(g)
+                ctx.fill_preserve()
+                ctx.set_source_rgba(*darker(col, 0.5), 0.8)
+                ctx.set_line_width(max(1.0, s * 0.05))
+                ctx.stroke()
             else:
-                circle(ctx, x, y, s * 0.92, lighter(col, 0.15))
-        if t > self.fill:
+                ctx.set_source_rgb(*lighter(col, 0.15))
+                ctx.fill()
+        if lt > self.fill:
             rng = np.random.default_rng(int(t * 3))
-            for i in rng.integers(0, min(40, len(self.circles)), 4):
-                z, r = self.circles[i]
-                tw = 0.5 + 0.5 * math.sin(t * 4 + i)
-                sparkle(ctx, z.real - r * 0.35, z.imag - r * 0.4, 14 * tw, tw)
+            for j in rng.integers(0, min(40, len(cs_)), 4):
+                x0, y0, r = cs_[j]
+                tw = 0.5 + 0.5 * math.sin(t * 4 + j)
+                sparkle(ctx, x0 - r * 0.35, y0 - r * 0.4, 14 * tw, tw * fade)
 
     def hud(self):
         return f"Circles: {self.shown:,}"

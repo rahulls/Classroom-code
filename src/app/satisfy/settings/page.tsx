@@ -113,6 +113,7 @@ export default async function SatisfySettingsPage({ searchParams }: { searchPara
               ]}
             />
           </div>
+          <CheckboxField name="watchAll" label="Watch every video before it goes up" defaultChecked={s.watchAll} hint="Every finished video waits for you to watch and approve it before the upload. Off: only the first videos (Watch first) wait." />
           <CheckboxField name="canvaThumbnail" label="Canva makes the thumbnail" defaultChecked={s.canvaThumbnail} hint="1 Canva AI action per video (about ₹3), counted on the Chaos usage page. Off: a frame of the video with the thumbnail words." />
           <CheckboxField name="madeForKids" label="Mark the videos “made for kids”" defaultChecked={s.madeForKids} hint="YouTube's choice for content aimed at children: comments and personalised ads are turned off. Leave off for a general audience." />
           <fieldset>

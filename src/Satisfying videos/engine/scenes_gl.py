@@ -670,7 +670,7 @@ class GoldStack(GLScene):
         top = [(-0.19, -0.43), (0.19, -0.43), (0.19, 0.43), (-0.19, 0.43)]
         self.m_bar = mesh(geo_hull(top, bot, 0.2, 0.0))
         self.m_stamp = mesh(geo_box(0.26, 0.012, 0.5, 0.004, 2))
-        self.m_coin = mesh(geo_lathe([0.0, 0.25, 0.27, 0.3, 0.3, 0.0], [0.07, 0.07, 0.08, 0.075, 0.0, 0.0], 64))
+        self.m_coin = mesh(geo_lathe([0.0, 0.3, 0.3, 0.27, 0.25, 0.0], [0.0, 0.0, 0.075, 0.08, 0.07, 0.07], 64))
         self.plans = [self._plan(kd) for kd in self.kinds]
         self.velvet = (0.05, 0.07, 0.17) if self.pal.name in ("ocean", "neon", "rainbow") else (0.2, 0.04, 0.07)
 

@@ -23,7 +23,9 @@ def _shade(h, base, gold=False, k=6.0, spec_pow=40):
     dif = np.clip(nx * L[0] + ny * L[1] + nz * L[2], 0, 1)
     spec = np.clip(nx * H[0] + ny * H[1] + nz * H[2], 0, 1) ** spec_pow
     base = np.asarray(base, float)
-    rgb = base[None, None, :] * (0.35 + 0.75 * dif[..., None]) + spec[..., None] * (0.9 if gold else 0.75)
+    if base.ndim == 1:
+        base = base[None, None, :]
+    rgb = base * (0.35 + 0.75 * dif[..., None]) + spec[..., None] * (0.9 if gold else 0.75)
     return np.clip(rgb, 0, 1)
 
 
@@ -34,9 +36,17 @@ def _shade(h, base, gold=False, k=6.0, spec_pow=40):
 class RipplePond(Scene):
     title = "Raindrop Ripples"
 
+    LIQUIDS = {"gold": (1.0, 0.8, 0.25), "rose": (0.86, 0.44, 0.55), "emerald": (0.08, 0.68, 0.42), "violet": (0.44, 0.27, 0.9),
+               "ruby": (0.8, 0.1, 0.24), "aqua": (0.1, 0.66, 0.84), "water": None, "rainbow": None}
+    METALLIC = ("gold", "rose", "emerald", "violet", "ruby", "aqua")
+
     def setup(self):
         p = self.params
-        self.gold = str(p.get("liquid") or ("gold" if self.rng.random() < 0.5 else "water")) == "gold"
+        names = ["violet", "emerald", "rose", "aqua", "ruby", "rainbow", "gold", "water"]
+        self.liquid = str(p.get("liquid") or names[int(self.rng.integers(0, len(names)))])
+        if self.liquid not in self.LIQUIDS:
+            self.liquid = "water"
+        self.gold = self.liquid in self.METALLIC
         self.W, self.H = 320, 180
         self.u = np.zeros((self.H, self.W))
         self.v = np.zeros((self.H, self.W))
@@ -50,7 +60,14 @@ class RipplePond(Scene):
         self.sim = 0.0
         yy, xx = np.mgrid[-6:7, -6:7]
         self.kernel = np.exp(-(xx * xx + yy * yy) / 9.0)
-        self.base = GOLD if self.gold else lighter(self.pal.color(0), 0.0)
+        if self.liquid == "water":
+            self.base = lighter(self.pal.color(0), 0.0)
+        elif self.liquid == "rainbow":
+            yy, xx = np.mgrid[0:self.H, 0:self.W]
+            self.hue0 = (xx / self.W * 0.6 + yy / self.H * 0.35)
+            self.base = None
+        else:
+            self.base = self.LIQUIDS[self.liquid]
         self.splash = []
 
     def _drop(self, x, y, a):
@@ -79,10 +96,16 @@ class RipplePond(Scene):
             self.u = sm * 0.9995
 
     def draw(self, ctx, t):
-        rgb = _shade(self.u, self.base, self.gold, k=4.5, spec_pow=60 if self.gold else 40)
-        if not self.gold:
-            deep = np.asarray(self.pal.bg[1]) * 0.7 + np.asarray(self.base) * 0.3
-            rgb = rgb * 0.55 + deep[None, None, :] * 0.45
+        if self.liquid == "rainbow":
+            h = (self.hue0 + 0.03 * t) % 1.0
+            hue = np.clip(np.abs((h[..., None] * 6 + np.array([0.0, 4.0, 2.0])) % 6 - 3) - 1, 0, 1)
+            base = 0.18 + 0.5 * hue
+            rgb = _shade(self.u, base, True, k=4.5, spec_pow=50) * 0.9
+        else:
+            rgb = _shade(self.u, self.base, self.gold, k=4.5, spec_pow=60 if self.gold else 40)
+            if not self.gold:
+                deep = (np.asarray(self.pal.bg[1]) * 0.7 + np.asarray(self.base) * 0.3) if self.liquid == "water" else np.asarray(self.base) * 0.35
+                rgb = rgb * 0.55 + deep[None, None, :] * 0.45
         paint_array(ctx, rgb, 0, 0, DW, DH, smooth=True)
         keep = []
         for ts, x, y in self.splash:

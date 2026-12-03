@@ -21,8 +21,8 @@ class Spirograph(Scene):
 
     def setup(self):
         p = self.params
-        n = int(P(p, "patterns", 3, 2, 5, int))
-        n = max(1, min(n, int(self.dur // 12)))
+        n = int(P(p, "patterns", 2, 1, 5, int))
+        n = max(1, min(n, int(self.dur // 24)))
         self.R = 430.0
         idx = self.rng.permutation(len(self.RATIOS))[:n]
         self.pats = []
@@ -315,11 +315,13 @@ class LissajousTable(Scene):
 
     def setup(self):
         p = self.params
-        self.n = int(P(p, "size", 6, 4, 8, int))
-        self.cell = min(150.0, 960.0 / (self.n + 1))
-        self.r = self.cell * 0.38
-        self.x0 = 960 - (self.n + 1) * self.cell / 2
-        self.y0 = 545 - (self.n + 1) * self.cell / 2
+        self.ny = int(P(p, "size", 6, 4, 8, int))
+        self.nx = max(self.ny, int(round((self.ny + 1) * 16 / 9)) - 1)
+        self.n = self.nx
+        self.cell = min(1880.0 / (self.nx + 1), 1050.0 / (self.ny + 1))
+        self.r = self.cell * 0.4
+        self.x0 = 960 - (self.nx + 1) * self.cell / 2
+        self.y0 = 540 - (self.ny + 1) * self.cell / 2
         self.cycle = float(P(p, "cycle_s", 14, 8, 30))
         self.prev = None
         self.k = 0
@@ -332,8 +334,8 @@ class LissajousTable(Scene):
         a, c = self._ang(t + dt)
         lap = (np.arange(1, self.n + 1) * (t + dt) / self.cycle)
         if self.prev is not None:
-            for j in np.nonzero(np.floor(lap) > np.floor(self.prev))[0]:
-                self.sound(t + dt, "bell", 4 + j * 2, 0.35, x=self.x0 + (j + 1.5) * self.cell)
+            for j in np.nonzero(np.floor(lap) > np.floor(self.prev))[0][:3]:
+                self.sound(t + dt, "bell", 4 + (j * 2) % 14, 0.3, x=self.x0 + (j + 1.5) * self.cell)
         self.prev = lap
         if c != self.k:
             self.k = c
@@ -342,43 +344,48 @@ class LissajousTable(Scene):
     def draw(self, ctx, t):
         a, c = self._ang(t)
         phase = (c % 4) * math.pi / 4
-        n, cell, r = self.n, self.cell, self.r
-        xs = self.x0 + (np.arange(n) + 1.5) * cell
-        ys = self.y0 + (np.arange(n) + 1.5) * cell
-        fr = np.arange(1, n + 1)
-        px = xs + r * np.cos(fr * a - math.pi / 2)
-        py = ys + r * np.sin(fr * a - math.pi / 2 + phase)
+        nx, ny, cell, r = self.nx, self.ny, self.cell, self.r
+        xs = self.x0 + (np.arange(nx) + 1.5) * cell
+        ys = self.y0 + (np.arange(ny) + 1.5) * cell
+        fx_ = np.arange(1, nx + 1)
+        fy_ = np.arange(1, ny + 1)
         top_y = self.y0 + cell / 2
         left_x = self.x0 + cell / 2
-        for j in range(n):
-            col = hsv(j / n, 0.7, 1.0)
-            ring(ctx, xs[j], top_y, r, col, 2.5, 0.8)
-            ring(ctx, left_x, ys[j], r, col, 2.5, 0.8)
-            dx = xs[j] + r * math.cos(fr[j] * a - math.pi / 2)
-            dy = top_y + r * math.sin(fr[j] * a - math.pi / 2)
-            glossy(ctx, dx, dy, 6, col)
-            ex = left_x + r * math.cos(fr[j] * a - math.pi / 2)
-            ey = ys[j] + r * math.sin(fr[j] * a - math.pi / 2 + phase)
-            glossy(ctx, ex, ey, 6, col)
+        for j in range(nx):
+            col = hsv(j / nx, 0.7, 1.0)
+            ring(ctx, xs[j], top_y, r, col, 3, 0.85)
+            dx = xs[j] + r * math.cos(fx_[j] * a - math.pi / 2)
+            dy = top_y + r * math.sin(fx_[j] * a - math.pi / 2)
+            glossy(ctx, dx, dy, 7, col)
             ctx.new_path()
             ctx.move_to(dx, dy)
-            ctx.line_to(dx, self.y0 + (n + 1) * cell)
-            ctx.move_to(ex, ey)
-            ctx.line_to(self.x0 + (n + 1) * cell, ey)
+            ctx.line_to(dx, self.y0 + (ny + 1) * cell)
             ctx.set_source_rgba(*self.pal.ink, 0.12)
-            ctx.set_line_width(1)
+            ctx.set_line_width(1.2)
             ctx.stroke()
-        s = np.linspace(0, a, max(2, int(a / TAU * 260)))
-        for i in range(n):
-            for j in range(n):
-                cx = xs[j] + r * np.cos(fr[j] * s - math.pi / 2)
-                cy = ys[i] + r * np.sin(fr[i] * s - math.pi / 2 + phase)
-                col = hsv((i + j) / (2 * n), 0.65, 1.0)
+        for i in range(ny):
+            col = hsv(i / ny, 0.7, 1.0)
+            ring(ctx, left_x, ys[i], r, col, 3, 0.85)
+            ex = left_x + r * math.cos(fy_[i] * a - math.pi / 2)
+            ey = ys[i] + r * math.sin(fy_[i] * a - math.pi / 2 + phase)
+            glossy(ctx, ex, ey, 7, col)
+            ctx.new_path()
+            ctx.move_to(ex, ey)
+            ctx.line_to(self.x0 + (nx + 1) * cell, ey)
+            ctx.set_source_rgba(*self.pal.ink, 0.12)
+            ctx.set_line_width(1.2)
+            ctx.stroke()
+        s = np.linspace(0, a, max(2, int(a / TAU * 70 * max(nx, ny))))
+        for i in range(ny):
+            for j in range(nx):
+                cx = xs[j] + r * np.cos(fx_[j] * s - math.pi / 2)
+                cy = ys[i] + r * np.sin(fy_[i] * s - math.pi / 2 + phase)
+                col = hsv((i / ny + j / nx) / 2, 0.65, 1.0)
                 polyline(ctx, cx, cy)
-                ctx.set_source_rgba(*col, 0.9)
-                ctx.set_line_width(2)
+                ctx.set_source_rgba(*col, 0.92)
+                ctx.set_line_width(2.6)
                 ctx.stroke()
-                circle(ctx, cx[-1], cy[-1], 3.5, lighter(col, 0.5))
+                circle(ctx, cx[-1], cy[-1], 4.5, lighter(col, 0.5))
 
     def hud(self):
         return None

@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import path from "node:path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActionForm, CheckboxField, FormMessage, SubmitButton, TextAreaField, TextField } from "@/components/form";
@@ -16,7 +17,7 @@ import {
   saveMetaAction,
 } from "@/modules/satisfy/actions";
 import { PALETTES, planSeconds, sceneInfo } from "@/modules/satisfy/catalog";
-import { frameFile, makeProgress, makeResult, thumbFile, videoFile } from "@/modules/satisfy/making";
+import { frameFile, makeProgress, makeResult, previewDir, thumbFile, videoFile } from "@/modules/satisfy/making";
 import { getDraft } from "@/modules/satisfy/planner";
 import { getSatUpload } from "@/modules/satisfy/publish";
 import { STATUS_LABEL, getItem, isId, isLive } from "@/modules/satisfy/store";
@@ -31,6 +32,16 @@ function paramText(params: Record<string, unknown>) {
   if (!e.length) return "default settings";
   return e.map(([k, v]) => `${k.replace(/_/g, " ")} ${Array.isArray(v) ? v.join("/") : typeof v === "number" ? Math.round(v * 10) / 10 : String(v)}`).join(" · ");
 }
+
+const sampleFile = (type: string) => {
+  try {
+    return path.join(previewDir(type), "sample.jpg");
+  } catch {
+    return "";
+  }
+};
+const hasSample = (type: string) => !!sampleFile(type) && fs.existsSync(sampleFile(type));
+const sampleVersion = (type: string) => Math.round(fs.statSync(sampleFile(type)).mtimeMs);
 
 export default async function SatisfyItemPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -119,6 +130,7 @@ export default async function SatisfyItemPage({ params }: { params: Promise<{ id
               <thead className="text-left text-xs text-muted">
                 <tr>
                   <th className="py-1 pr-3">#</th>
+                  <th className="py-1 pr-3">Looks like</th>
                   <th className="py-1 pr-3">Scene</th>
                   <th className="py-1 pr-3">Length</th>
                   <th className="py-1 pr-3">Colours</th>
@@ -131,6 +143,16 @@ export default async function SatisfyItemPage({ params }: { params: Promise<{ id
                   return (
                     <tr key={i} className="border-t border-black/5 align-top">
                       <td className="py-1.5 pr-3 text-muted">{i + 1}</td>
+                      <td className="py-1.5 pr-3">
+                        {hasSample(s.type) ? (
+                          <a href={`/satisfy/ideas/preview?type=${s.type}`} target="_blank" rel="noreferrer" title="Play the preview">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={`/satisfy/ideas/preview?type=${s.type}&img=1&v=${sampleVersion(s.type)}`} alt={sceneInfo(s.type)?.title ?? s.type} className="h-[72px] w-32 rounded object-cover" loading="lazy" />
+                          </a>
+                        ) : (
+                          <span className="text-xs text-muted">no preview yet</span>
+                        )}
+                      </td>
                       <td className="py-1.5 pr-3">
                         <div className="font-medium">{s.title}</div>
                         <div className="text-xs text-muted">{sceneInfo(s.type)?.title}</div>

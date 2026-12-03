@@ -235,6 +235,13 @@ def render(folder):
                 saved.add(seg_i)
                 surf.flush()
                 surf.write_to_png(os.path.join(frames_dir, f"scene{seg_i + 1}.png"))
+                if preview and seg_i == 0:
+                    try:
+                        from PIL import Image
+
+                        Image.open(os.path.join(frames_dir, "scene1.png")).convert("RGB").save(os.path.join(folder, "sample.jpg"), "JPEG", quality=86)
+                    except Exception:  # noqa: BLE001
+                        pass
         ctx.restore()
         surf.flush()
         frame = av.VideoFrame.from_ndarray(np.ndarray((H, W, 4), np.uint8, surf.get_data()), format="bgra")

@@ -1120,7 +1120,7 @@ def _register_more():
     """The newer scene sets live in their own files (scenes_*.py) and add themselves here."""
     import importlib
 
-    for name in ("scenes_physics", "scenes_patterns", "scenes_draw", "scenes_3d", "scenes_fields", "scenes_mech", "scenes_gl"):
+    for name in ("scenes_physics", "scenes_patterns", "scenes_draw", "scenes_3d", "scenes_fields", "scenes_mech", "scenes_gl", "scenes_arcade", "scenes_gl2", "scenes_gl3", "scenes_chess"):
         try:
             mod = importlib.import_module(name)
         except ModuleNotFoundError as e:

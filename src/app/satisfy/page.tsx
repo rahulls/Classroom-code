@@ -97,7 +97,7 @@ export default async function SatisfyDashboard() {
           <div className={`text-lg font-semibold ${s.paused ? "text-warn" : "text-ok"}`}>{s.paused ? "Paused" : "Running"}</div>
           <div className="text-xs text-muted">
             keeps {s.keepAhead} videos ahead (now {inPipe}) · {s.fps} fps
-            {firstReviews ? ` · you watch the first ${s.reviewFirst} videos` : " · finished videos go up by themselves"}
+            {s.watchAll ? " · you watch every video before it goes up" : firstReviews ? ` · you watch the first ${s.reviewFirst} videos` : " · finished videos go up by themselves"}
           </div>
         </div>
         <div className="card">

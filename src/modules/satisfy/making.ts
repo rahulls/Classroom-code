@@ -201,6 +201,7 @@ export function stopMaking(id: string) {
 /** True while the first videos still need Rahul to watch them before upload. */
 export function needsVideoReview() {
   const s = getSettings();
+  if (s.watchAll) return true;
   const seen = listItems().filter((r) => r.videoApprovedAt || r.youtube?.videoId).length;
   return seen < s.reviewFirst;
 }

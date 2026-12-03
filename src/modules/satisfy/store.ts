@@ -77,6 +77,8 @@ export type SatSettings = {
   fps: 30 | 60;
   /** The first N finished videos wait for Rahul to watch them before they are uploaded */
   reviewFirst: number;
+  /** Every finished video waits for Rahul to watch and approve it before it is uploaded (Rahul, 3 Dec 2026) */
+  watchAll: boolean;
   /** Canva makes the thumbnail (else a frame of the video with the thumbnail text) */
   canvaThumbnail: boolean;
   /** Scene types the planner may use (empty = all) */
@@ -103,6 +105,7 @@ export const DEFAULT_SETTINGS: SatSettings = {
   minutes: 8.5,
   fps: 60,
   reviewFirst: 3,
+  watchAll: true,
   canvaThumbnail: true,
   scenes: [],
   channelName: "",

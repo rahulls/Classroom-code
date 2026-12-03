@@ -72,9 +72,23 @@ function history(skipId: string) {
     .join("\n");
 }
 
+/** A random draw of the usable scenes for one video (scenes of the last 2 videos only if needed). */
+function randomPool(usable: string[], skipId: string, size = 12) {
+  if (usable.length <= size) return usable;
+  const recent = new Set(
+    listItems()
+      .filter((r) => r.id !== skipId && r.status !== "rejected")
+      .sort((a, b) => b.number - a.number)
+      .slice(0, 2)
+      .flatMap((r) => getDraft(r.id)?.scenes.map((x) => x.type) ?? []),
+  );
+  const shuffle = (a: string[]) => a.map((t) => [Math.random(), t] as const).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
+  return [...shuffle(usable.filter((t) => !recent.has(t))), ...shuffle(usable.filter((t) => recent.has(t)))].slice(0, size);
+}
+
 export async function writePlan(item: Item): Promise<Plan> {
   const s = getSettings();
-  const allowed = usableScenes();
+  const allowed = randomPool(usableScenes(), item.id);
   const sceneSeconds = Math.round(s.minutes * 60 - FRAME_SECONDS);
   const previous = getDraft(item.id);
   const system = [
@@ -83,6 +97,7 @@ export async function writePlan(item: Item): Promise<Plan> {
     `Colour palettes: ${PALETTE_NAMES.join(", ")} (pastel is the only light one). Musical keys: ${KEYS.join(", ")}.`,
     [
       "Rules for the plan:",
+      "- These scene types were drawn at random for this video: build it from them (a fresh mix every day).",
       `- 7 to 9 scenes whose seconds add up to about ${sceneSeconds} (each 45–90 seconds). A scene type may appear twice only with clearly different settings and palette.`,
       "- Order them for a good watch: a strong, instantly satisfying opener; vary calm and chaotic scenes; end on something with a big payoff (a winner, a full shape, everything lining up).",
       "- params: a list of {name, value} using only that scene's params (values as text, e.g. {name: \"gap_deg\", value: \"28\"} or {name: \"shapes\", value: \"heart,star\"}); leave a param out to use its default.",
