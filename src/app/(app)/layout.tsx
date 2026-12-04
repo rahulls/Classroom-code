@@ -49,6 +49,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
               📝 Exam Prep
             </Link>
           )}
+          {can(user, "settings.manage") && (
+            <Link href="/academy" className="btn border-[#e3b341] bg-[#0f2142] text-[#e3b341] hover:bg-[#16305c]" title="Rahul Shah Academy: teaching tools (Solution Player)">
+              🎓 Academy
+            </Link>
+          )}
           {canEditAll && (
             <ActionForm action={toggleEditModeAction}>
               {!editMode && <input type="hidden" name="on" value="on" />}

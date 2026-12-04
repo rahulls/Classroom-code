@@ -132,9 +132,10 @@ def render(folder):
     if not specs and not promo_only:
         raise RuntimeError("The plan has no scenes the engine knows.")
     plan["scenes"] = specs
-    intro = 0.0 if preview or promo_only else INTRO
-    outro = 0.0 if preview or promo_only else OUTRO
-    promo_len = 0.0 if preview or plan.get("promo") is False else PROMO
+    bare = bool(plan.get("bare"))  # just the scenes at full quality: no intro, labels, outro or promo
+    intro = 0.0 if preview or promo_only or bare else INTRO
+    outro = 0.0 if preview or promo_only or bare else OUTRO
+    promo_len = 0.0 if preview or bare or plan.get("promo") is False else PROMO
     segs = []
     t = intro
     for s in specs:
@@ -224,7 +225,8 @@ def render(folder):
             local = tt - start
             scene.step(local, 1.0 / fps)
             scene.draw(ctx, local + 1.0 / fps)
-            draw_label(ctx, seg_i, len(segs), scene.title, scene.hud(), local, d, pal)
+            if not bare:
+                draw_label(ctx, seg_i, len(segs), scene.title, scene.hud(), local, d, pal)
             # fade in / out
             a = max(0.0, 1 - local / FADE, 1 - (d - local) / FADE)
             if a > 0:

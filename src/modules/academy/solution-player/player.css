@@ -1,0 +1,101 @@
+/* Solution Player (Rahul Shah Academy). White page, black text. Every rule is scoped under .sp so nothing leaks into the classroom. */
+
+@font-face{font-family:"Lexend Academy";font-weight:400;font-display:swap;src:url(/academy/vendor/fonts/lexend-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Lexend Academy";font-weight:500;font-display:swap;src:url(/academy/vendor/fonts/lexend-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Lexend Academy";font-weight:600;font-display:swap;src:url(/academy/vendor/fonts/lexend-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Lexend Academy";font-weight:700;font-display:swap;src:url(/academy/vendor/fonts/lexend-latin-700-normal.woff2) format("woff2")}
+
+.sp{--ink:#000;--mut:#4b5563;--line:#d4d4d8;--navy:#0f2142;--gold:#b45309;--gold-ink:#92400e;background:#fff;color:var(--ink);font:16px/1.55 "Lexend Academy",system-ui,sans-serif;min-height:100%;padding:clamp(16px,3vw,40px) max(4vw,14px)}
+.sp *{box-sizing:border-box;min-width:0}
+.sp .band{max-width:1240px;margin:0 auto}
+.sp button,.sp select{font:inherit;font-size:15px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:0 14px;cursor:pointer}
+.sp button:disabled{opacity:.45;cursor:default}
+.sp button[aria-pressed="true"]{background:#111;color:#fff;border-color:#111}
+.sp button:focus-visible,.sp select:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.sp *,.sp *::before,.sp *::after{animation:none!important;transition:none!important}}
+
+/* Header */
+.sp .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-bottom:14px}
+.sp .top h1{font-size:clamp(22px,3vw,32px);line-height:1.1;margin:0;font-weight:600}
+.sp .top p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.sp .mono{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:700;font-size:13px;margin-right:10px;vertical-align:middle;border:1.5px solid var(--gold)}
+
+/* Board (16:9; everything inside scales with its width) */
+.sp .wrap{position:relative}
+.sp .wrap:fullscreen{background:#fff;display:grid;place-items:center;width:100vw;height:100vh}
+.sp .stage{position:relative;width:100%;aspect-ratio:16/9;container-type:inline-size;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 12px 30px -18px #00000040;cursor:pointer;user-select:none}
+.sp .wrap:fullscreen .stage{width:min(100vw,177.78vh);border-radius:0;border:0;box-shadow:none}
+.sp .board{font-size:1.75cqw;line-height:1.45;color:#000;height:100%;display:grid;grid-template-columns:43% minmax(0,1fr);gap:3cqw;padding:2.4cqw 3cqw}
+.sp .l{display:flex;flex-direction:column;gap:1.1cqw;overflow:hidden}
+.sp .brand{display:flex;align-items:center;gap:.8cqw;font-size:.8em;color:var(--gold-ink);font-weight:500}
+.sp .brand i{font-style:normal;display:grid;place-items:center;width:2.4cqw;height:2.4cqw;border-radius:50%;border:.15cqw solid var(--gold);font-size:.85cqw;font-weight:700;color:var(--gold-ink)}
+.sp .tag{font-size:.72em;color:var(--mut)}
+.sp .ttl{font-size:1.45em;line-height:1.15;font-weight:600;margin:-.6cqw 0 0}
+.sp .prob{background:#f5f5f4;border:.12cqw solid var(--line);border-radius:1cqw;padding:1.2cqw 1.4cqw;font-size:.92em}
+.sp .gf{border:.12cqw solid #1d4ed880;border-radius:1cqw;padding:.8cqw 1.4cqw;color:#1d4ed8;font-size:.92em}
+.sp .gf b{color:#000;font-weight:500;font-size:.85em;margin-right:.5em}
+.sp .gf div+div{margin-top:.3cqw}
+
+/* Right column: header (Solution, logo, subject and type) then the steps */
+.sp .rc{display:flex;flex-direction:column;min-height:0;gap:.8cqw}
+.sp .rh{display:flex;align-items:flex-start;justify-content:space-between;gap:2cqw;border-bottom:.12cqw solid var(--line);padding-bottom:.8cqw}
+.sp .sh{font-size:.8em;color:var(--gold-ink);font-weight:600}
+.sp .rbrand{display:flex;align-items:center;gap:.8cqw;text-align:right}
+.sp .rlogo{width:3.4cqw;height:3.4cqw;object-fit:contain}
+.sp .rbrand b{display:block;font-size:.8em;font-weight:600;color:var(--navy);line-height:1.15}
+.sp .rbrand small{display:block;font-size:.7em;color:var(--mut);line-height:1.2}
+
+/* Diagram: elements with data-at="n" appear at step n (-1 = with the question) */
+.sp .figbox{flex:1;min-height:0;position:relative}
+.sp .fg{position:absolute;inset:0;width:100%;height:100%;font-family:"Lexend Academy",sans-serif}
+.sp .fg .f{opacity:0;transition:opacity .45s}
+.sp .fg .f.on{opacity:1}
+.sp .fg .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s ease}
+.sp .fg .f.on .draw{stroke-dashoffset:0}
+
+/* Solution steps */
+.sp .r{position:relative;flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding-right:.5cqw}
+.sp .r::-webkit-scrollbar{display:none}
+.sp .it{display:none;padding:.6cqw 1.2cqw;margin-bottom:.8cqw;border-radius:1cqw;transition:opacity .3s}
+.sp .it.on{display:block;animation:sp-rise .45s ease both}
+.sp .it.on:not(.now){opacity:.62}
+.sp .it.now{background:#fef9c3}
+.sp .gf.it{padding:.8cqw 1.4cqw}
+.sp .lb{font-size:.78em;font-weight:500;color:#374151}
+.sp .lb::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--gold);margin-right:.5em;vertical-align:.05em}
+.sp .mx mjx-container[display="true"]{margin:.25em 0!important}
+.sp .k-concept .lb{color:var(--gold-ink)}
+.sp .k-answer{border:.18cqw solid #15803d}
+.sp .k-answer .lb{color:#15803d}.sp .k-answer .lb::before{background:#15803d}
+.sp .k-check .lb{color:#166534}.sp .k-check .lb::before{background:#166534}
+.sp .k-mistake .lb,.sp .k-mistake .mx{color:#b42318}.sp .k-mistake .lb::before{background:#b42318}
+.sp .k-practice{border:.15cqw dashed var(--gold)}
+@keyframes sp-rise{from{opacity:0;transform:translateY(.8cqw)}to{transform:none}}
+
+/* Drawing layer (full screen only) */
+.sp .sc-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;touch-action:none;z-index:2}
+.sp .sc-canvas.on{pointer-events:auto;cursor:crosshair}
+.sp .sc-bar{display:none}
+.sp .wrap:fullscreen .sc-bar{display:flex;position:absolute;left:14px;bottom:14px;z-index:3;flex-wrap:wrap;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 8px 24px -12px #0006;max-width:calc(100vw - 28px)}
+.sp .sc-bar button{min-width:44px;min-height:44px;padding:0 10px;font-size:14px}
+.sp .sc-sw{width:44px;padding:0;border-radius:50%!important;border:2px solid #fff!important;box-shadow:0 0 0 1px var(--line)}
+.sp .sc-sw[aria-pressed="true"]{box-shadow:0 0 0 3px #111}
+.sp .sc-dot{display:block;border-radius:50%;background:#111}
+.sp .sc-sep{width:1px;align-self:stretch;background:var(--line);margin:0 4px}
+
+/* Controls and notes */
+.sp .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.sp .ctl .go{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:500;min-width:110px}
+.sp .ctl .cnt{margin-left:auto;color:var(--mut);font-size:14px;white-space:nowrap}
+.sp .notes{background:#fafafa;border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.sp .notes[hidden]{display:none}
+.sp .notes h2{font-size:14px;font-weight:500;color:var(--mut);margin:0 0 4px}
+.sp .notes p{margin:0;font-size:17px;max-width:70ch}
+.sp .keys{color:var(--mut);font-size:13px;margin-top:10px}
+.sp kbd{font:inherit;border:1px solid var(--line);border-radius:5px;padding:0 5px;background:#fff}
+.sp .script{margin-top:18px}
+.sp .script summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}
+.sp .script ol{padding-left:1.3em;max-width:75ch}
+.sp .script li{margin-bottom:8px}
+.sp .script li b{font-weight:500}
+.sp .cmsg{color:var(--mut);font-size:14px}
