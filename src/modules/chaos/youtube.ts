@@ -20,12 +20,17 @@ const FILE = path.join(CHAOS_HOME, "youtube.json");
  * channel). Both use the same Google OAuth client (kept in youtube.json); each channel keeps its
  * own sign-in. The Edu channel's lives in youtube-edu.json.
  */
-export type Channel = "chaos" | "edu" | "satisfy";
-export const CHANNELS: Channel[] = ["chaos", "edu", "satisfy"];
+export type Channel = "chaos" | "edu" | "satisfy" | "curious";
+export const CHANNELS: Channel[] = ["chaos", "edu", "satisfy", "curious"];
 // satisfy (2 Dec): the Satisfying videos channel (src/modules/satisfy), login in youtube-satisfy.json
+// curious (5 Dec): Curious Facts (src/modules/curious), login in youtube-curious.json. It publishes to The
+// Academy of Curious Minds, the same channel as Edu videos, so those two may share a channel (SHARED_OK).
 const fileFor = (ch: Channel) => (ch === "chaos" ? FILE : path.join(CHAOS_HOME, `youtube-${ch}.json`));
-const CHANNEL_NAME: Record<Channel, string> = { chaos: "Chaos Creators", edu: "the Edu videos channel", satisfy: "the Satisfying videos channel" };
-const where = (ch: Channel) => (ch === "edu" ? "Edu videos → Settings" : ch === "satisfy" ? "Satisfying videos → Settings" : "Chaos Creators → YouTube");
+const CHANNEL_NAME: Record<Channel, string> = { chaos: "Chaos Creators", edu: "the Edu videos channel", satisfy: "the Satisfying videos channel", curious: "The Academy of Curious Minds" };
+const where = (ch: Channel) =>
+  ch === "edu" ? "Edu videos → Settings" : ch === "satisfy" ? "Satisfying videos → Settings" : ch === "curious" ? "Curious Facts → Settings" : "Chaos Creators → YouTube";
+/** Connections that may be the same YouTube channel */
+const SHARED_OK = (a: Channel, b: Channel) => (a === "edu" && b === "curious") || (a === "curious" && b === "edu");
 const P_SECRET = "chaos.youtube.clientSecret";
 const P_REFRESH = "chaos.youtube.refreshToken";
 // force-ssl (30 Nov): lets the Flag Flash series move an uploaded video's publish time (videos.update)
@@ -150,7 +155,7 @@ export async function finishConnect(code: string, redirectUri: string, chan: Cha
   const item = body.items?.[0];
   if (!item) throw new UserError(`That Google account has no YouTube channel. Connect again and choose the account (or brand account) that owns ${CHANNEL_NAME[chan]}.`);
   for (const o of CHANNELS) {
-    if (o === chan) continue;
+    if (o === chan || SHARED_OK(o, chan)) continue;
     const other = readStored(o);
     if (other.refreshToken && other.channelId === item.id)
       throw new UserError(`That channel (${item.snippet?.title ?? item.id}) is already connected as ${CHANNEL_NAME[o]}. Connect again and pick ${CHANNEL_NAME[chan]} on Google's account list.`);
@@ -193,7 +198,10 @@ async function accessToken(ch: Channel = "chaos") {
 
 export async function disconnect(ch: Channel = "chaos") {
   const s = readStored(ch);
-  if (s.refreshToken) {
+  // Google's revoke ends the whole grant (same client + account): when a sharing connection (Edu videos /
+  // Curious Facts) uses the same channel, only forget this sign-in, or the other one stops working too.
+  const shared = CHANNELS.some((o) => o !== ch && SHARED_OK(o, ch) && readStored(o).refreshToken && readStored(o).channelId === s.channelId);
+  if (s.refreshToken && !shared) {
     await fetch("https://oauth2.googleapis.com/revoke", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },

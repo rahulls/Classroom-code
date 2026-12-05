@@ -12,8 +12,8 @@ export async function GET(req: Request) {
   const redirectUri = redirectUriFor(req.headers);
   const raw = /(?:^|;\s*)chaos_yt_state=([^;]+)/.exec(req.headers.get("cookie") ?? "")?.[1] ?? "";
   const [expected = "", backEnc = "", chan = ""] = raw.split(".");
-  const channel = chan === "edu" || chan === "satisfy" ? chan : "chaos";
-  const home = channel === "edu" ? "/edu/settings" : channel === "satisfy" ? "/satisfy/settings" : "/chaos/youtube";
+  const channel = chan === "edu" || chan === "satisfy" || chan === "curious" ? chan : "chaos";
+  const home = channel === "edu" ? "/edu/settings" : channel === "satisfy" ? "/satisfy/settings" : channel === "curious" ? "/curious/settings" : "/chaos/youtube";
   const back = decodeURIComponent(backEnc || encodeURIComponent(home));
   const clear = `${STATE_COOKIE}=; Path=/chaos/youtube; HttpOnly; SameSite=Lax; Max-Age=0${COOKIE_SECURE ? "; Secure" : ""}`;
   const go = (path: string, params: Record<string, string>) => {

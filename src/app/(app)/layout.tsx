@@ -44,6 +44,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
               🫧 Satisfying
             </Link>
           )}
+          {can(user, "settings.manage") && (
+            <Link href="/curious" className="btn border-[#0f2142] bg-[#0f2142] text-[#e3b341] hover:bg-[#16305c]" title="Curious Facts: amazing science facts for The Academy of Curious Minds">
+              🔬 Curious Facts
+            </Link>
+          )}
           {can(user, "settings.manage") && process.env.EXAM_PREP_ENABLED === "true" && (
             <Link href="/exam-prep" className="btn border-[#0f3460] bg-[#0f3460] text-white hover:bg-[#16507d]" title="Exam Prep: weekly test papers (separate module, own login)">
               📝 Exam Prep
