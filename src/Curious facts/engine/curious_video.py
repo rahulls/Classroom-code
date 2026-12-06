@@ -11,7 +11,9 @@ from here. Only three things differ from a Chaos facts video, all set before the
   - the voice may be a blend of Kokoro voices, e.g. "hf_alpha*0.6+af_heart*0.4" (an Indian voice
     mixed with an American one, read with American English pronunciation);
   - everything moves: sliding texts, swinging and floating pictures, drifting backgrounds, screens
-    pushing each other out (curious_motion.py, installed for the drawing workers too).
+    pushing each other out (curious_motion.py, installed for the drawing workers too);
+  - with settings "style": "hooked" (curious_hook.py): hook first, question then answer per fact,
+    teasers between facts and a short ending.
 
 Run:  python curious_video.py <job-dir>                   make the video
       python curious_video.py thumbnail <job-dir> [seed]  design a new thumbnail
@@ -27,10 +29,12 @@ import quiz_video as qv  # noqa: E402
 import numpy as np  # noqa: E402
 from PIL import Image, ImageFilter  # noqa: E402
 import curious_motion  # noqa: E402
+import curious_hook  # noqa: E402
 
 # At import, not in prepare(): the frames are drawn in spawned worker processes, which import this
 # file again (as __mp_main__) but never run prepare().
 curious_motion.install()
+curious_hook.install()
 
 PIC_EXT = {".jpg", ".jpeg", ".png", ".webp"}
 SIZE = {"shorts": (1080, 1920), "youtube": (1920, 1080)}
@@ -138,6 +142,8 @@ def prepare(job_dir):
     logo = (spec.get("settings") or {}).get("logo")
     if src and logo and pathlib.Path(src).is_file() and not pathlib.Path(logo).is_file():
         fit_logo(src, logo)
+    if str((spec.get("settings") or {}).get("style") or "") == "hooked":
+        curious_hook.use_timeline()
     if str((spec.get("settings") or {}).get("templates") or "") == "random":
         bgs = random_backgrounds(job_dir, spec)
         if bgs:

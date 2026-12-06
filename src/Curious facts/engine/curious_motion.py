@@ -323,7 +323,10 @@ def scene(seg, tt):
         motes(img, tt)
         draw_fact(img, seg, tt)
         return img
-    img = panned(G.get("BG_" + kind, G["BG"]), (kind,), tt, seg["start"], seg["end"])
+    base = G.get("BG_" + kind, G["BG"])
+    if kind == "intro" and seg.get("hooked"):              # the hook opens on its fact's own picture
+        base = qv.q_background(seg["idx"])
+    img = panned(base, (kind,), tt, seg["start"], seg["end"])
     G["DIM"] = G.get("DIM_" + kind, 130)
     G["PARTS"] = "all"
     G["draw"][kind](img, seg, tt)
