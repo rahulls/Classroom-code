@@ -22,9 +22,9 @@ import {
 } from "@/modules/curious/actions";
 import { checkDraft, estimateSeconds, FORMATS, type Draft } from "@/modules/curious/facts-csv";
 import { checkMaking, getProgress, missingPictures, renderDir, videoFile } from "@/modules/curious/making";
-import { checkUpload, getUpload, publishMeta } from "@/modules/curious/publish";
+import { checkUpload, getUpload, istLabel, nextDailySlot, publishMeta } from "@/modules/curious/publish";
 import { getDraft, getItem, getSettings, ownThumbFile, pictureFile, STATUS_LABEL, type Item } from "@/modules/curious/store";
-import { voiceLabel } from "@/modules/edu/voices";
+import { voiceLabel } from "@/modules/curious/voices";
 import { ActButton, AutoRefresh, CopyButton, FactsEditor, PictureUpload } from "../../parts";
 import { TONE } from "../../tone";
 
@@ -230,7 +230,7 @@ export default async function CuriousVideoPage({ params }: { params: Promise<{ i
             </span>
           </div>
           <p className="mb-3 text-sm text-muted">
-            Make each picture from its prompt (square, at least 1024 × 1024, no text in it) and upload it here as JPG, PNG or WebP. Each picture is shown with the fact and, blurred, behind it.
+            Make each picture from its prompt (square, at least 1024 × 1024, no text in it) and upload it here as JPG, PNG or WebP, or copy it and press Paste. Each picture is shown with the fact and, blurred, behind it.
           </p>
           <div className="grid gap-3 md:grid-cols-2">
             {d.facts.map((f, i) => {
@@ -282,7 +282,7 @@ export default async function CuriousVideoPage({ params }: { params: Promise<{ i
                 )}
               </div>
               <div className="min-w-0 flex-1 space-y-1 text-sm">
-                <div className="text-xs font-bold text-[#0f2142] dark:text-[#e3b341]">THUMBNAIL (optional, finished picture with text, under 2 MB)</div>
+                <div className="text-xs font-bold text-[#0f2142] dark:text-[#e3b341]">THUMBNAIL (optional, finished picture with text)</div>
                 <div className="flex items-start gap-2">
                   <span className="flex-1 font-semibold">{d.thumbTitle || "—"}</span>
                   {d.thumbTitle && <CopyButton text={d.thumbTitle} />}
@@ -406,6 +406,7 @@ export default async function CuriousVideoPage({ params }: { params: Promise<{ i
                   <label className="block">
                     <span className="label">Visibility</span>
                     <select name="privacy" defaultValue={s.privacy} className="input">
+                      <option value="daily">Next daily slot: public {istLabel(nextDailySlot(id))}</option>
                       <option value="private">Private (you publish it in YouTube Studio)</option>
                       <option value="unlisted">Unlisted</option>
                       <option value="public">Public now</option>

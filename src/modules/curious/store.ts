@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { youtubeConnection } from "@/modules/chaos/youtube";
 import type { Draft, Format } from "./facts-csv";
+import { DEFAULT_VOICES } from "./voices";
 
 // Curious Facts (route /curious): amazing science facts (not school-syllabus science) for The Academy
 // of Curious Minds YouTube channel: Shorts with 1-3 facts and long videos with 10.
@@ -85,8 +86,10 @@ export type CuriousSettings = {
   madeForKids: boolean;
   /** YouTube category id (28 = Science & Technology) */
   categoryId: string;
-  /** Privacy the upload form starts with */
-  privacy: "private" | "unlisted" | "public";
+  /** What the upload form starts with: "daily" = the next free daily slot (one video a day) */
+  privacy: "daily" | "private" | "unlisted" | "public";
+  /** The daily slot, India time "HH:MM": approved videos go public one a day at this time */
+  dailyTime: string;
   /** Extra wishes for Claude, added to every request (e.g. "more about animals") */
   writerNotes: string;
   updatedAt?: string;
@@ -94,11 +97,12 @@ export type CuriousSettings = {
 
 export const DEFAULT_SETTINGS: CuriousSettings = {
   channelName: "",
-  voices: ["af_heart", "am_michael", "af_bella", "am_fenrir"],
-  look: "galaxy",
+  voices: DEFAULT_VOICES,
+  look: "random",
   madeForKids: false,
   categoryId: "28",
-  privacy: "private",
+  privacy: "daily",
+  dailyTime: "18:00",
   writerNotes: "",
 };
 
@@ -164,6 +168,8 @@ export type Item = {
   makeStartedAt?: string;
   madeAt?: string;
   approvedAt?: string;
+  /** When it goes public (a daily slot or a chosen time), set when the upload starts */
+  publishAt?: string;
   youtube?: { videoId: string; channelTitle?: string; privacy?: string; publishAt?: string; thumbnail?: string; thumbnailError?: string };
   uploadedAt?: string;
   rejectReason?: string;
@@ -299,6 +305,39 @@ export function listEvents(limit = 100): CuriousEvent[] {
   } catch {
     return [];
   }
+}
+
+// ---------------------------------- backgrounds ----------------------------------
+// Rahul's own backgrounds for the intro and ending: portrait ones go to Shorts, landscape ones to
+// long videos. With the look "random" each video picks its own (curious_video.py).
+
+export const BACKGROUNDS_DIR = () => path.join(CURIOUS_HOME, "backgrounds");
+export const BACKGROUND_EXTS = [".jpg", ".jpeg", ".png", ".webp"] as const;
+
+export function listBackgrounds(): string[] {
+  const dir = BACKGROUNDS_DIR();
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((f) => (BACKGROUND_EXTS as readonly string[]).includes(path.extname(f).toLowerCase()))
+    .sort();
+}
+
+export function saveBackground(fileName: string, bytes: Buffer): string {
+  const ext = path.extname(fileName).toLowerCase();
+  if (!(BACKGROUND_EXTS as readonly string[]).includes(ext)) throw new Error("Bad picture type");
+  const base = path.basename(fileName, path.extname(fileName)).replace(/[^\w-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "background";
+  fs.mkdirSync(BACKGROUNDS_DIR(), { recursive: true });
+  let name = `${base}${ext}`;
+  for (let i = 2; fs.existsSync(path.join(BACKGROUNDS_DIR(), name)); i++) name = `${base}-${i}${ext}`;
+  fs.writeFileSync(path.join(BACKGROUNDS_DIR(), name), bytes);
+  return name;
+}
+
+/** A background's file, or null for a name that isn't one (no paths). */
+export function backgroundFile(name: string): string | null {
+  if (!listBackgrounds().includes(name)) return null;
+  return path.join(BACKGROUNDS_DIR(), name);
 }
 
 // ------------------------------------- logo -------------------------------------

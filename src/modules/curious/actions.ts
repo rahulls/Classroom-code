@@ -79,6 +79,14 @@ export async function saveLogoAction(prev: ActionState, fd: FormData): Promise<A
   return h.saveLogoAction(prev, fd);
 }
 
+export async function uploadBackgroundAction(prev: ActionState, fd: FormData): Promise<ActionState> {
+  return h.uploadBackgroundAction(prev, fd);
+}
+
+export async function removeBackgroundAction(prev: ActionState, fd: FormData): Promise<ActionState> {
+  return h.removeBackgroundAction(prev, fd);
+}
+
 export async function disconnectYoutubeAction(prev: ActionState, fd: FormData): Promise<ActionState> {
   return h.disconnectYoutubeAction(prev, fd);
 }

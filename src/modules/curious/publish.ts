@@ -5,7 +5,8 @@ import { UserError } from "@/core/action";
 import { uploadVideoFile, youtubeConnection, type UploadState } from "@/modules/chaos/youtube";
 import type { Draft } from "./facts-csv";
 import { renderDir, thumbFile, videoFile } from "./making";
-import { getDraft, getItem, getSettings, itemDir, logEvent, readJson, updateItem, writeJson } from "./store";
+import { istDay, nextSlot } from "./slots";
+import { getDraft, getItem, getSettings, itemDir, listItems, logEvent, readJson, updateItem, writeJson } from "./store";
 
 // Uploading an approved video to the channel (Curious Facts' own YouTube connection, which may be the
 // same channel as Edu videos). The privacy and an optional publish time are chosen on the review page.
@@ -53,6 +54,30 @@ export function publishMeta(id: string): PublishMeta | null {
   return { title: title.slice(0, 100), description: description.slice(0, 5000), tags: d.youtubeTags.slice(0, 20) };
 }
 
+// ---------------------------------- daily slots ----------------------------------
+// One video a day (Rahul, 6 Dec 2026): an approved video is uploaded at once as private with a
+// publish time, the next daily slot (Settings → daily time, India time) that has no video yet, so
+// YouTube makes them public one per day even when this PC is off.
+
+/** The India-time days that already have a video going (or gone) public. */
+function takenDays(exceptId?: string): Set<string> {
+  const days = new Set<string>();
+  for (const it of listItems()) {
+    if (it.id === exceptId || !["uploading", "uploaded"].includes(it.status)) continue;
+    const at = it.publishAt ?? it.youtube?.publishAt;
+    if (at) days.add(istDay(Date.parse(at)));
+    else if (it.youtube?.privacy === "public" && it.uploadedAt) days.add(istDay(Date.parse(it.uploadedAt)));
+  }
+  return days;
+}
+
+/** The next free daily slot (ISO), at least 30 minutes from now. */
+export const nextDailySlot = (exceptId?: string, now = Date.now()) => nextSlot(takenDays(exceptId), getSettings().dailyTime, now);
+
+/** "Sun 7 Dec, 6:00 pm" in India time. */
+export const istLabel = (iso: string) =>
+  new Date(iso).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true });
+
 const uploadFile = (id: string) => path.join(itemDir(id), "youtube.json");
 export function getUpload(id: string): UploadState | null {
   const u = readJson<UploadState>(uploadFile(id));
@@ -76,7 +101,7 @@ export function startUpload(id: string, opts: { privacy: "private" | "unlisted" 
   const thumb = thumbFile(id);
   if (fs.existsSync(thumb) && fs.statSync(thumb).size > 2 * 1024 * 1024) throw new UserError("The thumbnail is over 2 MB (YouTube's limit). Upload a smaller one.");
   uploading.add(id);
-  updateItem(id, (r) => ({ ...r, status: "uploading", approvedAt: new Date().toISOString(), error: undefined, failedAt: undefined }));
+  updateItem(id, (r) => ({ ...r, status: "uploading", approvedAt: new Date().toISOString(), publishAt: opts.publishAt, error: undefined, failedAt: undefined }));
   logEvent("info", `Uploading #${item.number}: ${meta.title}`, id);
   void uploadVideoFile(
     videoFile(id),

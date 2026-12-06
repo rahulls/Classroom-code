@@ -1,13 +1,17 @@
+import fs from "node:fs";
+import path from "node:path";
 import Link from "next/link";
 import { ActionForm, FormMessage, SubmitButton } from "@/components/form";
 import { PageHeader } from "@/components/ui";
 import { YT_CATEGORIES } from "@/modules/chaos/csv";
 import { youtubeConnection } from "@/modules/chaos/youtube";
-import { disconnectYoutubeAction, saveLogoAction, saveSettingsAction } from "@/modules/curious/actions";
+import { disconnectYoutubeAction, removeBackgroundAction, saveLogoAction, saveSettingsAction, uploadBackgroundAction } from "@/modules/curious/actions";
+import { ActButton, BackgroundUpload } from "../parts";
 import { sampleVideo } from "@/modules/curious/making";
-import { channelName, getSettings, logoFile, LOOKS } from "@/modules/curious/store";
+import { istLabel, nextDailySlot } from "@/modules/curious/publish";
+import { channelName, CURIOUS_HOME, getSettings, listBackgrounds, logoFile, LOOKS } from "@/modules/curious/store";
 import { INSTRUCTIONS_FILE } from "@/modules/curious/writer";
-import { VOICES } from "@/modules/edu/voices";
+import { sampleName, VOICES } from "@/modules/curious/voices";
 
 export const metadata = { title: "Settings" };
 export const dynamic = "force-dynamic";
@@ -19,6 +23,7 @@ export default async function CuriousSettingsPage({ searchParams }: { searchPara
   const edu = youtubeConnection("edu");
   const logo = logoFile();
   const sample = sampleVideo();
+  const backgrounds = listBackgrounds();
   return (
     <>
       <PageHeader title="Settings" />
@@ -124,6 +129,28 @@ export default async function CuriousSettingsPage({ searchParams }: { searchPara
         )}
       </section>
 
+      <section className="card mb-5 max-w-2xl space-y-3">
+        <h2 className="font-semibold">Intro and ending backgrounds</h2>
+        <p className="text-sm text-muted">
+          With the look &ldquo;A different one each video&rdquo;, every video picks its intro and ending backgrounds at random from these, a blurred picture of one of its facts, and (long videos) the Chaos studio&apos;s looks. Portrait pictures
+          (1080 × 1920) are used for Shorts, landscape ones (1920 × 1080) for long videos. No text in them; they are darkened a little so the white titles stay readable.
+        </p>
+        {backgrounds.length > 0 && (
+          <div className="flex flex-wrap gap-3">
+            {backgrounds.map((b) => (
+              <div key={b} className="w-28 space-y-1">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/curious/bg?name=${encodeURIComponent(b)}`} alt={b} loading="lazy" className="h-36 w-28 rounded border border-line object-cover" />
+                <ActButton action={removeBackgroundAction} fields={{ name: b }} className="w-full" confirm="Remove this background?">
+                  Remove
+                </ActButton>
+              </div>
+            ))}
+          </div>
+        )}
+        <BackgroundUpload action={uploadBackgroundAction} />
+      </section>
+
       <section className="card max-w-2xl">
         <h2 className="mb-3 font-semibold">Videos</h2>
         <ActionForm action={saveSettingsAction} className="space-y-4">
@@ -134,12 +161,17 @@ export default async function CuriousSettingsPage({ searchParams }: { searchPara
           </label>
           <fieldset>
             <span className="label">Narrator voices (used in turn, one per video)</span>
-            <div className="grid gap-1 sm:grid-cols-2">
+            <div className="space-y-1">
               {VOICES.map((v) => (
-                <label key={v.id} className="flex items-center gap-2 text-sm">
-                  <input type="checkbox" name="voices[]" value={v.id} defaultChecked={s.voices.includes(v.id)} />
-                  {v.name} ({v.gender}, {v.accent})
-                </label>
+                <div key={v.id} className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <label className="flex min-w-[16rem] items-center gap-2 text-sm">
+                    <input type="checkbox" name="voices[]" value={v.id} defaultChecked={s.voices.includes(v.id)} />
+                    {v.name} ({v.gender}, {v.accent})
+                  </label>
+                  {fs.existsSync(path.join(CURIOUS_HOME, "voice-samples", sampleName(v.id))) && (
+                    <audio controls preload="none" src={`/curious/voice-sample?id=${encodeURIComponent(v.id)}`} className="h-8" />
+                  )}
+                </div>
               ))}
             </div>
           </fieldset>
@@ -152,7 +184,7 @@ export default async function CuriousSettingsPage({ searchParams }: { searchPara
                 </option>
               ))}
             </select>
-            <span className="mt-1 block text-xs text-muted">The Chaos studio&apos;s looks (long videos). Shorts use the plain look; each fact shows its own picture, blurred, behind it.</span>
+            <span className="mt-1 block text-xs text-muted">&ldquo;A different one each video&rdquo; mixes your backgrounds (above), a blurred fact picture and the Chaos looks. A single look is used for long videos only (Shorts then get the plain purple). Each fact always shows its own picture, blurred, behind it.</span>
           </label>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block">
@@ -168,12 +200,20 @@ export default async function CuriousSettingsPage({ searchParams }: { searchPara
             <label className="block">
               <span className="label">Upload form starts with</span>
               <select name="privacy" defaultValue={s.privacy} className="input">
+                <option value="daily">Next daily slot (one video a day)</option>
                 <option value="private">Private</option>
                 <option value="unlisted">Unlisted</option>
                 <option value="public">Public</option>
               </select>
             </label>
           </div>
+          <label className="block">
+            <span className="label">Daily time (India time)</span>
+            <input type="time" name="dailyTime" defaultValue={s.dailyTime} required className="input max-w-[10rem]" />
+            <span className="mt-1 block text-xs text-muted">
+              Approved videos go public one a day at this time, in the order you approve them. Each is uploaded straight away as private, with YouTube set to publish it on its day, so the PC can be off. Next free slot: {istLabel(nextDailySlot())}.
+            </span>
+          </label>
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" name="madeForKids" defaultChecked={s.madeForKids} />
             Made for kids (YouTube setting: turns off comments and notifications)

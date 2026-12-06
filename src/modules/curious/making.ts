@@ -5,7 +5,7 @@ import path from "node:path";
 import { UserError } from "@/core/action";
 import { CHAOS_HOME, PYTHON, engineReady } from "@/modules/chaos/jobs";
 import { engineTexts, FORMATS, type Draft } from "./facts-csv";
-import { CURIOUS_ASSETS, CURIOUS_HOME, channelName, getDraft, getItem, getSettings, itemDir, listItems, logEvent, logoFile, ownThumbFile, pictureFile, readJson, updateItem, type Item } from "./store";
+import { BACKGROUNDS_DIR, CURIOUS_ASSETS, CURIOUS_HOME, channelName, getDraft, getItem, getSettings, itemDir, listItems, logEvent, logoFile, ownThumbFile, pictureFile, readJson, updateItem, type Item } from "./store";
 
 // Making a video: the Chaos studio's facts engine (facts_video.py) through a small wrapper
 // ("src/Curious facts/engine/curious_video.py") that points it at this video's pictures and the
@@ -83,6 +83,8 @@ export function startMaking(item: Item) {
     images_dir: path.join(itemDir(item.id), "images"),
     source_logo: logo?.file,
     models_dir: path.join(CHAOS_HOME, "models"),
+    // Rahul's own intro/ending backgrounds (Settings), used at random when the look is "random"
+    backgrounds_dir: BACKGROUNDS_DIR(),
   };
   fs.writeFileSync(path.join(dir, "job.json"), JSON.stringify(spec, null, 1), "utf8");
   const log = fs.openSync(path.join(dir, "engine.log"), "a");
@@ -158,4 +160,32 @@ export function sampleVideo(): { video: string; thumb: string | null; label: str
   if (!fs.existsSync(v)) return null;
   const t = path.join(dir, "thumbnail.jpg");
   return { video: v, thumb: fs.existsSync(t) ? t : null, label: "Starter sample", starter: true };
+}
+
+/**
+ * YouTube takes JPG/PNG thumbnails up to 2 MB, not WEBP. Rahul's own thumbnail is turned into a JPG
+ * (with the engine's Python/PIL) when it is a .webp or over 2 MB (a pasted PNG often is).
+ */
+export function fitThumbnail(file: string): string {
+  const LIMIT = 2 * 1024 * 1024;
+  const webp = path.extname(file).toLowerCase() === ".webp";
+  if (!webp && fs.statSync(file).size <= LIMIT) return file;
+  const out = file.replace(/\.\w+$/, ".jpg");
+  const tmp = `${out}.tmp.jpg`;
+  for (const quality of [90, 80, 70]) {
+    const r = spawnSync(PYTHON, ["-I", "-c", "import sys; from PIL import Image; Image.open(sys.argv[1]).convert('RGB').save(sys.argv[2], quality=int(sys.argv[3]))", file, tmp, String(quality)], {
+      windowsHide: true,
+      timeout: 60_000,
+      encoding: "utf8",
+    });
+    if (r.status !== 0 || !fs.existsSync(tmp)) throw new UserError(`The thumbnail couldn't be turned into a JPG: ${(r.stderr || r.error?.message || "").slice(-200)}`);
+    if (fs.statSync(tmp).size <= LIMIT) {
+      fs.rmSync(file, { force: true });
+      fs.renameSync(tmp, out);
+      return out;
+    }
+  }
+  fs.rmSync(tmp, { force: true });
+  fs.rmSync(file, { force: true });
+  throw new UserError("Even as a JPG the thumbnail is over YouTube's 2 MB. Use a smaller picture.");
 }

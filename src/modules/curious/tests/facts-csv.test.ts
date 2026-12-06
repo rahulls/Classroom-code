@@ -60,6 +60,8 @@ describe("Curious Facts CSV", () => {
     expect(engineTexts(draft(1), 1).intro_voice).toMatch(/Here is one amazing space fact/);
     expect(engineTexts(draft(3), 3).intro_voice).toMatch(/Here are 3 amazing space facts/);
     expect(engineTexts({ ...draft(3), badge: "SCIENCE FACTS" }, 3).intro_voice).toMatch(/3 amazing science facts/);
+    expect(engineTexts(draft(3), 3).intro_voice).toMatch(/fact number 3\? I bet you didn.t know/);
+    expect(engineTexts(draft(3), 3).intro_lines[1]).toBe("Bet you don't know #3!");
     expect(engineTexts(draft(10, "long"), 10).outro_voice).toMatch(/Thank you for watching/);
     expect(engineTexts(draft(1), 1).outro_voice).toContain("{channel}");
   });

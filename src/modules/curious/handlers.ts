@@ -1,21 +1,25 @@
 import "server-only";
+import fs from "node:fs";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { UserError, defineAction } from "@/core/action";
 import { audit } from "@/core/audit";
 import { MAX_CSV_BYTES, parseTags, YT_DESCRIPTION_MAX, YT_TITLE_MAX } from "@/modules/chaos/csv";
 import { disconnect } from "@/modules/chaos/youtube";
-import { VOICES } from "@/modules/edu/voices";
+import { VOICES } from "./voices";
 import { checkDraft, FORMATS, isFormat, LIMITS, parseCuriousCsv, type Draft, type Fact } from "./facts-csv";
-import { missingPictures, redesignThumbnail, startMaking, stopMaking } from "./making";
-import { startUpload } from "./publish";
+import { missingPictures, redesignThumbnail, startMaking, stopMaking, fitThumbnail } from "./making";
+import { istLabel, nextDailySlot, startUpload } from "./publish";
 import {
   addItem,
+  backgroundFile,
+  saveBackground,
   deleteItem,
   getDraft,
   getItem,
   getSettings,
   logEvent,
+  ownThumbFile,
   LOOKS,
   MAX_LOGO_BYTES,
   MAX_PICTURE_BYTES,
@@ -230,8 +234,8 @@ export const uploadPictureAction = defineAction({
     const d = getDraft(id);
     const which = n === "thumb" ? "thumb" : Number(n);
     if (which !== "thumb" && (!d || which < 1 || which > d.facts.length)) throw new UserError("That fact doesn't exist.");
-    if (which === "thumb" && file.size > 2 * 1024 * 1024) throw new UserError("YouTube takes thumbnails up to 2 MB. Save it as a smaller JPG.");
     savePicture(id, which, file.name, Buffer.from(await file.arrayBuffer()));
+    if (which === "thumb") fitThumbnail(ownThumbFile(id)!);
     return done(which === "thumb" ? "Thumbnail saved." : `Picture for fact ${which} saved.`);
   },
 });
@@ -311,7 +315,7 @@ function istToIso(v: string) {
 
 export const uploadAction = defineAction({
   permission: PERMISSION,
-  schema: z.object({ id, privacy: z.enum(["private", "unlisted", "public", "scheduled"]), publishAt: z.string().trim().optional() }),
+  schema: z.object({ id, privacy: z.enum(["daily", "private", "unlisted", "public", "scheduled"]), publishAt: z.string().trim().optional() }),
   run: async ({ id, privacy, publishAt }, { user }) => {
     const r = mustBe(id, ["review", "failed"], "upload it");
     if (r.status === "failed" && r.failedAt !== "uploading") throw new UserError("Make the video first.");
@@ -320,10 +324,10 @@ export const uploadAction = defineAction({
       at = publishAt ? (istToIso(publishAt) ?? undefined) : undefined;
       if (!at) throw new UserError("Choose when it goes public.");
       if (Date.parse(at) < Date.now() + 15 * 60_000) throw new UserError("Pick a publish time at least 15 minutes from now.");
-    }
-    startUpload(id, { privacy: privacy === "scheduled" ? "private" : privacy, publishAt: at });
+    } else if (privacy === "daily") at = nextDailySlot(id);
+    startUpload(id, { privacy: privacy === "scheduled" || privacy === "daily" ? "private" : privacy, publishAt: at });
     await audit({ action: "curious.video.upload", actor: user, entity: "curious", entityId: id, after: { privacy, publishAt: at } });
-    return done("Uploading… this page updates by itself.");
+    return done(privacy === "daily" && at ? `Uploading… it goes public ${istLabel(at)}. This page updates by itself.` : "Uploading… this page updates by itself.");
   },
 });
 
@@ -360,7 +364,8 @@ export const saveSettingsAction = defineAction({
     look: z.enum(LOOKS.map((l) => l.value) as [string, ...string[]]),
     madeForKids: bool,
     categoryId: z.string().regex(/^\d{1,2}$/),
-    privacy: z.enum(["private", "unlisted", "public"]),
+    privacy: z.enum(["daily", "private", "unlisted", "public"]),
+    dailyTime: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Pick a daily time"),
     writerNotes: z.string().trim().max(1500),
   }),
   run: async (i) => {
@@ -390,6 +395,28 @@ export const saveLogoAction = defineAction({
     if (!file) throw new UserError("Choose the logo file.");
     saveLogo(file.name, Buffer.from(await file.arrayBuffer()));
     return done("Logo saved. Videos made from now on use it.");
+  },
+});
+
+// ---------------------------------- backgrounds ----------------------------------
+
+export const uploadBackgroundAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({ file: picture }),
+  run: async ({ file }) => {
+    const name = saveBackground(file.name, Buffer.from(await file.arrayBuffer()));
+    return done(`Background ${name} saved.`);
+  },
+});
+
+export const removeBackgroundAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({ name: z.string().max(80) }),
+  run: async ({ name }) => {
+    const f = backgroundFile(name);
+    if (!f) throw new UserError("That background is gone already.");
+    fs.rmSync(f, { force: true });
+    return done("Background removed.");
   },
 });
 

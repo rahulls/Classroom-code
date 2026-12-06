@@ -219,10 +219,12 @@ export function topicOf(badge: string) {
 export function engineTexts(d: Pick<Draft, "badge" | "titleLine1" | "titleLine2" | "format">, n: number) {
   const topic = topicOf(d.badge);
   const what = n === 1 ? `one amazing ${topic ? `${topic} ` : "science "}fact` : `${n} amazing ${topic ? `${topic} ` : "science "}facts`;
+  // The hook: the last fact is the most surprising one (facts-instructions.md asks Claude for that
+  // order), and the intro promises the viewer won't know it, so they stay till the end.
   const intro_voice =
     n === 1
-      ? `Did you know? Here is ${what} that sounds made up, but it's true!`
-      : `Did you know? Here are ${what} that sound made up, but they're all true. Let's go!`;
+      ? `Did you know? Here is ${what} that sounds made up, but it's true. And I bet you didn't know this one!`
+      : `Did you know? Here are ${what} that sound made up, but they're all true. And fact number ${n}? I bet you didn't know that one! Let's go!`;
   const outro_voice =
     d.format === "long"
       ? "Thank you for watching! Which fact surprised you the most? Tell us in the comments, and subscribe to {channel} for more amazing science!"
@@ -233,7 +235,7 @@ export function engineTexts(d: Pick<Draft, "badge" | "titleLine1" | "titleLine2"
     quiz_badge: d.badge || "SCIENCE FACTS",
     intro_badge: "DID YOU KNOW?",
     title_lines: [d.titleLine1 || "Science", d.titleLine2 || "Facts"],
-    intro_lines: [n === 1 ? "A fact that sounds unreal" : `${n} facts that sound unreal`, "Watch till the end!"],
+    intro_lines: [n === 1 ? "A fact that sounds unreal" : `${n} facts that sound unreal`, n === 1 ? "Bet you didn't know this!" : `Bet you don't know #${n}!`],
     intro_voice,
     outro_lines:
       d.format === "long"

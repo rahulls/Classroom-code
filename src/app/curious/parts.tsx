@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ActionForm, FormMessage, SubmitButton } from "@/components/form";
 import type { ActionState } from "@/core/action";
 import type { Draft, Fact } from "@/modules/curious/facts-csv";
@@ -74,21 +74,66 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
 }
 
 /** A picture slot: choose a file and it uploads at once. */
+const PICTURE_TYPES: Record<string, string> = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp" };
+
+/**
+ * Upload a picture: choose a file, or paste one (Paste button reads the clipboard; Ctrl+V also works
+ * while the slot is clicked/focused). Sends straight away.
+ */
 export function PictureUpload({ action, id, n, has }: { action: Action; id: string; n: string; has: boolean }) {
+  const input = useRef<HTMLInputElement>(null);
+  const [hint, setHint] = useState("");
+  const send = (blob: Blob) => {
+    const ext = PICTURE_TYPES[blob.type];
+    if (!ext) return setHint("That isn't a JPG, PNG or WebP picture.");
+    const dt = new DataTransfer();
+    dt.items.add(new File([blob], `pasted.${ext}`, { type: blob.type }));
+    input.current!.files = dt.files;
+    setHint("");
+    input.current!.form?.requestSubmit();
+  };
+  const fromClipboard = async () => {
+    try {
+      for (const item of await navigator.clipboard.read()) {
+        const type = item.types.find((t) => PICTURE_TYPES[t]);
+        if (type) return send(await item.getType(type));
+      }
+      setHint("No picture on the clipboard: copy one first.");
+    } catch {
+      setHint("Press Ctrl+V now to paste.");
+    }
+  };
   return (
     <ActionForm action={action} className="flex flex-col gap-1">
-      <input type="hidden" name="id" value={id} />
-      <input type="hidden" name="n" value={n} />
-      <label className="btn cursor-pointer text-center text-sm">
-        {has ? "Replace picture" : "Upload picture"}
-        <input
-          type="file"
-          name="file"
-          accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
-          className="sr-only"
-          onChange={(e) => e.currentTarget.form?.requestSubmit()}
-        />
-      </label>
+      <div
+        tabIndex={0}
+        className="flex flex-col gap-1 rounded outline-none focus:ring-2 focus:ring-accent"
+        onPaste={(e) => {
+          const f = Array.from(e.clipboardData.files).find((x) => PICTURE_TYPES[x.type]);
+          if (f) {
+            e.preventDefault();
+            send(f);
+          } else setHint("No picture on the clipboard: copy one first.");
+        }}
+      >
+        <input type="hidden" name="id" value={id} />
+        <input type="hidden" name="n" value={n} />
+        <label className="btn cursor-pointer text-center text-sm">
+          {has ? "Replace picture" : "Upload picture"}
+          <input
+            ref={input}
+            type="file"
+            name="file"
+            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+            className="sr-only"
+            onChange={(e) => e.currentTarget.form?.requestSubmit()}
+          />
+        </label>
+        <button type="button" className="btn text-sm" onClick={fromClipboard} title="Paste a copied picture (or click here and press Ctrl+V)">
+          Paste
+        </button>
+      </div>
+      {hint && <p className="text-xs text-warn">{hint}</p>}
       <FormMessage />
     </ActionForm>
   );
@@ -243,5 +288,78 @@ export function FactsEditor({ id, draft, action, canApprove, maxFacts }: { id: s
       </div>
       <FormMessage />
     </ActionForm>
+  );
+}
+
+/** Several backgrounds at once: each chosen (or pasted) picture is sent on its own, then the page refreshes. */
+export function BackgroundUpload({ action }: { action: Action }) {
+  const router = useRouter();
+  const [msg, setMsg] = useState("");
+  const [busy, setBusy] = useState(false);
+  const sendAll = async (files: File[]) => {
+    const pics = files.filter((f) => PICTURE_TYPES[f.type]);
+    if (!pics.length) return setMsg("Choose JPG, PNG or WebP pictures.");
+    setBusy(true);
+    const errors: string[] = [];
+    for (const [i, f] of pics.entries()) {
+      setMsg(`Uploading ${i + 1} of ${pics.length}…`);
+      const fd = new FormData();
+      fd.append("file", f.name.includes(".") ? f : new File([f], `background.${PICTURE_TYPES[f.type]}`, { type: f.type }));
+      const r = await action(undefined, fd);
+      if (r && "error" in r && r.error) errors.push(`${f.name}: ${r.error}`);
+    }
+    setBusy(false);
+    setMsg(errors.length ? errors.join(" · ") : `${pics.length} background${pics.length > 1 ? "s" : ""} added.`);
+    router.refresh();
+  };
+  return (
+    <div
+      tabIndex={0}
+      className="space-y-1 rounded outline-none focus:ring-2 focus:ring-accent"
+      onPaste={(e) => {
+        const f = Array.from(e.clipboardData.files);
+        if (f.length) {
+          e.preventDefault();
+          void sendAll(f);
+        }
+      }}
+    >
+      <div className="flex flex-wrap items-center gap-2">
+        <label className={`btn cursor-pointer text-sm ${busy ? "pointer-events-none opacity-60" : ""}`}>
+          Add backgrounds
+          <input
+            type="file"
+            multiple
+            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+            className="sr-only"
+            onChange={(e) => {
+              void sendAll(Array.from(e.currentTarget.files ?? []));
+              e.currentTarget.value = "";
+            }}
+          />
+        </label>
+        <button
+          type="button"
+          className="btn text-sm"
+          disabled={busy}
+          onClick={async () => {
+            try {
+              const files: File[] = [];
+              for (const item of await navigator.clipboard.read()) {
+                const type = item.types.find((t) => PICTURE_TYPES[t]);
+                if (type) files.push(new File([await item.getType(type)], `pasted.${PICTURE_TYPES[type]}`, { type }));
+              }
+              if (files.length) void sendAll(files);
+              else setMsg("No picture on the clipboard: copy one first.");
+            } catch {
+              setMsg("Press Ctrl+V now to paste.");
+            }
+          }}
+        >
+          Paste
+        </button>
+      </div>
+      {msg && <p className="text-xs text-muted">{msg}</p>}
+    </div>
   );
 }
