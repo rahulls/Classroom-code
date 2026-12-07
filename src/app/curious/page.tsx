@@ -4,11 +4,10 @@ import { Badge, Empty, PageHeader } from "@/components/ui";
 import { claudeKeyStatus } from "@/modules/chaos/generate";
 import { youtubeConnection } from "@/modules/chaos/youtube";
 import { newVideoAction, uploadCsvAction } from "@/modules/curious/actions";
-import { FORMATS } from "@/modules/curious/facts-csv";
 import { checkMaking, getProgress } from "@/modules/curious/making";
 import { checkUpload, getUpload } from "@/modules/curious/publish";
 import { getDraft, listEvents, listItems, logoFile, STATUS_LABEL, type Item } from "@/modules/curious/store";
-import { AutoRefresh } from "./parts";
+import { AutoRefresh, CategorySelect, NewVideoFields } from "./parts";
 import { TONE } from "./tone";
 
 export const metadata = { title: "Videos" };
@@ -48,14 +47,11 @@ export default async function CuriousHome() {
   const key = claudeKeyStatus();
   const logo = logoFile();
   const events = listEvents(8);
-  const kinds = (Object.keys(FORMATS) as (keyof typeof FORMATS)[]).flatMap((f) =>
-    FORMATS[f].counts.map((n) => ({ value: `${f}-${n}`, label: f === "short" ? `Short: ${n} fact${n > 1 ? "s" : ""}` : `Long video: ${n} facts` })),
-  );
 
   return (
     <>
       <AutoRefresh when={running} />
-      <PageHeader title="Science facts videos" subtitle="Amazing science (not syllabus): Shorts with up to 3 facts, long videos with 10. You approve the facts, make the pictures, then approve the video." />
+      <PageHeader title="Curious facts videos" subtitle="Amazing facts (science, or any category; not syllabus): Shorts with 1 to 3 facts, long videos with 4 to 25. You approve the facts, make the pictures, then approve the video." />
 
       {(!yt.connected || !key.ok || !logo) && (
         <div className="card mb-5 space-y-1 border-warn/40 text-sm">
@@ -83,22 +79,16 @@ export default async function CuriousHome() {
       <div className="mb-6 grid gap-4 md:grid-cols-2">
         <section className="card space-y-3">
           <h2 className="font-semibold">New video with Claude</h2>
-          <ActionForm action={newVideoAction} className="space-y-3">
-            <label className="block">
-              <span className="label">
-                Kind<span className="text-bad"> *</span>
-              </span>
-              <select name="kind" defaultValue="short-3" className="input">
-                {kinds.map((k) => (
-                  <option key={k.value} value={k.value}>
-                    {k.label}
-                  </option>
-                ))}
-              </select>
-            </label>
+          <ActionForm action={newVideoAction} className="space-y-3" confirm="Ask Claude to write the facts now?">
+            <NewVideoFields />
             <label className="block">
               <span className="label">Topic</span>
-              <input name="topic" maxLength={200} placeholder="e.g. space, the human body, animals with superpowers (empty: Claude picks)" className="input" />
+              <input name="topic" maxLength={200} placeholder="e.g. black holes, the Mughals, animals with superpowers (empty: Claude picks)" className="input" />
+            </label>
+            <label className="block">
+              <span className="label">Background picture</span>
+              <input type="file" name="background" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" className="input text-sm" />
+              <span className="mt-1 block text-xs text-muted">Behind the hook and the ending of this video (portrait for a Short, landscape for a long video, no text). You can also add or change it later, in step 2.</span>
             </label>
             <SubmitButton>✨ Write the facts</SubmitButton>
             <FormMessage />
@@ -119,6 +109,10 @@ export default async function CuriousHome() {
                 <option value="short">Short</option>
                 <option value="long">Long video</option>
               </select>
+            </label>
+            <label className="block">
+              <span className="label">Category</span>
+              <CategorySelect />
             </label>
             <div className="flex flex-wrap items-center gap-3">
               <SubmitButton>Upload CSV</SubmitButton>
@@ -152,7 +146,7 @@ export default async function CuriousHome() {
                       {r.title || (r.topic ? `About ${r.topic}` : "New video")}
                     </Link>
                     <div className="text-xs text-muted">
-                      {r.format === "short" ? "Short" : "Long"} · {r.count} fact{r.count > 1 ? "s" : ""}
+                      {r.format === "short" ? "Short" : "Long"} · {r.count} {(r.category ?? "Science").toLowerCase()} fact{r.count > 1 ? "s" : ""}
                       {r.fromCsv ? ` · from ${r.fromCsv}` : ""}
                     </div>
                   </td>

@@ -159,6 +159,23 @@ export default async function CuriousSettingsPage({ searchParams }: { searchPara
             <input name="channelName" defaultValue={s.channelName} maxLength={80} placeholder={channelName()} className="input" />
             <span className="mt-1 block text-xs text-muted">Said in the ending and written in the descriptions. Empty: {channelName()}.</span>
           </label>
+          <label className="block">
+            <span className="label">Video style</span>
+            <select name="style" defaultValue={s.style} className="input">
+              <option value="hooked">Hooked: hook first, question then answer, teasers, comment prompts, 2-second ending</option>
+              <option value="classic">Classic: logo intro, the facts, ending with comments and subscribe</option>
+            </select>
+            <span className="mt-1 block text-xs text-muted">Hooked keeps viewers watching: the most surprising fact is promised in the first second and only answered at the end.</span>
+          </label>
+          <label className="block">
+            <span className="label">Second narrator (hooked style)</span>
+            <select name="secondVoice" defaultValue={s.secondVoice} className="input">
+              <option value="sometimes">Sometimes: about half the videos get a second voice of the other gender</option>
+              <option value="always">Always</option>
+              <option value="never">Never: one narrator</option>
+            </select>
+            <span className="mt-1 block text-xs text-muted">With two, one narrator asks the questions and the other answers (in Just facts videos they take turns, one fact each), so it sounds like two people talking. Picked from the voices ticked below.</span>
+          </label>
           <fieldset>
             <span className="label">Narrator voices (used in turn, one per video)</span>
             <div className="space-y-1">

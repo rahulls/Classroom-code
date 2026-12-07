@@ -13,7 +13,9 @@ from here. Only three things differ from a Chaos facts video, all set before the
   - everything moves: sliding texts, swinging and floating pictures, drifting backgrounds, screens
     pushing each other out (curious_motion.py, installed for the drawing workers too);
   - with settings "style": "hooked" (curious_hook.py): hook first, question then answer per fact,
-    teasers between facts and a short ending.
+    teasers and comment prompts between facts, a short ending, two narrators ("voice2"), two
+    stickers for a fact with a second picture;
+  - settings "video_background": the video's own background behind the hook and the ending.
 
 Run:  python curious_video.py <job-dir>                   make the video
       python curious_video.py thumbnail <job-dir> [seed]  design a new thumbnail
@@ -61,14 +63,7 @@ _voice_init = qv.Voice.__init__
 def _blended_voice_init(self, cfg, models_dir):
     """qv.Voice takes one Kokoro voice name; a "name*weight+name*weight" blend becomes its style vector."""
     _voice_init(self, cfg, models_dir)
-    spec = str(self.voice)
-    if "+" in spec or "*" in spec:
-        parts = []
-        for x in spec.split("+"):
-            name, _, w = x.strip().partition("*")
-            parts.append((name.strip(), float(w) if w else 1.0))
-        total = sum(w for _, w in parts)
-        self.voice = sum(self.tts.get_voice_style(n) * (w / total) for n, w in parts).astype("float32")
+    self.voice = curious_hook.voice_style(self.tts, self.voice)
 
 
 qv.Voice.__init__ = _blended_voice_init
@@ -144,7 +139,12 @@ def prepare(job_dir):
         fit_logo(src, logo)
     if str((spec.get("settings") or {}).get("style") or "") == "hooked":
         curious_hook.use_timeline()
-    if str((spec.get("settings") or {}).get("templates") or "") == "random":
+    own_bg = str((spec.get("settings") or {}).get("video_background") or "")
+    if own_bg and pathlib.Path(own_bg).is_file():
+        # The video's own background (uploaded with it) behind the hook / intro and the ending
+        print(f"[curious-bg] this video's own background {own_bg}", flush=True)
+        qv.pick_templates = lambda cfg, fmt, seed, _b=own_bg: {"intro": _b, "outro": _b}
+    elif str((spec.get("settings") or {}).get("templates") or "") == "random":
         bgs = random_backgrounds(job_dir, spec)
         if bgs:
             qv.pick_templates = lambda cfg, fmt, seed, _b=bgs: dict(_b)

@@ -122,25 +122,87 @@ def header(img, d, idx, wide, dt):
         d.rounded_rectangle([60, 222, 60 + 960 * grow, 236], 7, fill=GOLD)
 
 
-def sticker(img, idx, L, side, tt, c):
-    """The fact's picture: swings in from the side, then floats, sways and drifts."""
-    st = L["st"]
-    k = (tt - c - 0.15) / 0.6
+def _swing(img, pic, cx, cy, side, since, t, phase):
+    """One sticker: swings in from the side (since = seconds since it started), then floats, sways and drifts."""
+    k = since / 0.6
     if k <= 0:
         return
-    t = tt - c
-    pic = fv.fact_sticker(idx, st["size"])
     e = back(k, 1.2)
-    angle = side * 28 * (1 - ease(k)) + 3.2 * math.sin(t * 1.25 + idx)
+    angle = side * 28 * (1 - ease(k)) + 3.2 * math.sin(t * 1.25 + phase)
     scale = 0.6 + 0.4 * ease(k)
     if abs(scale - 1) > 1e-3:
         pic = pic.resize((max(1, int(pic.width * scale)), max(1, int(pic.height * scale))), Image.BILINEAR)
     pic = pic.rotate(angle, resample=Image.BICUBIC, expand=True)
     if k < 0.6:
         pic.putalpha(pic.getchannel("A").point(lambda v, a=k / 0.6: int(v * a)))
-    cx = st["cx"] + side * (1 - e) * G["W"] * 0.75 + 10 * math.sin(t * 0.8 + idx)
-    cy = st["cy"] + 12 * math.sin(t * 1.9)
-    composite(img, pic, int(cx - pic.width / 2), int(cy - pic.height / 2))
+    x = cx + side * (1 - e) * G["W"] * 0.75 + 10 * math.sin(t * 0.8 + phase)
+    y = cy + 12 * math.sin(t * 1.9 + phase)
+    composite(img, pic, int(x - pic.width / 2), int(y - pic.height / 2))
+
+
+def sticker(img, idx, L, side, tt, c, image2=None):
+    """The fact's picture; with a second picture (image2) two smaller stickers, tilted apart, the
+    second swinging in a moment after the first."""
+    st = L["st"]
+    t = tt - c
+    if not G["FACTS"][idx].get("image"):
+        return              # no picture of Rahul's: no sticker (never the drawn "?" badge)
+    if not image2:
+        _swing(img, fv.fact_sticker(idx, st["size"]), st["cx"], st["cy"], side, t - 0.15, t, idx)
+        return
+    wide = G["FORMAT"] == "youtube"
+    size = int(st["size"] * (0.7 if wide else 0.74))
+    if wide:
+        spots = [(st["cx"] - 170, st["cy"] - 140), (st["cx"] + 70, st["cy"] + 145)]
+    else:
+        spots = [(st["cx"] - 225, st["cy"] - 20), (st["cx"] + 225, st["cy"] + 30)]
+    cache = G.setdefault("ST2", {})
+    if (idx, size) not in cache:
+        cache[(idx, size)] = fv.sticker_card(image2, size, 6 if idx % 2 == 0 else -6, whole=True)
+    if cache[(idx, size)] is None:       # the second picture can't be read: just the first, full size
+        _swing(img, fv.fact_sticker(idx, st["size"]), st["cx"], st["cy"], side, t - 0.15, t, idx)
+        return
+    _swing(img, fv.fact_sticker(idx, size), *spots[0], side, t - 0.15, t, idx)
+    _swing(img, cache[(idx, size)], *spots[1], side, t - 0.6, t, idx + 1.7)
+
+
+def step_lines(ld, seg, L, bw, tt, c):
+    """An explained fact's detail box: one step (sentence) at a time, each while it is said. The old
+    step slides out to the left, the new one slides in from the right, line by line; dots show which
+    step it is."""
+    steps = seg["steps"]
+    cache = seg.setdefault("_wrapped", {})
+    FD, dh = L["FD"], L["dh"]
+    step = 1.38 * FD.size
+    j = max([0] + [k for k, (at, _) in enumerate(steps) if k and at <= tt])
+
+    def lines(k):
+        if k not in cache:
+            room = max(1, round((dh - 64) / step))   # the box is sized for the longest step
+            cache[k] = fv.clip_lines(fv.wrap(ld, steps[k][1], FD, L["x1"] - L["x0"] - 80), min(5, room))
+        return cache[k]
+
+    def put(k, shift, alpha, t0):
+        ls = lines(k)
+        y0 = 32 + (dh - 64 - len(ls) * step) / 2
+        for i, ln in enumerate(ls):
+            lk = 1.0 if t0 is None else (tt - t0 - i * 0.12) / 0.4
+            if lk <= 0:
+                continue
+            dx = shift + (0 if t0 is None else (1 - back(min(1.0, lk))) * 240)
+            words_line(ld, ln, FD, bw / 2 + dx, y0 + i * step, (255, 255, 255), GOLD, int(alpha * min(1.0, lk * 2)))
+
+    since = tt - steps[j][0]
+    if j and since < 0.3:                      # the previous step leaves
+        k = since / 0.3
+        put(j - 1, -ease(k) * 300, 245 * (1 - k), None)
+    put(j, 0, 245, (c + 0.95) if j == 0 else steps[j][0] + 0.12)
+    # Step dots, top right inside the box
+    n = len(steps)
+    for k in range(n):
+        x = bw - 34 - (n - 1 - k) * 22
+        r = 6 if k == j else 4
+        ld.ellipse([x - r, 16 - r, x + r, 16 + r], fill=GOLD + (230,) if k <= j else (255, 255, 255, 90))
 
 
 def draw_fact(img, seg, tt):
@@ -190,15 +252,18 @@ def draw_fact(img, seg, tt):
                                 outline=(255, 255, 255, int(60 * da)), width=3)
             bw = L["x1"] - L["x0"]
             lay, ld = card_layer(bw, L["dh"])
-            yy = 32
-            for i, ln in enumerate(L["dlines"]):
-                lk = (tt - c - 0.95 - i * 0.18) / 0.45
-                if lk > 0:
-                    lx = (1 if i % 2 else -1) * (1 - back(lk)) * 220
-                    words_line(ld, ln, L["FD"], bw / 2 + lx, yy, (255, 255, 255), GOLD, int(245 * min(1.0, lk * 2)))
-                yy += L["FD"].size * 1.38
+            if seg.get("steps"):
+                step_lines(ld, seg, L, bw, tt, c)
+            else:
+                yy = 32
+                for i, ln in enumerate(L["dlines"]):
+                    lk = (tt - c - 0.95 - i * 0.18) / 0.45
+                    if lk > 0:
+                        lx = (1 if i % 2 else -1) * (1 - back(lk)) * 220
+                        words_line(ld, ln, L["FD"], bw / 2 + lx, yy, (255, 255, 255), GOLD, int(245 * min(1.0, lk * 2)))
+                    yy += L["FD"].size * 1.38
             composite(img, lay, int(L["x0"]), int(y))
-    sticker(img, idx, L, -side, tt, c)
+    sticker(img, idx, L, -side, tt, c, seg.get("image2"))
 
 
 # ------------------------------ intro and ending ------------------------------
@@ -324,8 +389,8 @@ def scene(seg, tt):
         draw_fact(img, seg, tt)
         return img
     base = G.get("BG_" + kind, G["BG"])
-    if kind == "intro" and seg.get("hooked"):              # the hook opens on its fact's own picture
-        base = qv.q_background(seg["idx"])
+    if kind == "intro" and seg.get("hooked") and not G["CFG"].get("video_background"):
+        base = qv.q_background(seg["idx"])                  # the hook opens on its fact's own picture
     img = panned(base, (kind,), tt, seg["start"], seg["end"])
     G["DIM"] = G.get("DIM_" + kind, 130)
     G["PARTS"] = "all"
@@ -362,6 +427,9 @@ def frame_bytes(tt):
 
 
 def install():
+    # Curious never shows the engine's drawn "?" badge (Rahul, 7 Dec 2026: "looks complete AI"):
+    # wherever the engine would fall back to it (a fact or thumbnail without a picture), nothing is drawn
+    fv.bulb_card = lambda size, tilt, color: Image.new("RGBA", (max(1, int(size)), max(1, int(size))), (0, 0, 0, 0))
     fv.draw_fact = draw_fact
     fv.frame = frame
     fv.frame_bytes = frame_bytes

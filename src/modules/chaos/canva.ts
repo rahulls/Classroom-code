@@ -248,9 +248,15 @@ async function exportPng(c: Client, designId: string): Promise<Buffer[]> {
   return pages;
 }
 
-/** The image on a copy of a plain page of the right shape, exported full size. No AI. */
-async function onPlainPage(c: Client, media: string, vertical: boolean): Promise<Buffer[]> {
-  const copy = await call<{ design?: { id: string } }>(c, "copy-design", { design_id: vertical ? PICTURE_PAGE.vertical : PICTURE_PAGE.wide });
+/** A picture's shape: true = tall 9:16, false = wide 16:9, "square" = 1:1 (Curious Facts' stickers) */
+export type PictureShape = boolean | "square";
+
+/**
+ * The image on a copy of a plain page of the right shape, exported full size. No AI. A square image
+ * goes in a square in the middle of the tall page (there is no square page); the caller crops it.
+ */
+async function onPlainPage(c: Client, media: string, shape: PictureShape): Promise<Buffer[]> {
+  const copy = await call<{ design?: { id: string } }>(c, "copy-design", { design_id: shape === false ? PICTURE_PAGE.wide : PICTURE_PAGE.vertical });
   const id = copy.design?.id;
   if (!id) throw new UserError("Canva didn't copy the picture page.");
   const read = await call<{ transaction?: { transaction_id?: string }; page_metadata?: { id: string; dimensions: { width: number; height: number } }[] }>(c, "read-design", {
@@ -261,12 +267,15 @@ async function onPlainPage(c: Client, media: string, vertical: boolean): Promise
   const tx = read.transaction?.transaction_id;
   const page = read.page_metadata?.[0];
   if (!tx || !page) throw new UserError("Canva didn't open the picture page.");
-  const { width, height } = page.dimensions;
+  const { width, height: pageHeight } = page.dimensions;
+  const square = shape === "square";
+  const height = square ? width : pageHeight;
+  const top = square ? Math.round((pageHeight - width) / 2) : 0;
   await call(c, "edit-design", {
     transaction_id: tx,
     page_index: 1,
     finalize: "keep_open",
-    operations: [{ type: "insert_fill", page_id: page.id, asset_type: "image", asset_id: media, alt_text: "Picture", top: 0, left: 0, width, height }],
+    operations: [{ type: "insert_fill", page_id: page.id, asset_type: "image", asset_id: media, alt_text: "Picture", top, left: 0, width, height }],
   });
   await call(c, "edit-design", { transaction_id: tx, finalize: "commit" });
   await call(c, "move-item-to-folder", { item_id: id, to_folder_id: FOLDER }).catch((e) => console.error("[canva] couldn't file the picture", e));
@@ -285,12 +294,14 @@ export async function withCanva<T>(fn: (client: Client) => Promise<T>): Promise<
 type ImageJob = { jobId?: string; status?: string; result?: { results?: { type: string; id: string }[] }; failureType?: string; failureMessage?: string };
 
 /** Canva's AI image generator: returns the new image's Canva media id (about 20–60 s). */
-export async function canvaImage(prompt: string, aspectRatio: "PORTRAIT_9_16" | "LANDSCAPE_16_9", client: Client): Promise<string> {
+export async function canvaImage(prompt: string, aspectRatio: AspectRatio, client: Client): Promise<string> {
   assertCanvaBudget(1);
   return trackCanva("image", () => imageNow(prompt, aspectRatio, client));
 }
 
-async function imageNow(prompt: string, aspectRatio: "PORTRAIT_9_16" | "LANDSCAPE_16_9", client: Client): Promise<string> {
+type AspectRatio = "PORTRAIT_9_16" | "LANDSCAPE_16_9" | "SQUARE_1_1";
+
+async function imageNow(prompt: string, aspectRatio: AspectRatio, client: Client): Promise<string> {
   const start = await call<ImageJob>(client, "generate-image", { prompt, aspectRatio });
   if (!start.jobId) throw new UserError("Canva didn't start the picture.");
   const t0 = Date.now();
@@ -309,7 +320,7 @@ async function imageNow(prompt: string, aspectRatio: "PORTRAIT_9_16" | "LANDSCAP
  * a copy of a plain page (PICTURE_PAGE, no AI) and exported; only if that fails, on a page Canva's
  * AI makes. One AI action per picture (the image). Returns the exported pages.
  */
-export async function canvaPicture(prompt: string, vertical: boolean, client: Client, mediaFile?: string): Promise<Buffer[]> {
+export async function canvaPicture(prompt: string, shape: PictureShape, client: Client, mediaFile?: string): Promise<Buffer[]> {
   // mediaFile keeps the image Canva already made: when only the full-size page failed, a retry
   // makes just the page again and never pays for the image twice
   let media = "";
@@ -319,18 +330,18 @@ export async function canvaPicture(prompt: string, vertical: boolean, client: Cl
     /* no image yet */
   }
   if (!media) {
-    media = await canvaImage(prompt, vertical ? "PORTRAIT_9_16" : "LANDSCAPE_16_9", client);
+    media = await canvaImage(prompt, shape === "square" ? "SQUARE_1_1" : shape ? "PORTRAIT_9_16" : "LANDSCAPE_16_9", client);
     if (mediaFile) fs.writeFileSync(mediaFile, media, "utf8");
   }
   try {
-    return await onPlainPage(client, media, vertical);
+    return await onPlainPage(client, media, shape);
   } catch (e) {
     // e.g. a template page was deleted: Canva's AI makes the page instead (one more AI action)
     console.warn("[canva] plain page didn't work, asking Canva's AI for the page:", e instanceof Error ? e.message : e);
   }
   const d = await canvaDesign(
     "A single page showing only the reference image, filling the entire page edge to edge. Nothing else: no text, no shapes, no logos, no borders.",
-    vertical ? "Your Story" : "Presentation (16:9)",
+    shape === false ? "Presentation (16:9)" : "Your Story",
     client,
     [media],
   );

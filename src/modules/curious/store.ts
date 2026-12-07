@@ -4,11 +4,11 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { youtubeConnection } from "@/modules/chaos/youtube";
-import type { Draft, Format } from "./facts-csv";
-import { DEFAULT_VOICES } from "./voices";
+import { DEFAULT_CATEGORY, normalizeDraft, type Draft, type Format, type Play, type Style } from "./facts-csv";
+import { DEFAULT_VOICES, VOICES } from "./voices";
 
-// Curious Facts (route /curious): amazing science facts (not school-syllabus science) for The Academy
-// of Curious Minds YouTube channel: Shorts with 1-3 facts and long videos with 10.
+// Curious Facts (route /curious): amazing facts (not school-syllabus; science unless another category
+// is chosen) for The Academy of Curious Minds YouTube channel: Shorts with 1-3 facts, long videos with 4-25.
 // Flow per video: Claude writes the facts (or Rahul uploads a CSV) → Rahul approves the facts →
 // Rahul makes the pictures outside the app from the prompts given and uploads them → the video is
 // made with the Chaos studio's facts engine (same look and sound) → Rahul watches it and approves
@@ -92,6 +92,10 @@ export type CuriousSettings = {
   dailyTime: string;
   /** Extra wishes for Claude, added to every request (e.g. "more about animals") */
   writerNotes: string;
+  /** How videos play: hooked (hook first, question then answer, teasers, comment prompts) or classic */
+  style: Style;
+  /** A second narrator of the other gender (asks / answers): in about half the videos, always or never */
+  secondVoice: "sometimes" | "always" | "never";
   updatedAt?: string;
 };
 
@@ -104,6 +108,8 @@ export const DEFAULT_SETTINGS: CuriousSettings = {
   privacy: "daily",
   dailyTime: "18:00",
   writerNotes: "",
+  style: "hooked",
+  secondVoice: "sometimes",
 };
 
 const SETTINGS = () => path.join(CURIOUS_HOME, "settings.json");
@@ -153,6 +159,10 @@ export type Item = {
   count: number;
   /** What Rahul asked for ("" = Claude picks) */
   topic: string;
+  /** What the facts are about (facts-csv CATEGORIES); missing on older videos = Science */
+  category?: string;
+  /** How the facts are played (chosen when the video is started; the draft keeps it too) */
+  play?: Play;
   createdAt: string;
   status: ItemStatus;
   /** The step that failed (writing / making / uploading) */
@@ -164,6 +174,8 @@ export type Item = {
   title?: string;
   factsApprovedAt?: string;
   voice?: string;
+  /** A second narrator of the other gender (hooked style: one asks, the other answers), or none */
+  voice2?: string;
   pid?: number;
   makeStartedAt?: string;
   madeAt?: string;
@@ -191,12 +203,25 @@ export function updateItem(id: string, fn: (r: Item) => Item | void): Item | nul
   return next;
 }
 
-export function addItem(input: Pick<Item, "format" | "count" | "topic" | "status"> & { fromCsv?: string }): Item {
+/**
+ * The second narrator: a voice of the other gender from the ticked voices (else from the default
+ * ones), in about half the videos ("sometimes"), always or never.
+ */
+export function pickSecondVoice(first: string | undefined, s: CuriousSettings, number: number, chance = Math.random()): string | undefined {
+  if (s.secondVoice === "never" || (s.secondVoice === "sometimes" && chance < 0.5)) return undefined;
+  const gender = VOICES.find((v) => v.id === first)?.gender;
+  const other = (ids: string[]) => ids.filter((id) => (VOICES.find((v) => v.id === id)?.gender ?? gender) !== gender);
+  const pool = other(s.voices).length ? other(s.voices) : other(DEFAULT_VOICES);
+  return pool.length ? pool[number % pool.length] : undefined;
+}
+
+export function addItem(input: Pick<Item, "format" | "count" | "topic" | "status"> & { fromCsv?: string; category?: string; play?: Play }): Item {
   const items = listItems();
   const number = items.reduce((m, r) => Math.max(m, r.number), 0) + 1;
   const s = getSettings();
   const voices = s.voices.length ? s.voices : DEFAULT_SETTINGS.voices;
-  const it: Item = { id: newId(), number, createdAt: new Date().toISOString(), voice: voices[(number - 1) % voices.length], ...input };
+  const voice = voices[(number - 1) % voices.length];
+  const it: Item = { id: newId(), number, createdAt: new Date().toISOString(), voice, voice2: pickSecondVoice(voice, s, number), ...input, category: input.category || DEFAULT_CATEGORY };
   saveItems([...items, it]);
   return it;
 }
@@ -209,7 +234,10 @@ export function deleteItem(id: string) {
 // ------------------------------------- drafts -------------------------------------
 
 export const draftFile = (id: string) => path.join(itemDir(id), "draft.json");
-export const getDraft = (id: string) => readJson<Draft>(draftFile(id));
+export const getDraft = (id: string) => {
+  const d = readJson<Draft>(draftFile(id));
+  return d ? normalizeDraft(d) : null;
+};
 export function saveDraft(id: string, d: Draft) {
   writeJson(draftFile(id), d);
   updateItem(id, (r) => ({ ...r, title: d.youtubeTitle || r.title }));
@@ -238,42 +266,86 @@ function findWithExt(base: string): string | null {
 
 /** Fact n's picture (1-based), or null. */
 export const pictureFile = (id: string, n: number) => findWithExt(path.join(imagesDir(id), `f${n}`));
+/** Fact n's optional second picture (a second sticker), or null. */
+export const picture2File = (id: string, n: number) => findWithExt(path.join(imagesDir(id), `f${n}b`));
 /** Rahul's own thumbnail, or null (then the engine's design is used). */
 export const ownThumbFile = (id: string) => findWithExt(path.join(itemDir(id), "thumb-own"));
+/** The video's own background (behind the hook and the ending), or null (then Settings' look). */
+export const videoBgFile = (id: string) => findWithExt(path.join(itemDir(id), "background"));
 
-export function savePicture(id: string, which: number | "thumb", fileName: string, bytes: Buffer) {
+/** A picture slot: "3" = fact 3's picture, "3b" = its second picture, "thumb", "bg" = the video's background. */
+export type PictureSlot = string;
+export const isPictureSlot = (v: string) => /^(thumb|bg|\d{1,2}b?)$/.test(v);
+function slotBase(id: string, which: PictureSlot) {
+  if (which === "thumb") return path.join(itemDir(id), "thumb-own");
+  if (which === "bg") return path.join(itemDir(id), "background");
+  if (!/^\d{1,2}b?$/.test(which)) throw new Error("Bad picture slot");
+  return path.join(imagesDir(id), `f${which}`);
+}
+
+export function savePicture(id: string, which: PictureSlot | number, fileName: string, bytes: Buffer) {
   const ext = path.extname(fileName).toLowerCase();
   if (!(PICTURE_EXTS as readonly string[]).includes(ext)) throw new Error("Bad picture type");
-  const base = which === "thumb" ? path.join(itemDir(id), "thumb-own") : path.join(imagesDir(id), `f${which}`);
+  const base = slotBase(id, String(which));
   removePicture(id, which);
   fs.mkdirSync(path.dirname(base), { recursive: true });
   fs.writeFileSync(base + (ext === ".jpeg" ? ".jpg" : ext), bytes);
 }
 
-export function removePicture(id: string, which: number | "thumb") {
-  const base = which === "thumb" ? path.join(itemDir(id), "thumb-own") : path.join(imagesDir(id), `f${which}`);
+export function removePicture(id: string, which: PictureSlot | number) {
+  const base = slotBase(id, String(which));
   for (const ext of PICTURE_EXTS) fs.rmSync(base + ext, { force: true });
+  fs.rmSync(base + CREDIT_EXT, { force: true });
+}
+
+/**
+ * A picture's credit line (a free-licence photo Claude found: "Photo: … by …, CC BY-SA 4.0, via
+ * Wikimedia Commons"), kept next to the picture; it goes away when the picture is replaced or removed.
+ */
+const CREDIT_EXT = ".credit.txt";
+export function pictureCredit(id: string, which: PictureSlot | number): string {
+  try {
+    return fs.readFileSync(slotBase(id, String(which)) + CREDIT_EXT, "utf8").trim();
+  } catch {
+    return "";
+  }
+}
+export function saveCredit(id: string, which: PictureSlot | number, credit: string) {
+  fs.writeFileSync(slotBase(id, String(which)) + CREDIT_EXT, credit.trim(), "utf8");
+}
+/** Every credit line of a video's pictures (facts 1..n, first then second picture), for the YouTube description. */
+export function pictureCredits(id: string, n: number): string[] {
+  const out: string[] = [];
+  for (let k = 1; k <= n; k++) for (const slot of [`${k}`, `${k}b`]) {
+    const c = pictureCredit(id, slot);
+    if (c && !out.includes(c)) out.push(c);
+  }
+  return out;
 }
 
 /** Moves the pictures along when facts are reordered or removed: order[i] = the old 1-based number now at i+1 (0 = new fact). */
 export function reorderPictures(id: string, order: number[]) {
   const dir = imagesDir(id);
   if (!fs.existsSync(dir)) return;
-  const old = new Map<number, string>();
+  // key: "3" or "3b" (second picture); both move with fact 3, each with its credit file
+  const old = new Map<string, { tmp: string; suffix: string }[]>();
   for (const name of fs.readdirSync(dir)) {
-    const m = /^f(\d+)(\.\w+)$/.exec(name);
+    const m = /^f(\d+)(b?)(\.[\w.]+)$/.exec(name);
     if (!m) continue;
-    const tmp = path.join(dir, `old-${m[1]}${m[2]}`);
+    const tmp = path.join(dir, `old-${m[1]}${m[2]}${m[3]}`);
     fs.renameSync(path.join(dir, name), tmp);
-    old.set(Number(m[1]), tmp);
+    const key = `${m[1]}${m[2]}`;
+    old.set(key, [...(old.get(key) ?? []), { tmp, suffix: m[3]! }]);
   }
   order.forEach((from, i) => {
-    const f = from ? old.get(from) : undefined;
-    if (!f) return;
-    fs.renameSync(f, path.join(dir, `f${i + 1}${path.extname(f)}`));
-    old.delete(from);
+    for (const b of ["", "b"]) {
+      const files = from ? old.get(`${from}${b}`) : undefined;
+      if (!files) continue;
+      for (const f of files) fs.renameSync(f.tmp, path.join(dir, `f${i + 1}${b}${f.suffix}`));
+      old.delete(`${from}${b}`);
+    }
   });
-  for (const f of old.values()) fs.rmSync(f, { force: true });
+  for (const files of old.values()) for (const f of files) fs.rmSync(f.tmp, { force: true });
 }
 
 // ------------------------------------ the log ------------------------------------

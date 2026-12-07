@@ -7,7 +7,7 @@ import { audit } from "@/core/audit";
 import { MAX_CSV_BYTES, parseTags, YT_DESCRIPTION_MAX, YT_TITLE_MAX } from "@/modules/chaos/csv";
 import { disconnect } from "@/modules/chaos/youtube";
 import { VOICES } from "./voices";
-import { checkDraft, FORMATS, isFormat, LIMITS, parseCuriousCsv, type Draft, type Fact } from "./facts-csv";
+import { checkDraft, DEFAULT_CATEGORY, FORMATS, isCategory, LIMITS, MAX_FACTS, parseCuriousCsv, verdictOf, type Draft, type Fact, type Play } from "./facts-csv";
 import { missingPictures, redesignThumbnail, startMaking, stopMaking, fitThumbnail } from "./making";
 import { istLabel, nextDailySlot, startUpload } from "./publish";
 import {
@@ -18,6 +18,7 @@ import {
   getDraft,
   getItem,
   getSettings,
+  isPictureSlot,
   logEvent,
   ownThumbFile,
   LOOKS,
@@ -33,6 +34,7 @@ import {
   updateItem,
   type ItemStatus,
 } from "./store";
+import { missingSlots, PIC_SOURCE_LABEL, pictureJobRunning, slotName, startPictures } from "./pictures";
 import { isWriting, replaceFact, writeFacts } from "./writer";
 
 // Curious Facts (owner only, like Chaos Creators, Edu videos and Satisfying videos).
@@ -61,20 +63,33 @@ const picture = z
 
 // ------------------------------------ new videos ------------------------------------
 
+/** An optional picture field: an empty file input counts as none. */
+const optionalPicture = z.preprocess((v) => (v instanceof File && v.size === 0 ? undefined : v), picture.optional());
+const category = z.string().refine(isCategory, "Choose a category").default(DEFAULT_CATEGORY);
+
 export const newVideoAction = defineAction({
   permission: PERMISSION,
   schema: z.object({
-    kind: z.string().regex(/^(short|long)-\d{1,2}$/, "Choose the kind of video"),
+    format: z.enum(["short", "long"], { message: "Choose Short or long video" }),
+    count: z.coerce.number({ message: "How many facts?" }).int("How many facts?"),
+    category,
+    /** mix: about one video in three is Fact or Fake */
+    play: z.enum(["mix", "qa", "factfake", "facts"]).default("mix"),
     topic: z.string().trim().max(200, "At most 200 characters").optional(),
+    background: optionalPicture,
   }),
-  run: async ({ kind, topic }, { user }) => {
-    const [format, n] = kind.split("-") as [string, string];
-    if (!isFormat(format) || !FORMATS[format].counts.includes(Number(n))) throw new UserError("Choose the kind of video.");
-    const it = addItem({ format, count: Number(n), topic: topic ?? "", status: "writing" });
-    logEvent("info", `New ${format === "short" ? "Short" : "long video"} #${it.number}${topic ? ` about ${topic}` : ""}: Claude is writing the facts`, it.id);
-    await audit({ action: "curious.video.new", actor: user, entity: "curious", entityId: it.id, after: { format, count: Number(n), topic } });
+  run: async ({ format, count, category, play: chosen, topic, background }, { user }) => {
+    const f = FORMATS[format];
+    if (count < f.min || count > f.max) throw new UserError(`A ${format === "short" ? "Short" : "long video"} has ${f.min} to ${f.max} facts.`);
+    const play: Play = chosen === "mix" ? (Math.random() < 1 / 3 ? "factfake" : "qa") : chosen;
+    const it = addItem({ format, count, category, play, topic: topic ?? "", status: "writing" });
+    if (background) savePicture(it.id, "bg", background.name, Buffer.from(await background.arrayBuffer()));
+    logEvent("info", `New ${format === "short" ? "Short" : "long video"} #${it.number} (${count} ${category} facts${topic ? ` about ${topic}` : ""}): Claude is writing the facts`, it.id);
+    await audit({ action: "curious.video.new", actor: user, entity: "curious", entityId: it.id, after: { format, count, category, topic } });
     void writeFacts(it.id);
-    return done(`Claude is writing video #${it.number} (about a minute). It appears below when ready.`);
+    return done(
+      `Claude is writing video #${it.number}: ${count} ${category.toLowerCase()} fact${count > 1 ? "s" : ""}${play === "factfake" ? ", played as Fact or Fake" : play === "facts" ? ", just the facts" : ""} (about ${count > 10 ? "2 to 3 minutes" : "a minute"}). It appears below when ready.`,
+    );
   },
 });
 
@@ -86,12 +101,13 @@ export const uploadCsvAction = defineAction({
       .refine((f) => f.size > 0 && f.size <= MAX_CSV_BYTES, "Choose a CSV file under 2 MB")
       .refine((f) => /\.csv$/i.test(f.name), "Use a .csv file"),
     format: z.enum(["short", "long"]),
+    category,
   }),
-  run: async ({ file, format }) => {
+  run: async ({ file, format, category }) => {
     const { draft, issues } = parseCuriousCsv(await file.text(), format);
     const errors = issues.filter((i) => i.level === "error");
     if (errors.length) throw new UserError(errors.map((e) => (e.row ? `Row ${e.row}: ${e.message}` : e.message)).join(" "));
-    const it = addItem({ format: draft.format, count: draft.facts.length, topic: "", status: "facts", fromCsv: file.name });
+    const it = addItem({ format: draft.format, count: draft.facts.length, category, play: draft.play, topic: "", status: "facts", fromCsv: file.name });
     saveDraft(it.id, draft);
     logEvent("info", `Video #${it.number} from ${file.name} (${draft.facts.length} facts)`, it.id);
     const warn = issues.length;
@@ -115,24 +131,32 @@ export const rewriteAction = defineAction({
 
 export const replaceFactAction = defineAction({
   permission: PERMISSION,
-  schema: z.object({ id, n: z.coerce.number().int().min(1).max(15), note: z.string().trim().max(500).optional() }),
+  schema: z.object({ id, n: z.coerce.number().int().min(1).max(MAX_FACTS), note: z.string().trim().max(500).optional() }),
   run: async ({ id, n, note }) => {
     mustBe(id, ["facts", "pictures", "review", "failed"], "change a fact");
     const f = await replaceFact(id, n, note || undefined);
     removePicture(id, n);
+    removePicture(id, `${n}b`);
     logEvent("info", `Fact ${n} replaced: ${f.headline}`, id);
-    return done(`New fact ${n}: “${f.headline}”. Its old picture was removed.`);
+    return done(`New fact ${n}: “${f.headline}”. Its old pictures were removed.`);
   },
 });
 
-function factsFrom(input: { headline: string[]; detail: string[]; narration: string[]; imageTitle: string[]; imagePrompt: string[]; source: string[] }): Fact[] {
+type FactLists = { [K in keyof Fact]: string[] };
+function factsFrom(input: FactLists): Fact[] {
   const cut = (s: string | undefined, n: number) => (s ?? "").replace(/\s+/g, " ").trim().slice(0, n);
   return input.headline.map((h, i) => ({
     headline: cut(h, LIMITS.headline),
     detail: cut(input.detail[i], LIMITS.detail),
     narration: cut(input.narration[i], LIMITS.narration),
+    question: cut(input.question[i], LIMITS.question),
+    verdict: verdictOf(input.verdict[i]),
+    tease: cut(input.tease[i], LIMITS.tease),
+    comment: cut(input.comment[i], LIMITS.comment),
     imageTitle: cut(input.imageTitle[i], LIMITS.imageTitle),
     imagePrompt: cut(input.imagePrompt[i], LIMITS.imagePrompt),
+    image2Title: cut(input.image2Title[i], LIMITS.image2Title),
+    image2Prompt: cut(input.image2Prompt[i], LIMITS.image2Prompt),
     source: cut(input.source[i], LIMITS.source),
   }));
 }
@@ -150,11 +174,24 @@ export const saveFactsAction = defineAction({
     youtubeTags: z.string().trim().max(600).optional(),
     thumbTitle: z.string().trim().max(LIMITS.imageTitle).optional(),
     thumbPrompt: z.string().trim().max(LIMITS.imagePrompt).optional(),
+    hookText: z.string().trim().max(LIMITS.hookText, `Hook text: at most ${LIMITS.hookText} characters`).optional(),
+    hookSub: z.string().trim().max(LIMITS.hookSub).optional(),
+    hookVoice: z.string().trim().max(LIMITS.hookVoice).optional(),
+    endQuestion: z.string().trim().max(LIMITS.endQuestion).optional(),
+    play: z.enum(["qa", "factfake", "facts"]).optional(),
+    bgTitle: z.string().trim().max(LIMITS.imageTitle).optional(),
+    bgPrompt: z.string().trim().max(LIMITS.imagePrompt).optional(),
     headline: list,
     detail: list,
     narration: list,
+    question: list,
+    verdict: list,
+    tease: list,
+    comment: list,
     imageTitle: list,
     imagePrompt: list,
+    image2Title: list,
+    image2Prompt: list,
     source: list,
     /** For each row, the fact number it had when the page was loaded (0 = a new row): pictures follow their fact */
     from: list,
@@ -168,6 +205,8 @@ export const saveFactsAction = defineAction({
       .filter((n) => n >= 0);
     const draft: Draft = {
       format: old?.format ?? r.format,
+      play: i.play ?? old?.play ?? r.play ?? "qa",
+      endQuestion: i.endQuestion ?? "",
       badge: i.badge.toUpperCase(),
       titleLine1: i.titleLine1,
       titleLine2: i.titleLine2,
@@ -176,6 +215,11 @@ export const saveFactsAction = defineAction({
       youtubeTags: parseTags(i.youtubeTags ?? ""),
       thumbTitle: i.thumbTitle ?? "",
       thumbPrompt: i.thumbPrompt ?? "",
+      hookText: i.hookText ?? "",
+      hookSub: i.hookSub ?? "",
+      hookVoice: i.hookVoice ?? "",
+      bgTitle: i.bgTitle ?? "",
+      bgPrompt: i.bgPrompt ?? "",
       facts,
     };
     const errors = checkDraft(draft).filter((x) => x.level === "error");
@@ -226,27 +270,58 @@ export const backToFactsAction = defineAction({
 
 // ------------------------------------ pictures ------------------------------------
 
+const slot = z.string().refine(isPictureSlot, "Bad picture slot");
+/** "3" → fact 3, "3b" → fact 3's second picture, "thumb", "bg": checked against the facts. */
+function slotLabel(itemId: string, n: string) {
+  if (n === "thumb") return "Thumbnail";
+  if (n === "bg") return "Background";
+  const k = Number.parseInt(n, 10);
+  const d = getDraft(itemId);
+  if (!d || k < 1 || k > d.facts.length) throw new UserError("That fact doesn't exist.");
+  return n.endsWith("b") ? `Second picture for fact ${k}` : `Picture for fact ${k}`;
+}
+
 export const uploadPictureAction = defineAction({
   permission: PERMISSION,
-  schema: z.object({ id, n: z.string().regex(/^(thumb|\d{1,2})$/), file: picture }),
+  schema: z.object({ id, n: slot, file: picture }),
   run: async ({ id, n, file }) => {
-    mustBe(id, ["facts", "pictures", "review", "failed"], "add a picture");
-    const d = getDraft(id);
-    const which = n === "thumb" ? "thumb" : Number(n);
-    if (which !== "thumb" && (!d || which < 1 || which > d.facts.length)) throw new UserError("That fact doesn't exist.");
-    savePicture(id, which, file.name, Buffer.from(await file.arrayBuffer()));
-    if (which === "thumb") fitThumbnail(ownThumbFile(id)!);
-    return done(which === "thumb" ? "Thumbnail saved." : `Picture for fact ${which} saved.`);
+    mustBe(id, ["writing", "facts", "pictures", "review", "failed"], "add a picture");
+    const label = slotLabel(id, n);
+    savePicture(id, n, file.name, Buffer.from(await file.arrayBuffer()));
+    if (n === "thumb") fitThumbnail(ownThumbFile(id)!);
+    return done(`${label} saved.`);
   },
 });
 
 export const removePictureAction = defineAction({
   permission: PERMISSION,
-  schema: z.object({ id, n: z.string().regex(/^(thumb|\d{1,2})$/) }),
+  schema: z.object({ id, n: slot }),
   run: async ({ id, n }) => {
-    mustBe(id, ["facts", "pictures", "review", "failed"], "remove a picture");
-    removePicture(id, n === "thumb" ? "thumb" : Number(n));
+    mustBe(id, ["writing", "facts", "pictures", "review", "failed"], "remove a picture");
+    removePicture(id, n);
     return done("Removed.");
+  },
+});
+
+/**
+ * Pictures made instead of uploaded: "canva" draws them from their prompts, "claude" finds a real
+ * free-licence photo. `slots`: one slot ("3", "3b", "bg") or "missing" (every fact without a picture).
+ */
+export const makePicturesAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({ id, slots: z.string().trim().min(1), source: z.enum(["canva", "claude"]) }),
+  run: async ({ id, slots, source }, { user }) => {
+    mustBe(id, ["facts", "pictures", "review", "failed"], "make pictures");
+    const list = slots === "missing" ? missingSlots(id) : slots.split(",").map((x) => x.trim());
+    if (list.some((x) => !/^(\d{1,2}b?|bg)$/.test(x))) throw new UserError("Bad picture slot");
+    startPictures(id, list, source);
+    await audit({ action: "curious.pictures.make", actor: user, entity: "curious", entityId: id, after: { source, slots: list } });
+    const what = list.length === 1 ? `The picture for ${slotName(list[0]!)}` : `${list.length} pictures`;
+    return done(
+      source === "canva"
+        ? `${what}: Canva is making ${list.length === 1 ? "it" : "them"} (about 1 minute each; Canva allows about one every 5 minutes, so more take longer). They appear here when ready.`
+        : `${what}: ${PIC_SOURCE_LABEL.claude} is looking on Wikimedia Commons (about half a minute each). ${list.length === 1 ? "It appears" : "They appear"} here when ready.`,
+    );
   },
 });
 
@@ -260,10 +335,11 @@ export const makeVideoAction = defineAction({
     if (!r.factsApprovedAt) throw new UserError("Approve the facts first.");
     const d = getDraft(id);
     if (!d) throw new UserError("This video has no facts.");
+    if (pictureJobRunning(id)) throw new UserError("Pictures are still being made for this video: wait for them to finish.");
     const missing = missingPictures(id, d);
     if (missing.length && !anyway) throw new UserError(`Pictures missing for fact ${missing.join(", ")}. Upload them, or press “Make it without them”.`);
     startMaking(r);
-    return done(`Making the video (about ${d.format === "short" ? "3 to 5" : "10 to 15"} minutes). This page updates by itself.`);
+    return done(`Making the video (about ${d.format === "short" ? "3 to 5" : d.facts.length > 12 ? "15 to 25" : "10 to 15"} minutes). This page updates by itself.`);
   },
 });
 
@@ -367,6 +443,8 @@ export const saveSettingsAction = defineAction({
     privacy: z.enum(["daily", "private", "unlisted", "public"]),
     dailyTime: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Pick a daily time"),
     writerNotes: z.string().trim().max(1500),
+    style: z.enum(["hooked", "classic"]),
+    secondVoice: z.enum(["sometimes", "always", "never"]),
   }),
   run: async (i) => {
     const voices = i.voices.filter((v) => VOICES.some((x) => x.id === v));

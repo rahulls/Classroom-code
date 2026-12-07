@@ -2,13 +2,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { requirePermission } from "@/core/auth/guard";
 import { sendFile } from "@/app/satisfy/send-file";
-import { draftToCsv } from "@/modules/curious/facts-csv";
+import { draftToCsv, MAX_FACTS } from "@/modules/curious/facts-csv";
 import { renderDir, thumbFile, videoFile } from "@/modules/curious/making";
-import { getDraft, getItem, isId, ownThumbFile, pictureFile } from "@/modules/curious/store";
+import { getDraft, getItem, isId, ownThumbFile, picture2File, pictureFile, videoBgFile } from "@/modules/curious/store";
 
 const TYPES: Record<string, string> = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".mp4": "video/mp4" };
 
-/** A video's files: ?f=video (HTTP Range for seeking), thumb (what is uploaded), ownthumb, pic&n=<fact>, csv. ?download=1 saves it. */
+/** A video's files: ?f=video (HTTP Range for seeking), thumb (what is uploaded), ownthumb, bg, pic&n=<fact>[b], csv. ?download=1 saves it. */
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
   await requirePermission("settings.manage");
   const { id } = await params;
@@ -30,10 +30,13 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   else if (f === "thumb") file = thumbFile(id);
   else if (f === "enginethumb") file = path.join(renderDir(id), "thumbnail.jpg");
   else if (f === "ownthumb") file = ownThumbFile(id);
+  else if (f === "bg") file = videoBgFile(id);
   else if (f === "pic") {
-    const n = Number(q.get("n"));
-    if (!Number.isInteger(n) || n < 1 || n > 15) return new Response("Not found", { status: 404 });
-    file = pictureFile(id, n);
+    // n=3 → fact 3's picture, n=3b → its second picture
+    const m = /^(\d{1,2})(b?)$/.exec(q.get("n") ?? "");
+    const n = m ? Number(m[1]) : 0;
+    if (!m || n < 1 || n > MAX_FACTS) return new Response("Not found", { status: 404 });
+    file = m[2] ? picture2File(id, n) : pictureFile(id, n);
   }
   if (!file || !fs.existsSync(file)) return new Response("Not found", { status: 404 });
   const ext = path.extname(file).toLowerCase();

@@ -43,6 +43,10 @@ export async function removePictureAction(prev: ActionState, fd: FormData): Prom
   return h.removePictureAction(prev, fd);
 }
 
+export async function makePicturesAction(prev: ActionState, fd: FormData): Promise<ActionState> {
+  return h.makePicturesAction(prev, fd);
+}
+
 export async function makeVideoAction(prev: ActionState, fd: FormData): Promise<ActionState> {
   return h.makeVideoAction(prev, fd);
 }

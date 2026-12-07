@@ -287,7 +287,8 @@ export async function questionPicturePrompts(topic: string, questions: { questio
  */
 export async function askClaude(
   system: string,
-  user: string,
+  /** The request: text, or content blocks (e.g. pictures for Claude to look at, then the text) */
+  user: string | Anthropic.Beta.BetaContentBlockParam[],
   schema: Record<string, unknown>,
   maxTokens: number,
   noKey = "Add your Claude API key first (below the Make facts button).",

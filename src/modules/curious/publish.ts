@@ -6,7 +6,7 @@ import { uploadVideoFile, youtubeConnection, type UploadState } from "@/modules/
 import type { Draft } from "./facts-csv";
 import { renderDir, thumbFile, videoFile } from "./making";
 import { istDay, nextSlot } from "./slots";
-import { getDraft, getItem, getSettings, itemDir, listItems, logEvent, readJson, updateItem, writeJson } from "./store";
+import { getDraft, getItem, getSettings, itemDir, listItems, logEvent, pictureCredits, readJson, updateItem, writeJson } from "./store";
 
 // Uploading an approved video to the channel (Curious Facts' own YouTube connection, which may be the
 // same channel as Edu videos). The privacy and an optional publish time are chosen on the review page.
@@ -50,6 +50,14 @@ export function publishMeta(id: string): PublishMeta | null {
       const tagLine = lines.length && /^\s*#/.test(lines.at(-1)!) ? lines.pop()! : null;
       description = [...lines, "", "Chapters:", ...ch, ...(tagLine ? ["", tagLine] : [])].join("\n");
     }
+  }
+  // Free-licence photos (found by Claude on Wikimedia Commons) must be credited: above the hashtags
+  const credits = pictureCredits(id, d.facts.length);
+  if (credits.length) {
+    const lines = description.split("\n");
+    const tags: string[] = [];
+    while (lines.length && /^\s*#/.test(lines.at(-1)!)) tags.unshift(lines.pop()!);
+    description = [...lines, "", "Photo credits:", ...credits, ...(tags.length ? ["", ...tags] : [])].join("\n");
   }
   return { title: title.slice(0, 100), description: description.slice(0, 5000), tags: d.youtubeTags.slice(0, 20) };
 }

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActionForm, FormMessage, SubmitButton } from "@/components/form";
 import { Badge } from "@/components/ui";
+import { canvaConnection } from "@/modules/chaos/canva";
+import { canvaToday } from "@/modules/chaos/usage";
 import { youtubeConnection } from "@/modules/chaos/youtube";
 import {
   backToFactsAction,
@@ -10,6 +12,7 @@ import {
   redesignThumbAction,
   rejectAction,
   deleteAction,
+  makePicturesAction,
   removePictureAction,
   replaceCsvAction,
   replaceFactAction,
@@ -23,7 +26,8 @@ import {
 import { checkDraft, estimateSeconds, FORMATS, type Draft } from "@/modules/curious/facts-csv";
 import { checkMaking, getProgress, missingPictures, renderDir, videoFile } from "@/modules/curious/making";
 import { checkUpload, getUpload, istLabel, nextDailySlot, publishMeta } from "@/modules/curious/publish";
-import { getDraft, getItem, getSettings, ownThumbFile, pictureFile, STATUS_LABEL, type Item } from "@/modules/curious/store";
+import { PIC_SOURCE_LABEL, pictureJob, slotName } from "@/modules/curious/pictures";
+import { getDraft, getItem, getSettings, ownThumbFile, picture2File, pictureCredit, pictureFile, STATUS_LABEL, videoBgFile, type Item } from "@/modules/curious/store";
 import { voiceLabel } from "@/modules/curious/voices";
 import { ActButton, AutoRefresh, CopyButton, FactsEditor, PictureUpload } from "../../parts";
 import { TONE } from "../../tone";
@@ -62,6 +66,33 @@ const draftKey = (d: Draft) => {
   return String(h);
 };
 
+type CanvaState = { connected: boolean; left: number };
+const leftText = (n: number) => (Number.isFinite(n) ? `${n} left today` : "no daily limit");
+
+/** "Make with Canva" / "Find a photo" for one picture slot (hidden while pictures are being made). */
+function MakeButtons({ id, slot, canva, photo = true, busy }: { id: string; slot: string; canva: CanvaState; photo?: boolean; busy: boolean }) {
+  if (busy) return null;
+  return (
+    <>
+      {canva.connected && (
+        <ActButton
+          action={makePicturesAction}
+          fields={{ id, slots: slot, source: "canva" }}
+          className="w-full"
+          confirm={`Make this picture with Canva from its prompt? It uses 1 Canva AI action (${leftText(canva.left)}).`}
+        >
+          Canva
+        </ActButton>
+      )}
+      {photo && (
+        <ActButton action={makePicturesAction} fields={{ id, slots: slot, source: "claude" }} className="w-full" confirm="Let Claude find a real free-licence photo for this picture (Wikimedia Commons)?">
+          Find photo
+        </ActButton>
+      )}
+    </>
+  );
+}
+
 export default async function CuriousVideoPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   checkMaking();
@@ -82,13 +113,24 @@ export default async function CuriousVideoPage({ params }: { params: Promise<{ i
   const upload = getUpload(id);
   const meta = publishMeta(id);
   const yt = youtubeConnection("curious");
+  const hooked = s.style === "hooked";
+  const videoBg = videoBgFile(id);
+  const canva: CanvaState = { connected: canvaConnection().connected, left: canvaToday().left };
+  const picJob = pictureJob(id);
+  const picsBusy = !!picJob && !picJob.finishedAt;
+  // A finished job's result stays on the page for a few hours
+  const picJobShown = picJob && (picsBusy || Date.now() - Date.parse(picJob.finishedAt!) < 6 * 3600_000) ? picJob : null;
   const allPrompts = d
-    ? [...d.facts.map((f, i) => `Fact ${i + 1}: ${f.imageTitle}\n${f.imagePrompt}`), ...(d.thumbPrompt ? [`Thumbnail: ${d.thumbTitle}\n${d.thumbPrompt}`] : [])].join("\n\n")
+    ? [
+        ...d.facts.flatMap((f, i) => [`Fact ${i + 1}: ${f.imageTitle}\n${f.imagePrompt}`, ...(f.image2Prompt ? [`Fact ${i + 1}, second picture: ${f.image2Title}\n${f.image2Prompt}`] : [])]),
+        ...(d.bgPrompt ? [`Background: ${d.bgTitle}\n${d.bgPrompt}`] : []),
+        ...(d.thumbPrompt ? [`Thumbnail: ${d.thumbTitle}\n${d.thumbPrompt}`] : []),
+      ].join("\n\n")
     : "";
 
   return (
     <>
-      <AutoRefresh when={running} every={r.status === "writing" ? 4 : 5} />
+      <AutoRefresh when={running || picsBusy} every={r.status === "writing" ? 4 : picsBusy && !running ? 10 : 5} />
       <div className="mb-2 text-sm">
         <Link href="/curious" className="text-accent hover:underline">
           ← All videos
@@ -101,8 +143,9 @@ export default async function CuriousVideoPage({ params }: { params: Promise<{ i
         <Badge tone={TONE[r.status]}>{STATUS_LABEL[r.status]}</Badge>
       </div>
       <p className="mb-3 text-sm text-muted">
-        {FORMATS[r.format].label} · {d?.facts.length ?? r.count} fact{(d?.facts.length ?? r.count) > 1 ? "s" : ""}
-        {d ? ` · about ${secs(estimateSeconds(d))}` : ""} · voice {voiceLabel(r.voice)}
+        {FORMATS[r.format].label} · {d?.facts.length ?? r.count} {(r.category ?? "Science").toLowerCase()} fact{(d?.facts.length ?? r.count) > 1 ? "s" : ""}
+        {d ? ` · about ${secs(estimateSeconds(d, s.style))}` : ""} · {hooked ? (d?.play === "factfake" ? "hooked style, Fact or Fake" : d?.play === "facts" ? "hooked style, just facts" : "hooked style") : "classic style"} · voice {voiceLabel(r.voice)}
+        {hooked && r.voice2 ? ` asks, ${voiceLabel(r.voice2)} answers` : ""}
         {r.topic ? ` · topic: ${r.topic}` : ""}
         {r.fromCsv ? ` · from ${r.fromCsv}` : ""}
       </p>
@@ -190,7 +233,7 @@ export default async function CuriousVideoPage({ params }: { params: Promise<{ i
                   <FormMessage />
                 </ActionForm>
               </div>
-              <FactsEditor key={draftKey(d)} id={id} draft={d} action={saveFactsAction} canApprove={r.status === "facts"} maxFacts={FORMATS[r.format].max} />
+              <FactsEditor key={draftKey(d)} id={id} draft={d} action={saveFactsAction} canApprove={r.status === "facts"} maxFacts={FORMATS[r.format].max} hooked={hooked} />
             </>
           ) : (
             <details className="card">
@@ -225,13 +268,56 @@ export default async function CuriousVideoPage({ params }: { params: Promise<{ i
             <Badge tone={missing.length ? "warn" : "ok"}>
               {d.facts.length - missing.length}/{d.facts.length} uploaded
             </Badge>
-            <span className="ml-auto">
+            <span className="ml-auto flex flex-wrap items-start gap-2">
+              {missing.length > 0 && !picsBusy && canva.connected && (
+                <ActButton
+                  action={makePicturesAction}
+                  fields={{ id, slots: "missing", source: "canva" }}
+                  confirm={`Make the ${missing.length} missing picture${missing.length > 1 ? "s" : ""} with Canva? ${missing.length} Canva AI action${missing.length > 1 ? "s" : ""} (${leftText(canva.left)}). Canva allows about one every 5 minutes, so this takes about ${missing.length * 5} minutes.`}
+                >
+                  Missing ones with Canva
+                </ActButton>
+              )}
+              {missing.length > 0 && !picsBusy && (
+                <ActButton
+                  action={makePicturesAction}
+                  fields={{ id, slots: "missing", source: "claude" }}
+                  confirm={`Let Claude find real free-licence photos for the ${missing.length} missing picture${missing.length > 1 ? "s" : ""} (Wikimedia Commons)?`}
+                >
+                  Missing ones: find photos
+                </ActButton>
+              )}
               <CopyButton text={allPrompts} label="Copy all prompts" />
             </span>
           </div>
           <p className="mb-3 text-sm text-muted">
-            Make each picture from its prompt (square, at least 1024 × 1024, no text in it) and upload it here as JPG, PNG or WebP, or copy it and press Paste. Each picture is shown with the fact and, blurred, behind it.
+            Three ways to get each picture: <b>upload</b> one you made from its prompt (square, at least 1024 × 1024, no text; JPG, PNG or WebP, or copy it and press Paste), let <b>Canva</b> draw it from the prompt
+            {canva.connected ? ` (1 Canva AI action each, ${leftText(canva.left)})` : " (connect Canva in Chaos Creators first)"}, or <b>Find photo</b>: Claude can&apos;t draw pictures, so it finds a real free-licence photo on Wikimedia Commons and picks the best one (the credit goes into the YouTube description). Each picture is shown with the fact and, blurred, behind it. A second picture (optional) appears as a second sticker next to the first.
           </p>
+          {picJobShown && (
+            <div className={`card mb-3 text-sm ${picJobShown.failed.length && !picsBusy ? "border-warn" : ""}`}>
+              {picsBusy ? (
+                <>
+                  <b>Making pictures with {PIC_SOURCE_LABEL[picJobShown.source]}:</b> {picJobShown.done.length} of {picJobShown.slots.length} done
+                  {picJobShown.current ? `, now ${slotName(picJobShown.current)}` : ""}
+                  {picJobShown.note ? `. ${picJobShown.note}.` : "."} This page updates by itself.
+                </>
+              ) : (
+                <>
+                  <b>{PIC_SOURCE_LABEL[picJobShown.source]}:</b> {picJobShown.done.length} of {picJobShown.slots.length} picture{picJobShown.slots.length > 1 ? "s" : ""} made.
+                </>
+              )}
+              {picJobShown.failed.length > 0 && (
+                <ul className="mt-1 list-disc pl-5 text-xs text-warn">
+                  {picJobShown.failed.map((f) => (
+                    <li key={f.slot}>
+                      {slotName(f.slot)}: {f.error}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
           <div className="grid gap-3 md:grid-cols-2">
             {d.facts.map((f, i) => {
               const pic = pictureFile(id, i + 1);
@@ -245,11 +331,13 @@ export default async function CuriousVideoPage({ params }: { params: Promise<{ i
                       <div className="flex aspect-square w-32 items-center justify-center rounded-lg border border-dashed border-line text-xs text-muted">No picture</div>
                     )}
                     <PictureUpload action={uploadPictureAction} id={id} n={String(i + 1)} has={!!pic} />
+                    <MakeButtons id={id} slot={String(i + 1)} canva={canva} busy={picsBusy} />
                     {pic && (
                       <ActButton action={removePictureAction} fields={{ id, n: String(i + 1) }} className="w-full" confirm="Remove this picture?">
                         Remove
                       </ActButton>
                     )}
+                    {pic && pictureCredit(id, i + 1) && <p className="text-[11px] leading-tight text-muted">{pictureCredit(id, i + 1)}</p>}
                   </div>
                   <div className="min-w-0 flex-1 space-y-1 text-sm">
                     <div className="text-xs font-bold text-[#0f2142] dark:text-[#e3b341]">FACT {i + 1}</div>
@@ -262,10 +350,74 @@ export default async function CuriousVideoPage({ params }: { params: Promise<{ i
                     <div className="pt-1 text-xs text-muted">Prompt</div>
                     <p className="whitespace-pre-wrap rounded bg-line/30 p-2 text-xs">{f.imagePrompt || "No prompt: write one in the facts."}</p>
                     {f.imagePrompt && <CopyButton text={f.imagePrompt} label="Copy prompt" />}
+                    {(() => {
+                      const pic2 = picture2File(id, i + 1);
+                      return (
+                        <details className="mt-2 rounded border border-dashed border-line p-2" open={!!(f.image2Prompt || pic2)}>
+                          <summary className="cursor-pointer text-xs text-muted">Second picture (optional: shown as a second sticker){pic2 ? " ✓" : ""}</summary>
+                          <div className="mt-2 flex gap-3">
+                            <div className="w-24 shrink-0 space-y-2">
+                              {pic2 ? (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img src={file("pic", `&n=${i + 1}b&t=${mtime(pic2)}`)} alt={f.image2Title || "Second picture"} className="aspect-square w-24 rounded-lg object-cover" />
+                              ) : (
+                                <div className="flex aspect-square w-24 items-center justify-center rounded-lg border border-dashed border-line text-xs text-muted">None</div>
+                              )}
+                              <PictureUpload action={uploadPictureAction} id={id} n={`${i + 1}b`} has={!!pic2} />
+                              {(f.image2Prompt || f.image2Title) && <MakeButtons id={id} slot={`${i + 1}b`} canva={canva} busy={picsBusy} />}
+                              {pic2 && pictureCredit(id, `${i + 1}b`) && <p className="text-[11px] leading-tight text-muted">{pictureCredit(id, `${i + 1}b`)}</p>}
+                              {pic2 && (
+                                <ActButton action={removePictureAction} fields={{ id, n: `${i + 1}b` }} className="w-full">
+                                  Remove
+                                </ActButton>
+                              )}
+                            </div>
+                            <div className="min-w-0 flex-1 space-y-1">
+                              {f.image2Prompt ? (
+                                <>
+                                  <div className="font-semibold">{f.image2Title || "—"}</div>
+                                  <p className="whitespace-pre-wrap rounded bg-line/30 p-2 text-xs">{f.image2Prompt}</p>
+                                  <CopyButton text={f.image2Prompt} label="Copy prompt" />
+                                </>
+                              ) : (
+                                <p className="text-xs text-muted">Claude didn&apos;t suggest one for this fact. Any picture that fits works.</p>
+                              )}
+                            </div>
+                          </div>
+                        </details>
+                      );
+                    })()}
                   </div>
                 </div>
               );
             })}
+            <div className="card flex gap-3 border-dashed">
+              <div className="w-32 shrink-0 space-y-2">
+                {videoBg ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={file("bg", `&t=${mtime(videoBg)}`)} alt="Background" className="w-32 rounded-lg object-cover" />
+                ) : (
+                  <div className="flex aspect-square w-32 items-center justify-center rounded-lg border border-dashed border-line p-2 text-center text-xs text-muted">No background (Settings&apos; look is used)</div>
+                )}
+                <PictureUpload action={uploadPictureAction} id={id} n="bg" has={!!videoBg} />
+                {d.bgPrompt && <MakeButtons id={id} slot="bg" canva={canva} photo={false} busy={picsBusy} />}
+                {videoBg && (
+                  <ActButton action={removePictureAction} fields={{ id, n: "bg" }} className="w-full">
+                    Remove
+                  </ActButton>
+                )}
+              </div>
+              <div className="min-w-0 flex-1 space-y-1 text-sm">
+                <div className="text-xs font-bold text-[#0f2142] dark:text-[#e3b341]">BACKGROUND (optional, behind the hook and the ending)</div>
+                <p className="text-xs text-muted">{r.format === "short" ? "Portrait, 1080 × 1920" : "Landscape, 1920 × 1080"}, no text. Each fact still shows its own picture, blurred, behind it.</p>
+                <div className="flex items-start gap-2">
+                  <span className="flex-1 font-semibold">{d.bgTitle || "—"}</span>
+                  {d.bgTitle && <CopyButton text={d.bgTitle} />}
+                </div>
+                <p className="whitespace-pre-wrap rounded bg-line/30 p-2 text-xs">{d.bgPrompt || "No prompt."}</p>
+                {d.bgPrompt && <CopyButton text={d.bgPrompt} label="Copy prompt" />}
+              </div>
+            </div>
             <div className="card flex gap-3 border-dashed">
               <div className="w-32 shrink-0 space-y-2">
                 {ownThumb ? (

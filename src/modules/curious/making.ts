@@ -4,8 +4,27 @@ import fs from "node:fs";
 import path from "node:path";
 import { UserError } from "@/core/action";
 import { CHAOS_HOME, PYTHON, engineReady } from "@/modules/chaos/jobs";
-import { engineTexts, FORMATS, type Draft } from "./facts-csv";
-import { BACKGROUNDS_DIR, CURIOUS_ASSETS, CURIOUS_HOME, channelName, getDraft, getItem, getSettings, itemDir, listItems, logEvent, logoFile, ownThumbFile, pictureFile, readJson, updateItem, type Item } from "./store";
+import { DEFAULT_CATEGORY, engineTexts, FORMATS, hookTexts, type Draft } from "./facts-csv";
+import {
+  BACKGROUNDS_DIR,
+  CURIOUS_ASSETS,
+  CURIOUS_HOME,
+  channelName,
+  getDraft,
+  getItem,
+  getSettings,
+  itemDir,
+  listItems,
+  logEvent,
+  logoFile,
+  ownThumbFile,
+  picture2File,
+  pictureFile,
+  readJson,
+  updateItem,
+  videoBgFile,
+  type Item,
+} from "./store";
 
 // Making a video: the Chaos studio's facts engine (facts_video.py) through a small wrapper
 // ("src/Curious facts/engine/curious_video.py") that points it at this video's pictures and the
@@ -53,15 +72,27 @@ export function startMaking(item: Item) {
   const dir = renderDir(item.id);
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
-  // facts.csv as facts_video.load_facts() reads it; pictures by file name from images_dir
-  const lines = ["headline,detail,narration,seconds,image"];
+  // facts.csv as facts_video.load_facts() reads it (it ignores the extra columns, which curious_hook.py
+  // reads); pictures by file name from images_dir
+  const factfake = d.play === "factfake";
+  // "Just facts": no question, so each fact comes up straight away (curious_hook.py)
+  const asked = d.play !== "facts";
+  const lines = ["headline,detail,narration,seconds,image,image2,question,verdict,tease,comment"];
   d.facts.forEach((f, i) => {
     const pic = pictureFile(item.id, i + 1);
-    lines.push([screen(f.headline), screen(f.detail), f.narration, "", pic ? path.basename(pic) : ""].map(csvCell).join(","));
+    const pic2 = picture2File(item.id, i + 1);
+    lines.push(
+      [screen(f.headline), screen(f.detail), f.narration, "", pic ? path.basename(pic) : "", pic2 ? path.basename(pic2) : "", asked ? screen(f.question) : "", factfake ? f.verdict : "", screen(f.tease), screen(f.comment)]
+        .map(csvCell)
+        .join(","),
+    );
   });
   fs.writeFileSync(path.join(dir, "facts.csv"), lines.join("\n") + "\n", "utf8");
   const s = getSettings();
-  const texts = engineTexts(d, d.facts.length);
+  const category = item.category || DEFAULT_CATEGORY;
+  const texts = engineTexts(d, d.facts.length, category);
+  const hooked = s.style === "hooked";
+  const hook = hookTexts(d, category);
   const settings: Record<string, unknown> = {
     ...texts,
     quiz_badge: screen(texts.quiz_badge),
@@ -71,7 +102,13 @@ export function startMaking(item: Item) {
     voice_pack: "off",
     templates: s.look,
     seed: item.id,
+    ...(hooked
+      ? { ...hook, hook_text: screen(hook.hook_text), hook_sub: screen(hook.hook_sub), end_text: screen(hook.end_text), end_question: screen(hook.end_question), voice2: item.voice2 || "" }
+      : {}),
   };
+  // The video's own background (uploaded with it): behind the hook and the ending instead of the look's
+  const bg = videoBgFile(item.id);
+  if (bg) settings.video_background = bg;
   settings.logo = path.join(dir, "logo-round.png");
   settings.logo_small = settings.logo;
   const spec = {
