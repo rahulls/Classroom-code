@@ -25,6 +25,9 @@ export default async function ChaosLayout({ children }: { children: React.ReactN
             <Link href="/chaos/dashboard" className="rounded px-3 py-1.5 hover:bg-white/10">
               Dashboard
             </Link>
+            <Link href="/chaos/games" className="rounded px-3 py-1.5 hover:bg-white/10">
+              Games
+            </Link>
             <Link href="/chaos/youtube" className="rounded px-3 py-1.5 hover:bg-white/10">
               YouTube
             </Link>

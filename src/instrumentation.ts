@@ -25,6 +25,12 @@ export async function register() {
         const { startFlagSeries } = await import("@/modules/chaos/flags-series");
         startFlagSeries();
       }
+      // The game videos queue (Make the Target, Speed Maths, ...): one video every 2 hours, round robin over the
+      // games with an approved series; each game uploads one every 36 hours (GAMES_QUEUE=off stops it)
+      if (process.env.GAMES_QUEUE !== "off") {
+        const { startGamesQueue } = await import("@/modules/chaos/games-series");
+        startGamesQueue();
+      }
     }
     if (process.env.NODE_ENV === "production" && process.env.EDU_SCHEDULER !== "off") {
       const { startEduScheduler } = await import("@/modules/edu/scheduler");

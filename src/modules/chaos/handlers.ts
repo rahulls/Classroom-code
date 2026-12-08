@@ -28,6 +28,8 @@ import { GENERATE_FACT_COUNTS, parseFactsCsv } from "./facts";
 import { FLAG_LEVELS, FLAG_LIMITS, roundProblems, type FlagLevel, type FlagOptions, type FlagRound } from "./flags";
 import { addFlagsLog } from "./flags-log";
 import { approveLevels, reviewItem, retryItem, setSeriesFlags, startSeries } from "./flags-series";
+import { approveGameSeries, approveGameVideo, retryGameItem, setGamePublishTime, setGamesPaused, setGamesSettings } from "./games-series";
+import { GAME_ORDER } from "./games-plan";
 import {
   CARD_KEY_RE,
   MAX_RECORDING_BYTES,
@@ -69,6 +71,7 @@ import {
   type JobSettings,
 } from "./jobs";
 import { disconnect, pushThumbnail, saveClient, startUpload } from "./youtube";
+import { downloadCommons, photoFromForm } from "@/modules/media/wikimedia";
 
 // Chaos Creators (quiz videos). Owner only: it has nothing to do with the classroom.
 const PERMISSION = "settings.manage" as const;
@@ -493,12 +496,26 @@ export const uploadYourPictureAction = defineAction({
       .instanceof(File, { message: "Choose a picture" })
       .refine((f) => f.size > 0, "Choose a picture")
       .refine((f) => f.size <= MAX_PICTURE_BYTES, "The picture must be under 10 MB")
-      .refine((f) => /\.(jpe?g|png|webp)$/i.test(f.name), "Use a .jpg, .png or .webp picture"),
+      .refine((f) => /\.(jpe?g|png|webp)$/i.test(f.name), "Use a .jpg, .png or .webp picture")
+      .optional(),
+    // or a Wikimedia Commons photo picked in the search (8 Dec 2026)
+    url: z.string().url().optional(),
+    title: z.string().trim().max(300).optional(),
+    artist: z.string().trim().max(300).optional(),
+    license: z.string().trim().max(80).optional(),
   }),
-  run: async ({ id, name, file }) => {
+  run: async ({ id, name, file, url, title, artist, license }) => {
     const job = getJob(id);
     if (!job || !["canva", "pictures"].includes(job.status.stage)) return { ok: false, error: "The video is already being made, so its pictures can't change now." };
-    const open = saveYourPicture(id, name, Buffer.from(await file.arrayBuffer()));
+    let data: Buffer;
+    let credit: string | null = null;
+    if (url) {
+      const photo = photoFromForm({ url, title: title || "Photo", artist, license: license ?? "" });
+      data = (await downloadCommons(photo.url)).data;
+      credit = photo.credit;
+    } else if (file) data = Buffer.from(await file.arrayBuffer());
+    else return { ok: false, error: "Choose a picture." };
+    const open = saveYourPicture(id, name, data, credit);
     // The last one in while the video waits: make it straight away
     if (!open && job.status.stage === "pictures") releasePictures(id);
     revalidatePath(`/chaos/videos/${id}`);
@@ -640,13 +657,22 @@ export const topicPhotoAction = defineAction({
     existing: z.string().regex(IMAGE_NAME_RE).optional(),
     credit: z.string().trim().max(400, "Keep the credit under 400 characters").optional(),
     remove: z.string().optional(),
+    // a Wikimedia Commons photo picked in the search (step 1, 8 Dec 2026)
+    url: z.string().url().optional(),
+    title: z.string().trim().max(300).optional(),
+    artist: z.string().trim().max(300).optional(),
+    license: z.string().trim().max(80).optional(),
   }),
   run: async (input) => {
     const job = getJob(input.id);
     if (!job || job.status.stage !== "done") return { ok: false, error: "The video isn't ready yet." };
     let name: string | null = null;
     if (!input.remove) {
-      if (input.file) name = saveImage(input.file.name, Buffer.from(await input.file.arrayBuffer()), input.credit);
+      if (input.url) {
+        const { url, credit } = photoFromForm({ url: input.url, title: input.title || "Photo", artist: input.artist, license: input.license ?? "" });
+        const { data, ext } = await downloadCommons(url);
+        name = saveImage(`${input.title || "wikimedia_photo"}${ext}`, data, credit);
+      } else if (input.file) name = saveImage(input.file.name, Buffer.from(await input.file.arrayBuffer()), input.credit);
       else if (input.existing && listImages().some((i) => i.name === input.existing)) {
         name = input.existing;
         if (input.credit) setImageCredit(name, input.credit);
@@ -819,4 +845,79 @@ export const retrySeriesVideoAction = defineAction({
   permission: PERMISSION,
   schema: z.object({ level: z.coerce.number().int().min(1).max(99), format: seriesFormat }),
   run: async ({ level, format }) => seriesTry(() => retryItem(level, format), "It will be tried again."),
+});
+
+// ------------------------------ the game videos queue (games-series.ts) ------------------------------
+const gamesDone = (message: string) => {
+  revalidatePath("/chaos/games");
+  return { ok: true as const, message };
+};
+const gamesTry = (fn: () => void, message: string) => {
+  try {
+    fn();
+  } catch (e) {
+    return { ok: false as const, error: e instanceof Error ? e.message : String(e) };
+  }
+  return gamesDone(message);
+};
+
+export const approveGameSeriesAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({ game: z.enum(GAME_ORDER) }),
+  run: async ({ game }, { user }) => {
+    const r = gamesTry(() => approveGameSeries(game), "Approved: its videos are in the queue.");
+    if (r.ok) await audit({ action: "chaos.games.approve", actor: user, entity: "chaos_games", entityId: game, after: {} });
+    return r;
+  },
+});
+
+export const gamesPauseAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({ on: z.enum(["1", "0"]) }),
+  run: async ({ on }, { user }) => {
+    const r = gamesTry(() => setGamesPaused(on === "1"), on === "1" ? "Queue paused." : "Queue running.");
+    if (r.ok) await audit({ action: "chaos.games.pause", actor: user, entity: "chaos_games", entityId: "queue", after: { paused: on === "1" } });
+    return r;
+  },
+});
+
+export const retryGameVideoAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({ game: z.enum(GAME_ORDER), video: z.coerce.number().int().min(1).max(999) }),
+  run: async ({ game, video }) => gamesTry(() => retryGameItem(game, video), "It will be tried again."),
+});
+
+export const gamesSettingsAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({
+    makeEveryHours: z.coerce.number().min(1).max(48),
+    publishGapHours: z.coerce.number().min(2).max(168),
+    firstPublishHour: z.coerce.number().int().min(0).max(23),
+  }),
+  run: async (v, { user }) => {
+    const r = gamesTry(() => setGamesSettings(v), "Plan updated.");
+    if (r.ok) await audit({ action: "chaos.games.settings", actor: user, entity: "chaos_games", entityId: "queue", after: v });
+    return r;
+  },
+});
+
+/** A video's publish time set by hand (India time, from a datetime-local box); empty = back to the plan. */
+export const gamePublishTimeAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({ game: z.enum(GAME_ORDER), video: z.coerce.number().int().min(1).max(999), at: z.string().max(20).optional() }),
+  run: async ({ game, video, at }) => {
+    const t = at ? Date.parse(at.length === 16 ? at + ":00+05:30" : at) : null;
+    if (at && (t == null || Number.isNaN(t))) return { ok: false as const, error: "That date and time isn't valid." };
+    return gamesTry(() => setGamePublishTime(game, video, t), t ? "Time saved." : "Back to the plan.");
+  },
+});
+
+export const approveGameVideoAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({ game: z.enum(GAME_ORDER), video: z.coerce.number().int().min(1).max(999) }),
+  run: async ({ game, video }, { user }) => {
+    const r = gamesTry(() => approveGameVideo(game, video), "Approved: it is in the plan.");
+    if (r.ok) await audit({ action: "chaos.games.approve_video", actor: user, entity: "chaos_games", entityId: `${game}#${video}`, after: {} });
+    return r;
+  },
 });

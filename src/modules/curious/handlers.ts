@@ -6,6 +6,7 @@ import { UserError, defineAction } from "@/core/action";
 import { audit } from "@/core/audit";
 import { MAX_CSV_BYTES, parseTags, YT_DESCRIPTION_MAX, YT_TITLE_MAX } from "@/modules/chaos/csv";
 import { disconnect } from "@/modules/chaos/youtube";
+import { downloadCommons, photoFromForm } from "@/modules/media/wikimedia";
 import { VOICES } from "./voices";
 import { checkDraft, DEFAULT_CATEGORY, FORMATS, isCategory, LIMITS, MAX_FACTS, parseCuriousCsv, verdictOf, type Draft, type Fact, type Play } from "./facts-csv";
 import { missingPictures, redesignThumbnail, startMaking, stopMaking, fitThumbnail } from "./making";
@@ -27,10 +28,12 @@ import {
   removeLogo,
   removePicture,
   reorderPictures,
+  saveCredit,
   saveDraft,
   saveLogo,
   savePicture,
   saveSettings,
+  setNoPicture,
   updateItem,
   type ItemStatus,
 } from "./store";
@@ -300,6 +303,41 @@ export const removePictureAction = defineAction({
     mustBe(id, ["writing", "facts", "pictures", "review", "failed"], "remove a picture");
     removePicture(id, n);
     return done("Removed.");
+  },
+});
+
+/** A Wikimedia Commons photo Rahul picked in the search (step 1 of every picture slot, 8 Dec 2026). */
+export const commonsPictureAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({
+    id,
+    n: z.string().regex(/^(\d{1,2}b?|bg)$/, "Bad picture slot"),
+    url: z.string().url(),
+    title: z.string().trim().min(1).max(300),
+    artist: z.string().trim().max(300).optional().default(""),
+    license: z.string().trim().min(1).max(80),
+  }),
+  run: async ({ id, n, ...photo }) => {
+    mustBe(id, ["writing", "facts", "pictures", "review", "failed"], "add a picture");
+    const label = slotLabel(id, n);
+    const { url, credit } = photoFromForm(photo);
+    const { data, ext } = await downloadCommons(url);
+    savePicture(id, n, `wikimedia${ext}`, data);
+    saveCredit(id, n, credit);
+    revalidatePath(`/curious/v/${id}`);
+    return done(`${label}: Wikimedia photo saved (its credit goes into the YouTube description).`);
+  },
+});
+
+/** "No picture": fact n is made without one on purpose (the last choice), or the choice is undone. */
+export const noPictureAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({ id, n: z.string().regex(/^\d{1,2}$/), on: bool }),
+  run: async ({ id, n, on }) => {
+    mustBe(id, ["facts", "pictures", "review", "failed"], "change a picture");
+    setNoPicture(id, Number(n), on);
+    revalidatePath(`/curious/v/${id}`);
+    return done(on ? `Fact ${n} has no picture: the video shows a "?" badge there.` : `Fact ${n} needs a picture again.`);
   },
 });
 

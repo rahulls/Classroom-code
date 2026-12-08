@@ -1,0 +1,865 @@
+{
+ "_note": "Guess the Country: one list for the series (Rahul approves it once). Clue 1 is the hardest and mostly unknown, clue 2 is medium and a bit technical, clue 3 is easy but not obvious. Each clue is at most about 12 words. 'tier': easy = well known, hard = less known; each video takes turns (easy, hard, easy, ...). 'photo' is what the Wikimedia photo shows. Facts checked 8 Dec 2026.",
+ "countries": [
+  {
+   "code": "fr",
+   "name": "FRANCE",
+   "tier": "easy",
+   "photo": "Eiffel Tower",
+   "clues": [
+    "It has more time zones than any other country.",
+    "Its motto is Liberty, Equality, Fraternity.",
+    "The Eiffel Tower stands in its capital."
+   ]
+  },
+  {
+   "code": "it",
+   "name": "ITALY",
+   "tier": "easy",
+   "photo": "Colosseum",
+   "clues": [
+    "Two tiny independent countries lie completely inside it.",
+    "Mount Etna, Europe's tallest active volcano, is here.",
+    "Pizza and the Leaning Tower of Pisa come from here."
+   ]
+  },
+  {
+   "code": "in",
+   "name": "INDIA",
+   "tier": "easy",
+   "photo": "Taj Mahal",
+   "clues": [
+    "Its people invented the game that became chess.",
+    "It has the longest written constitution in the world.",
+    "The Taj Mahal is here."
+   ]
+  },
+  {
+   "code": "cn",
+   "name": "CHINA",
+   "tier": "easy",
+   "photo": "Great Wall of China",
+   "clues": [
+    "It is very wide, but uses just one time zone.",
+    "Paper, printing and the compass were invented here.",
+    "Its Great Wall is thousands of kilometres long."
+   ]
+  },
+  {
+   "code": "au",
+   "name": "AUSTRALIA",
+   "tier": "easy",
+   "photo": "Sydney Opera House",
+   "clues": [
+    "It has more than 10,000 beaches.",
+    "It is the only country that covers a whole continent.",
+    "Kangaroos and koalas live here in the wild."
+   ]
+  },
+  {
+   "code": "mx",
+   "name": "MEXICO",
+   "tier": "easy",
+   "photo": "Chichen Itza",
+   "clues": [
+    "Corn was first grown here, thousands of years ago.",
+    "Its capital was built on top of a lake.",
+    "The Day of the Dead is celebrated here."
+   ]
+  },
+  {
+   "code": "de",
+   "name": "GERMANY",
+   "tier": "easy",
+   "photo": "Brandenburg Gate",
+   "clues": [
+    "Some of its motorways have no speed limit.",
+    "Gutenberg built his printing press here.",
+    "A wall divided its capital until 1989."
+   ]
+  },
+  {
+   "code": "es",
+   "name": "SPAIN",
+   "tier": "easy",
+   "photo": "Sagrada Família",
+   "clues": [
+    "Its national anthem has no official words.",
+    "It makes more olive oil than any other country.",
+    "Flamenco dancing and La Tomatina come from here."
+   ],
+   "search": "Sagrada Familia Nativity facade exterior Barcelona"
+  },
+  {
+   "code": "gb",
+   "name": "UNITED KINGDOM",
+   "tier": "easy",
+   "photo": "Big Ben",
+   "clues": [
+    "Its stamps are the only ones without a country name.",
+    "It is made of four countries under one crown.",
+    "Big Ben stands beside its parliament."
+   ],
+   "search": "Big Ben Westminster"
+  },
+  {
+   "code": "us",
+   "name": "UNITED STATES",
+   "tier": "easy",
+   "photo": "Statue of Liberty",
+   "clues": [
+    "Its flag has changed 27 times.",
+    "One of its 50 states is made only of islands.",
+    "The Statue of Liberty stands in one of its harbours."
+   ]
+  },
+  {
+   "code": "ru",
+   "name": "RUSSIA",
+   "tier": "easy",
+   "photo": "Saint Basil's Cathedral",
+   "clues": [
+    "It stretches across 11 time zones.",
+    "Lake Baikal, the world's deepest lake, is here.",
+    "It is the biggest country in the world."
+   ]
+  },
+  {
+   "code": "eg",
+   "name": "EGYPT",
+   "tier": "easy",
+   "photo": "Great Pyramid of Giza",
+   "clues": [
+    "Its ancient people made one of the first 365-day calendars.",
+    "About 95% of its people live near one river.",
+    "Cleopatra ruled here."
+   ]
+  },
+  {
+   "code": "br",
+   "name": "BRAZIL",
+   "tier": "easy",
+   "photo": "Christ the Redeemer",
+   "clues": [
+    "It borders every South American country except two.",
+    "Its name comes from a tree used to make red dye.",
+    "Most of the Amazon rainforest is here."
+   ]
+  },
+  {
+   "code": "jp",
+   "name": "JAPAN",
+   "tier": "easy",
+   "photo": "Mount Fuji",
+   "clues": [
+    "Its oldest company was founded in the year 578.",
+    "It sits where four tectonic plates meet.",
+    "Mount Fuji is its tallest peak."
+   ]
+  },
+  {
+   "code": "ca",
+   "name": "CANADA",
+   "tier": "easy",
+   "photo": "Moraine Lake",
+   "clues": [
+    "It has the longest coastline of any country.",
+    "It has more lakes than any other country.",
+    "It shares Niagara Falls with its southern neighbour."
+   ]
+  },
+  {
+   "code": "ar",
+   "name": "ARGENTINA",
+   "tier": "easy",
+   "photo": "Perito Moreno Glacier",
+   "clues": [
+    "Fingerprints first solved a crime here, in 1892.",
+    "Aconcagua, the highest mountain outside Asia, is here.",
+    "Lionel Messi was born here."
+   ]
+  },
+  {
+   "code": "gr",
+   "name": "GREECE",
+   "tier": "easy",
+   "photo": "Parthenon",
+   "clues": [
+    "About 80% of its land is mountains.",
+    "The ancient Olympic Games began here.",
+    "The Parthenon stands in its capital."
+   ]
+  },
+  {
+   "code": "ke",
+   "name": "KENYA",
+   "tier": "easy",
+   "photo": "Maasai Mara",
+   "clues": [
+    "It sits on the equator, yet has a glacier on its highest mountain.",
+    "Paying by mobile phone, with M-Pesa, took off here first.",
+    "Millions of wildebeest cross its Maasai Mara every year."
+   ],
+   "search": "Maasai Mara wildebeest"
+  },
+  {
+   "code": "za",
+   "name": "SOUTH AFRICA",
+   "tier": "easy",
+   "photo": "Table Mountain",
+   "clues": [
+    "It has three capital cities.",
+    "The first human heart transplant was done here, in 1967.",
+    "Nelson Mandela was its first Black president."
+   ]
+  },
+  {
+   "code": "th",
+   "name": "THAILAND",
+   "tier": "easy",
+   "photo": "Wat Arun",
+   "clues": [
+    "It is the only Southeast Asian country never ruled by Europeans.",
+    "Its capital's full name is one of the longest city names.",
+    "It used to be called Siam."
+   ]
+  },
+  {
+   "code": "pe",
+   "name": "PERU",
+   "tier": "easy",
+   "photo": "Machu Picchu",
+   "clues": [
+    "The potato was first grown here, thousands of years ago.",
+    "It shares Lake Titicaca with Bolivia.",
+    "Machu Picchu is here."
+   ]
+  },
+  {
+   "code": "nl",
+   "name": "NETHERLANDS",
+   "tier": "easy",
+   "photo": "Kinderdijk windmills",
+   "clues": [
+    "About a quarter of it lies below sea level.",
+    "It has more bicycles than people.",
+    "It is famous for tulips, windmills and clogs."
+   ]
+  },
+  {
+   "code": "ch",
+   "name": "SWITZERLAND",
+   "tier": "easy",
+   "photo": "Matterhorn",
+   "clues": [
+    "Its flag is one of only two square national flags.",
+    "Its people vote on national questions several times a year.",
+    "The Matterhorn and fine chocolate are famous here."
+   ]
+  },
+  {
+   "code": "no",
+   "name": "NORWAY",
+   "tier": "easy",
+   "photo": "Geirangerfjord",
+   "clues": [
+    "The Nobel Peace Prize is given out in its capital.",
+    "Most new cars sold here are fully electric.",
+    "Its coast is cut by deep fjords."
+   ]
+  },
+  {
+   "code": "se",
+   "name": "SWEDEN",
+   "tier": "easy",
+   "photo": "Gamla Stan, Stockholm",
+   "clues": [
+    "It has about 267,000 islands, more than any other country.",
+    "Most Nobel Prizes are handed out in its capital.",
+    "IKEA started here."
+   ]
+  },
+  {
+   "code": "nz",
+   "name": "NEW ZEALAND",
+   "tier": "easy",
+   "photo": "Milford Sound",
+   "clues": [
+    "It was the first country where women could vote, in 1893.",
+    "Its capital is the southernmost capital city in the world.",
+    "The Lord of the Rings films were made here."
+   ]
+  },
+  {
+   "code": "pt",
+   "name": "PORTUGAL",
+   "tier": "easy",
+   "photo": "Belém Tower, Lisbon",
+   "clues": [
+    "It has the oldest bookshop still open in the world.",
+    "It produces about half of the world's cork.",
+    "Cristiano Ronaldo was born here."
+   ]
+  },
+  {
+   "code": "ie",
+   "name": "IRELAND",
+   "tier": "easy",
+   "photo": "Cliffs of Moher",
+   "clues": [
+    "Its national symbol is a musical instrument: the harp.",
+    "No wild snakes live here.",
+    "Saint Patrick's Day is its national day."
+   ]
+  },
+  {
+   "code": "sa",
+   "name": "SAUDI ARABIA",
+   "tier": "easy",
+   "photo": "Hegra, AlUla",
+   "clues": [
+    "It has no permanent rivers at all.",
+    "It has some of the biggest oil reserves on Earth.",
+    "Mecca, Islam's holiest city, is here."
+   ],
+   "search": "Hegra Qasr al-Farid tomb"
+  },
+  {
+   "code": "id",
+   "name": "INDONESIA",
+   "tier": "easy",
+   "photo": "Borobudur",
+   "clues": [
+    "It is made of more than 17,000 islands.",
+    "Komodo dragons live in the wild only here.",
+    "Bali is one of its islands."
+   ]
+  },
+  {
+   "code": "kr",
+   "name": "SOUTH KOREA",
+   "tier": "easy",
+   "photo": "Gyeongbokgung Palace",
+   "clues": [
+    "A king invented its alphabet in the 1400s.",
+    "Samsung and Hyundai started here.",
+    "K-pop and BTS come from here."
+   ]
+  },
+  {
+   "code": "ng",
+   "name": "NIGERIA",
+   "tier": "easy",
+   "photo": "Zuma Rock",
+   "clues": [
+    "Its film industry, Nollywood, makes more films than Hollywood.",
+    "It has more people than any other African country.",
+    "Its biggest city is Lagos."
+   ]
+  },
+  {
+   "code": "cl",
+   "name": "CHILE",
+   "tier": "easy",
+   "photo": "Torres del Paine",
+   "clues": [
+    "It is about 4,300 km long, but only about 180 km wide.",
+    "It mines more copper than any other country.",
+    "Easter Island's giant stone heads belong to it."
+   ]
+  },
+  {
+   "code": "cu",
+   "name": "CUBA",
+   "tier": "easy",
+   "photo": "Old Havana",
+   "clues": [
+    "Its national bird wears the colours of its flag.",
+    "It is the biggest island in the Caribbean.",
+    "Its streets are famous for colourful 1950s American cars."
+   ],
+   "search": "Havana classic car street"
+  },
+  {
+   "code": "ma",
+   "name": "MOROCCO",
+   "tier": "easy",
+   "photo": "Chefchaouen",
+   "clues": [
+    "The world's oldest university still running is in its city of Fez.",
+    "It is only 14 km from Europe, across a strait.",
+    "Its blue town Chefchaouen and Marrakesh are famous."
+   ]
+  },
+  {
+   "code": "vn",
+   "name": "VIETNAM",
+   "tier": "easy",
+   "photo": "Ha Long Bay",
+   "clues": [
+    "It grows the second most coffee in the world.",
+    "Its long S-shaped land runs along the South China Sea.",
+    "Ha Long Bay is here."
+   ]
+  },
+  {
+   "code": "pk",
+   "name": "PAKISTAN",
+   "tier": "easy",
+   "photo": "Badshahi Mosque",
+   "clues": [
+    "It was the first Muslim country with a woman prime minister.",
+    "K2, the world's second highest mountain, is here.",
+    "Its biggest city is Karachi."
+   ]
+  },
+  {
+   "code": "np",
+   "name": "NEPAL",
+   "tier": "easy",
+   "photo": "Boudhanath",
+   "clues": [
+    "It has eight of the world's ten highest mountains.",
+    "Its flag is the only one that isn't a rectangle.",
+    "Mount Everest stands on its border."
+   ],
+   "search": "Boudhanath stupa"
+  },
+  {
+   "code": "lk",
+   "name": "SRI LANKA",
+   "tier": "easy",
+   "photo": "Sigiriya",
+   "clues": [
+    "It had the world's first woman prime minister, in 1960.",
+    "It is one of the world's biggest tea exporters.",
+    "It is the teardrop-shaped island south of India."
+   ],
+   "search": "Sigiriya rock"
+  },
+  {
+   "code": "bd",
+   "name": "BANGLADESH",
+   "tier": "easy",
+   "photo": "National Parliament, Dhaka",
+   "clues": [
+    "Most of the biggest mangrove forest, the Sundarbans, is here.",
+    "It became an independent country in 1971.",
+    "The Royal Bengal tiger is its national animal."
+   ],
+   "search": "Jatiya Sangsad Bhaban",
+   "must": "Sangsad|Parliament"
+  },
+  {
+   "code": "mn",
+   "name": "MONGOLIA",
+   "tier": "hard",
+   "photo": "Genghis Khan Equestrian Statue",
+   "clues": [
+    "It is the most thinly populated country in the world.",
+    "Its capital is the coldest capital city on Earth.",
+    "Genghis Khan was born here."
+   ]
+  },
+  {
+   "code": "is",
+   "name": "ICELAND",
+   "tier": "hard",
+   "photo": "Skógafoss",
+   "clues": [
+    "Its parliament first met in the year 930.",
+    "Almost all its electricity comes from volcanic heat and rivers.",
+    "Its volcano stopped flights across Europe in 2010."
+   ]
+  },
+  {
+   "code": "bt",
+   "name": "BHUTAN",
+   "tier": "hard",
+   "photo": "Tiger's Nest monastery",
+   "clues": [
+    "It soaks up more carbon dioxide than it gives out.",
+    "It measures its success by Gross National Happiness.",
+    "This Himalayan kingdom has a dragon on its flag."
+   ],
+   "search": "Paro Taktsang"
+  },
+  {
+   "code": "mg",
+   "name": "MADAGASCAR",
+   "tier": "hard",
+   "photo": "Avenue of the Baobabs",
+   "clues": [
+    "About 90% of its wild animals and plants live nowhere else.",
+    "It is the fourth biggest island in the world.",
+    "Lemurs live in the wild only here."
+   ]
+  },
+  {
+   "code": "fi",
+   "name": "FINLAND",
+   "tier": "hard",
+   "photo": "Helsinki Cathedral",
+   "clues": [
+    "It has about three million saunas.",
+    "It has been named the world's happiest country eight years running.",
+    "Santa Claus Village is in its Lapland."
+   ]
+  },
+  {
+   "code": "dk",
+   "name": "DENMARK",
+   "tier": "hard",
+   "photo": "Nyhavn, Copenhagen",
+   "clues": [
+    "Its flag is the oldest national flag still in use.",
+    "Greenland is part of its kingdom.",
+    "LEGO was invented here."
+   ],
+   "search": "Nyhavn",
+   "must": "Nyhavn",
+   "file": "Nyhavn Copenhagen 2.jpg"
+  },
+  {
+   "code": "pl",
+   "name": "POLAND",
+   "tier": "hard",
+   "photo": "Kraków Cloth Hall",
+   "clues": [
+    "One of its old salt mines has a chapel carved from salt.",
+    "Copernicus, who said Earth goes round the Sun, was born here.",
+    "Marie Curie was born in its capital, Warsaw."
+   ],
+   "search": "Kraków Cloth Hall Sukiennice"
+  },
+  {
+   "code": "at",
+   "name": "AUSTRIA",
+   "tier": "hard",
+   "photo": "Hallstatt",
+   "clues": [
+    "The world's oldest zoo still open is in its capital.",
+    "Mozart was born here, in Salzburg.",
+    "The Sound of Music was set in its mountains."
+   ]
+  },
+  {
+   "code": "be",
+   "name": "BELGIUM",
+   "tier": "hard",
+   "photo": "Grand Place, Brussels",
+   "clues": [
+    "It has three official languages.",
+    "The European Union's main offices are in its capital.",
+    "It is famous for waffles, chocolate and Tintin."
+   ]
+  },
+  {
+   "code": "hr",
+   "name": "CROATIA",
+   "tier": "hard",
+   "photo": "Dubrovnik",
+   "clues": [
+    "The necktie comes from its soldiers' scarves.",
+    "Its coast has more than 1,000 islands.",
+    "The old walls of Dubrovnik stand on its coast."
+   ]
+  },
+  {
+   "code": "co",
+   "name": "COLOMBIA",
+   "tier": "hard",
+   "photo": "Cartagena",
+   "clues": [
+    "It has more kinds of birds than any other country.",
+    "It is named after Christopher Columbus.",
+    "Its coffee is famous, and Shakira was born here."
+   ],
+   "search": "Cartagena Colombia old town"
+  },
+  {
+   "code": "bo",
+   "name": "BOLIVIA",
+   "tier": "hard",
+   "photo": "Salar de Uyuni",
+   "clues": [
+    "It lost its sea coast in a war, but still has a navy.",
+    "Its city La Paz is the highest seat of government on Earth.",
+    "The giant Uyuni salt flat is here."
+   ]
+  },
+  {
+   "code": "ec",
+   "name": "ECUADOR",
+   "tier": "hard",
+   "photo": "Galápagos Islands",
+   "clues": [
+    "It was the first country to give nature legal rights.",
+    "Its name means the line around the middle of the Earth.",
+    "The Galápagos Islands belong to it."
+   ],
+   "search": "Galapagos sea lion beach"
+  },
+  {
+   "code": "et",
+   "name": "ETHIOPIA",
+   "tier": "hard",
+   "photo": "Lalibela",
+   "clues": [
+    "Its calendar is about seven years behind most of the world.",
+    "Coffee was first found growing wild here.",
+    "The African Union's headquarters are in its capital."
+   ],
+   "search": "Lalibela Church of Saint George"
+  },
+  {
+   "code": "tz",
+   "name": "TANZANIA",
+   "tier": "hard",
+   "photo": "Mount Kilimanjaro",
+   "clues": [
+    "Olduvai Gorge, where very early human fossils were found, is here.",
+    "The island of Zanzibar is part of it.",
+    "Mount Kilimanjaro, Africa's highest peak, is here."
+   ]
+  },
+  {
+   "code": "gh",
+   "name": "GHANA",
+   "tier": "hard",
+   "photo": "Cape Coast Castle",
+   "clues": [
+    "It was the first colony south of the Sahara to win independence.",
+    "It is one of the world's biggest cocoa growers.",
+    "It used to be called the Gold Coast."
+   ]
+  },
+  {
+   "code": "jo",
+   "name": "JORDAN",
+   "tier": "hard",
+   "photo": "Petra",
+   "clues": [
+    "The Dead Sea, the lowest land on Earth, is on its border.",
+    "Its Wadi Rum desert was used to film Mars in movies.",
+    "The rock-cut city of Petra is here."
+   ],
+   "search": "Petra Treasury",
+   "must": "Khazneh|Treasury"
+  },
+  {
+   "code": "om",
+   "name": "OMAN",
+   "tier": "hard",
+   "photo": "Grand Mosque, Muscat",
+   "clues": [
+    "Frankincense trees have grown here for thousands of years.",
+    "It sits on the south-east corner of the Arabian Peninsula.",
+    "Its capital is Muscat."
+   ],
+   "search": "Sultan Qaboos Grand Mosque",
+   "must": "Qaboos"
+  },
+  {
+   "code": "qa",
+   "name": "QATAR",
+   "tier": "hard",
+   "photo": "Doha",
+   "clues": [
+    "The sea surrounds it on every side but one.",
+    "It has one of the highest incomes per person in the world.",
+    "It hosted the 2022 FIFA World Cup."
+   ],
+   "search": "Museum of Islamic Art Doha skyline"
+  },
+  {
+   "code": "my",
+   "name": "MALAYSIA",
+   "tier": "hard",
+   "photo": "Petronas Towers",
+   "clues": [
+    "The South China Sea splits it into two parts.",
+    "Its Petronas Towers were once the tallest buildings on Earth.",
+    "Its capital is Kuala Lumpur."
+   ]
+  },
+  {
+   "code": "ph",
+   "name": "PHILIPPINES",
+   "tier": "hard",
+   "photo": "Chocolate Hills",
+   "clues": [
+    "It is made of more than 7,000 islands.",
+    "It is named after a king of Spain.",
+    "Its Chocolate Hills and its capital Manila are famous."
+   ],
+   "search": "Chocolate Hills Bohol"
+  },
+  {
+   "code": "sg",
+   "name": "SINGAPORE",
+   "tier": "hard",
+   "photo": "Marina Bay Sands",
+   "clues": [
+    "Selling chewing gum is banned here.",
+    "It is a city, an island and a country all at once.",
+    "Its Marina Bay Sands hotel has a pool on the roof."
+   ]
+  },
+  {
+   "code": "kz",
+   "name": "KAZAKHSTAN",
+   "tier": "hard",
+   "photo": "Charyn Canyon",
+   "clues": [
+    "It is the biggest country with no coast.",
+    "The world's first spaceport, Baikonur, is here.",
+    "Its capital is Astana."
+   ],
+   "search": "Charyn Canyon",
+   "must": "Charyn"
+  },
+  {
+   "code": "uz",
+   "name": "UZBEKISTAN",
+   "tier": "hard",
+   "photo": "Registan, Samarkand",
+   "clues": [
+    "You must cross two countries from here to reach the sea.",
+    "The old Silk Road city of Samarkand is here.",
+    "Its capital is Tashkent."
+   ]
+  },
+  {
+   "code": "hu",
+   "name": "HUNGARY",
+   "tier": "hard",
+   "photo": "Parliament, Budapest",
+   "clues": [
+    "Lake Hévíz here is the biggest warm lake you can swim in.",
+    "The Rubik's Cube was invented here.",
+    "The Danube splits its capital into Buda and Pest."
+   ]
+  },
+  {
+   "code": "ro",
+   "name": "ROMANIA",
+   "tier": "hard",
+   "photo": "Bran Castle",
+   "clues": [
+    "Its parliament building is one of the heaviest buildings on Earth.",
+    "Most of the Danube Delta is here.",
+    "Dracula's legend is linked to its Bran Castle."
+   ],
+   "search": "Bran Castle",
+   "must": "Bran",
+   "file": "Bran Castle (28535731471).jpg"
+  },
+  {
+   "code": "uy",
+   "name": "URUGUAY",
+   "tier": "hard",
+   "photo": "Colonia del Sacramento",
+   "clues": [
+    "It has more cows than people.",
+    "It hosted and won the first football World Cup, in 1930.",
+    "Its capital, Montevideo, faces Buenos Aires across a river."
+   ],
+   "search": "Colonia del Sacramento",
+   "must": "Colonia",
+   "file": "Uruguay - Colonia del Sacramento 06.jpg"
+  },
+  {
+   "code": "na",
+   "name": "NAMIBIA",
+   "tier": "hard",
+   "photo": "Deadvlei",
+   "clues": [
+    "Shipwrecks line a stretch of its coast called the Skeleton Coast.",
+    "Some of the tallest sand dunes on Earth are here.",
+    "The Namib Desert gave it its name."
+   ]
+  },
+  {
+   "code": "bw",
+   "name": "BOTSWANA",
+   "tier": "hard",
+   "photo": "Okavango Delta",
+   "clues": [
+    "More elephants live here than in any other country.",
+    "It is one of the world's top diamond producers.",
+    "The Okavango Delta is here."
+   ],
+   "search": "Okavango Delta elephants"
+  },
+  {
+   "code": "kh",
+   "name": "CAMBODIA",
+   "tier": "hard",
+   "photo": "Angkor Wat",
+   "clues": [
+    "Its Tonlé Sap river flows backwards for part of the year.",
+    "Its national flag shows a temple.",
+    "Angkor Wat is here."
+   ]
+  },
+  {
+   "code": "mv",
+   "name": "MALDIVES",
+   "tier": "hard",
+   "photo": "Maldives",
+   "clues": [
+    "It is the lowest-lying country in the world.",
+    "Its government once met underwater to warn about climate change.",
+    "Its coral islands lie south-west of India."
+   ],
+   "search": "Maldives water villas island"
+  },
+  {
+   "code": "la",
+   "name": "LAOS",
+   "tier": "hard",
+   "photo": "Kuang Si Falls",
+   "clues": [
+    "It is the only Southeast Asian country with no coast.",
+    "The Mekong River runs through most of it.",
+    "Its royal city, Luang Prabang, is full of temples."
+   ]
+  },
+  {
+   "code": "ve",
+   "name": "VENEZUELA",
+   "tier": "hard",
+   "photo": "Angel Falls",
+   "clues": [
+    "It has the largest proven oil reserves in the world.",
+    "Its name means 'Little Venice'.",
+    "Angel Falls, the highest waterfall on Earth, is here."
+   ]
+  },
+  {
+   "code": "tn",
+   "name": "TUNISIA",
+   "tier": "hard",
+   "photo": "Sidi Bou Said",
+   "clues": [
+    "Parts of Star Wars were filmed in its desert.",
+    "The ancient city of Carthage is here.",
+    "It is the northernmost country in Africa."
+   ],
+   "search": "Sidi Bou Said blue white houses"
+  },
+  {
+   "code": "sn",
+   "name": "SENEGAL",
+   "tier": "hard",
+   "photo": "Lac Rose",
+   "clues": [
+    "Its pink lake, Lac Rose, gets its colour from tiny algae.",
+    "The famous Dakar Rally was named after its capital.",
+    "It is the westernmost country of mainland Africa."
+   ],
+   "search": "Lac Rose Senegal pink lake"
+  }
+ ]
+}

@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ActionForm, FormMessage, SubmitButton } from "@/components/form";
+import { actionError, photoFields, WikimediaPicker } from "@/components/wikimedia-picker";
+import type { ActionState } from "@/core/action";
 import { makeVideoNowAction, uploadYourPictureAction } from "@/modules/chaos/actions";
 
 type Slot = { name: string; label: string; prompt: string; vertical: boolean; uploaded: boolean; hasPicture: boolean };
@@ -60,9 +62,24 @@ export function YourPictures({ id, slots, waiting, kind }: { id: string; slots: 
                 </button>
               </div>
               <p className="text-xs text-muted">
-                Shape: {s.vertical ? "tall 9:16 (1080×1920)" : "wide 16:9 (1920×1080)"}. Other shapes are cropped to fit. Only pictures you may use: your own, an AI image maker, or free
-                licences (e.g. Wikimedia Commons CC0 / CC BY).
+                Shape: {s.vertical ? "tall 9:16 (1080×1920)" : "wide 16:9 (1920×1080)"}. Other shapes are cropped to fit. <b>1.</b> Search Wikimedia Commons (free licences, credit added
+                by itself), <b>2.</b> upload your own (made from the prompt), or <b>3.</b> leave it: it keeps the shared picture.
               </p>
+              <div className="max-w-56">
+                <WikimediaPicker
+                  query={s.label.includes(": ") ? s.label.slice(s.label.indexOf(": ") + 2) : s.label}
+                  shape={s.vertical ? "tall" : "wide"}
+                  label="1. 🔎 Search Wikimedia"
+                  onPick={async (p) => {
+                    const err = actionError(await uploadYourPictureAction(undefined as unknown as ActionState, photoFields(p, { id, name: s.name })));
+                    if (!err) {
+                      setStamp(Date.now());
+                      router.refresh();
+                    }
+                    return err;
+                  }}
+                />
+              </div>
               <ActionForm
                 action={uploadYourPictureAction}
                 className="flex flex-wrap items-center gap-2"
@@ -75,7 +92,7 @@ export function YourPictures({ id, slots, waiting, kind }: { id: string; slots: 
                 <input type="hidden" name="id" value={id} />
                 <input type="hidden" name="name" value={s.name} />
                 <input type="file" name="file" accept=".jpg,.jpeg,.png,.webp" required className="input max-w-xs text-xs" aria-label={`Picture for ${s.label}`} />
-                <SubmitButton variant={s.uploaded ? "default" : "primary"}>{s.uploaded ? "Replace" : "Upload"}</SubmitButton>
+                <SubmitButton variant={s.uploaded ? "default" : "primary"}>{s.uploaded ? "2. Replace" : "2. Upload"}</SubmitButton>
                 <FormMessage />
               </ActionForm>
             </div>

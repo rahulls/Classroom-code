@@ -17,6 +17,7 @@ import {
   listItems,
   logEvent,
   logoFile,
+  noPicture,
   ownThumbFile,
   picture2File,
   pictureFile,
@@ -56,7 +57,8 @@ function alive(pid?: number) {
 }
 
 /** Pictures still missing (1-based fact numbers). */
-export const missingPictures = (id: string, d: Draft) => d.facts.map((_, i) => i + 1).filter((n) => !pictureFile(id, n));
+// a fact marked "No picture" isn't missing (store.setNoPicture)
+export const missingPictures = (id: string, d: Draft) => d.facts.map((_, i) => i + 1).filter((n) => !pictureFile(id, n) && !noPicture(id, n));
 
 export function startMaking(item: Item) {
   const ready = engineReady();

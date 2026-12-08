@@ -1,0 +1,768 @@
+{
+ "_note": "The Slow Change, hard pictures: up to 3 objects per picture, chosen by eye on coordinate grids (smaller and busier than the easy set). Same fields as picks_easy.json. H-numbers follow the file names in sorted order.",
+ "H1": {
+  "file": "image-MAHdI0aDkc0.png",
+  "place": "rainy London street",
+  "picks": [
+   {
+    "name": "woman's blue umbrella",
+    "seed": [
+     340,
+     470
+    ],
+    "r": 110,
+    "hue": 150,
+    "hint": 220
+   },
+   {
+    "name": "woman's red coat",
+    "seed": [
+     310,
+     640
+    ],
+    "r": 90,
+    "hue": 150,
+    "htol": 6,
+    "hint": 0
+   }
+  ]
+ },
+ "H2": {
+  "file": "image-MAHdI0IXWQY.png",
+  "place": "cosy living room",
+  "picks": [
+   {
+    "name": "sleeping ginger cat",
+    "seed": [
+     1350,
+     740
+    ],
+    "hue": 200,
+    "hint": 30,
+    "htol": 5,
+    "box": [
+     1220,
+     680,
+     1500,
+     800
+    ]
+   },
+   {
+    "name": "blue vase",
+    "seed": [
+     1420,
+     340
+    ],
+    "r": 60,
+    "hue": 150,
+    "hint": 220
+   },
+   {
+    "name": "orange plant pot",
+    "seed": [
+     760,
+     630
+    ],
+    "r": 70,
+    "hue": 180,
+    "hint": 25
+   }
+  ]
+ },
+ "H3": {
+  "file": "image-MAHdI0mTdGM.png",
+  "place": "Paris street",
+  "picks": [
+   {
+    "name": "café's red awning",
+    "seed": [
+     250,
+     170
+    ],
+    "r": 260,
+    "hue": 150,
+    "hint": 0
+   },
+   {
+    "name": "woman's red beret",
+    "seed": [
+     1490,
+     420
+    ],
+    "r": 50,
+    "hue": 150,
+    "hint": 0
+   }
+  ]
+ },
+ "H4": {
+  "file": "image-MAHdI1FDhFY.png",
+  "place": "science lab",
+  "picks": [
+   {
+    "name": "green liquid in the beaker",
+    "seed": [
+     780,
+     760
+    ],
+    "r": 110,
+    "hue": 150,
+    "hint": 120
+   },
+   {
+    "name": "blue stool",
+    "seed": [
+     1560,
+     780
+    ],
+    "r": 110,
+    "hue": 150,
+    "hint": 220
+   }
+  ]
+ },
+ "H5": {
+  "file": "image-MAHdI1TU5I0.png",
+  "place": "football stadium",
+  "picks": [
+   {
+    "name": "blue flag in the crowd",
+    "seed": [
+     1560,
+     130
+    ],
+    "hue": 150,
+    "hint": 220,
+    "box": [
+     1495,
+     70,
+     1640,
+     185
+    ],
+    "htol": 8
+   },
+   {
+    "name": "corner flag",
+    "seed": [
+     1050,
+     760
+    ],
+    "r": 40,
+    "hue": 150,
+    "hint": 0
+   }
+  ]
+ },
+ "H6": {
+  "file": "image-MAHdI2mhAc0.png",
+  "place": "busy office",
+  "picks": [
+   {
+    "name": "woman's purple top",
+    "seed": [
+     400,
+     560
+    ],
+    "r": 100,
+    "hue": 150
+   },
+   {
+    "name": "man's green shirt",
+    "seed": [
+     1240,
+     540
+    ],
+    "r": 90,
+    "hue": 200
+   }
+  ]
+ },
+ "H7": {
+  "file": "image-MAHdI35f0Ds.png",
+  "place": "airport apron",
+  "picks": [
+   {
+    "name": "green suitcase",
+    "seed": [
+     580,
+     680
+    ],
+    "r": 60,
+    "hue": 150,
+    "hint": 120
+   },
+   {
+    "name": "red suitcase",
+    "seed": [
+     450,
+     690
+    ],
+    "r": 60,
+    "hue": 150,
+    "hint": 0
+   },
+   {
+    "name": "orange traffic cone",
+    "seed": [
+     990,
+     700
+    ],
+    "r": 50,
+    "hue": 180,
+    "hint": 25
+   }
+  ]
+ },
+ "H8": {
+  "file": "image-MAHdI38Jl7o.png",
+  "place": "school playground",
+  "picks": [
+   {
+    "name": "boy's red hoodie",
+    "seed": [
+     600,
+     560
+    ],
+    "r": 110,
+    "hue": 150,
+    "hint": 0,
+    "htol": 6
+   },
+   {
+    "name": "blue number 10 shirt",
+    "seed": [
+     1050,
+     560
+    ],
+    "r": 90,
+    "hue": 150,
+    "hint": 220
+   },
+   {
+    "name": "red roof of the climbing frame",
+    "seed": [
+     1520,
+     140
+    ],
+    "r": 110,
+    "hue": 150,
+    "hint": 0
+   }
+  ]
+ },
+ "H9": {
+  "file": "image-MAHdI3_rJ5A.png",
+  "place": "long jump",
+  "picks": [
+   {
+    "name": "red flag by the judge",
+    "seed": [
+     275,
+     500
+    ],
+    "r": 50,
+    "hue": 150,
+    "hint": 0
+   },
+   {
+    "name": "jumper's blue top",
+    "seed": [
+     975,
+     215
+    ],
+    "r": 60,
+    "hue": 150,
+    "hint": 220
+   }
+  ]
+ },
+ "H10": {
+  "file": "image-MAHdI3IiJNM.png",
+  "place": "office reception",
+  "picks": [
+   {
+    "name": "red umbrella",
+    "seed": [
+     1420,
+     500
+    ],
+    "r": 60,
+    "hue": 150,
+    "hint": 0
+   },
+   {
+    "name": "receptionist's purple jacket",
+    "seed": [
+     1120,
+     360
+    ],
+    "r": 70,
+    "hue": 150,
+    "hint": 280
+   },
+   {
+    "name": "small table plant",
+    "seed": [
+     180,
+     650
+    ],
+    "r": 60,
+    "hue": 200,
+    "hint": 120
+   }
+  ]
+ },
+ "H11": {
+  "file": "image-MAHdI3qkgHM.png",
+  "place": "athletics track",
+  "picks": [
+   {
+    "name": "blue 'Go Faster' sign",
+    "seed": [
+     270,
+     760
+    ],
+    "r": 110,
+    "hue": 150,
+    "hint": 220
+   },
+   {
+    "name": "red flag in the crowd",
+    "seed": [
+     1450,
+     750
+    ],
+    "r": 60,
+    "hue": 150,
+    "hint": 0
+   }
+  ]
+ },
+ "H12": {
+  "file": "image-MAHdI3rbWJ8.png",
+  "place": "boxing gym",
+  "picks": [
+   {
+    "name": "red punching bag",
+    "seed": [
+     900,
+     520
+    ],
+    "r": 70,
+    "hue": 150,
+    "hint": 0,
+    "htol": 6
+   },
+   {
+    "name": "boxer's red shorts",
+    "seed": [
+     500,
+     770
+    ],
+    "r": 50,
+    "hue": 150,
+    "hint": 0
+   }
+  ]
+ },
+ "H13": {
+  "file": "image-MAHdI3Zf-Nw.png",
+  "place": "mall food court",
+  "picks": [
+   {
+    "name": "yellow wet-floor sign",
+    "seed": [
+     1220,
+     820
+    ],
+    "r": 80,
+    "hue": 180,
+    "hint": 55
+   },
+   {
+    "name": "yellow slide in the kids' zone",
+    "seed": [
+     1500,
+     280
+    ],
+    "r": 80,
+    "hue": 150,
+    "hint": 50
+   },
+   {
+    "name": "girl's purple top",
+    "seed": [
+     340,
+     700
+    ],
+    "r": 60,
+    "hue": 150,
+    "hint": 280
+   }
+  ]
+ },
+ "H14": {
+  "file": "image-MAHdI4FVG1g.png",
+  "place": "classroom",
+  "picks": [
+   {
+    "name": "blue backpack",
+    "seed": [
+     1380,
+     480
+    ],
+    "r": 90,
+    "hue": 150,
+    "hint": 220
+   },
+   {
+    "name": "teacher's purple jacket",
+    "seed": [
+     560,
+     360
+    ],
+    "r": 90,
+    "hue": 150,
+    "hint": 280
+   },
+   {
+    "name": "boy's green hoodie",
+    "seed": [
+     880,
+     760
+    ],
+    "r": 130,
+    "hue": 200,
+    "hint": 120
+   }
+  ]
+ },
+ "H15": {
+  "file": "image-MAHdI63RpLE.png",
+  "place": "world map lesson",
+  "picks": [
+   {
+    "name": "Africa",
+    "seed": [
+     920,
+     620
+    ],
+    "r": 240,
+    "hue": 150,
+    "hint": 30
+   },
+   {
+    "name": "South America",
+    "seed": [
+     630,
+     730
+    ],
+    "r": 140,
+    "hue": 150,
+    "hint": 50
+   },
+   {
+    "name": "Europe",
+    "seed": [
+     950,
+     280
+    ],
+    "r": 90,
+    "hue": 150,
+    "hint": 280
+   }
+  ]
+ },
+ "H16": {
+  "file": "image-MAHdI6B5Hg4.png",
+  "place": "hurdles and high jump",
+  "picks": [
+   {
+    "name": "blue landing mat",
+    "seed": [
+     1250,
+     600
+    ],
+    "r": 170,
+    "hue": 150,
+    "hint": 220
+   },
+   {
+    "name": "pole vaulter's red top",
+    "seed": [
+     1530,
+     170
+    ],
+    "r": 50,
+    "hue": 150,
+    "hint": 0
+   }
+  ]
+ },
+ "H17": {
+  "file": "image-MAHdI6uDqRM.png",
+  "place": "boxing arena",
+  "picks": [
+   {
+    "name": "red corner post",
+    "seed": [
+     420,
+     530
+    ],
+    "r": 60,
+    "hue": 150,
+    "hint": 0
+   },
+   {
+    "name": "boxer's blue shorts",
+    "seed": [
+     950,
+     540
+    ],
+    "r": 40,
+    "hue": 150,
+    "hint": 220
+   }
+  ]
+ },
+ "H18": {
+  "file": "image-MAHdI8C2iT4.png",
+  "place": "Tokyo street",
+  "picks": [
+   {
+    "name": "red lantern",
+    "seed": [
+     100,
+     250
+    ],
+    "r": 140,
+    "hue": 150,
+    "hint": 15
+   },
+   {
+    "name": "woman's pink coat",
+    "seed": [
+     1060,
+     540
+    ],
+    "r": 50,
+    "hue": 150,
+    "hint": 330
+   }
+  ]
+ },
+ "H19": {
+  "file": "image-MAHdI94_oyg.png",
+  "place": "football academy",
+  "picks": [
+   {
+    "name": "orange bib on the right",
+    "seed": [
+     1340,
+     530
+    ],
+    "r": 50,
+    "hue": 150,
+    "hint": 25
+   },
+   {
+    "name": "orange bib on the left",
+    "seed": [
+     370,
+     450
+    ],
+    "r": 40,
+    "hue": 150,
+    "hint": 25
+   }
+  ]
+ },
+ "H20": {
+  "file": "image-MAHdI9tpXzk.png",
+  "place": "cricket stadium",
+  "picks": [
+   {
+    "name": "Indian flag in the crowd",
+    "seed": [
+     290,
+     670
+    ],
+    "r": 70,
+    "hue": 150,
+    "hint": 30
+   },
+   {
+    "name": "blue 'INDIA' sign",
+    "seed": [
+     1560,
+     740
+    ],
+    "r": 90,
+    "hue": 150,
+    "hint": 220
+   }
+  ]
+ },
+ "H21": {
+  "file": "image-MAHdI9XGNw0.png",
+  "place": "mall entrance",
+  "picks": [
+   {
+    "name": "boy's orange jacket",
+    "seed": [
+     280,
+     660
+    ],
+    "r": 70,
+    "hue": 150,
+    "hint": 25
+   },
+   {
+    "name": "woman's red top",
+    "seed": [
+     680,
+     660
+    ],
+    "r": 60,
+    "hue": 150,
+    "hint": 0
+   },
+   {
+    "name": "man's green hoodie",
+    "seed": [
+     540,
+     740
+    ],
+    "r": 70,
+    "hue": 200,
+    "hint": 120
+   }
+  ]
+ },
+ "H22": {
+  "file": "image-MAHdI_xkSQs.png",
+  "place": "mall atrium",
+  "picks": [
+   {
+    "name": "man's orange jacket",
+    "seed": [
+     1350,
+     680
+    ],
+    "r": 60,
+    "hue": 150,
+    "hint": 25
+   },
+   {
+    "name": "pink shopping bag",
+    "seed": [
+     760,
+     820
+    ],
+    "r": 50,
+    "hue": 150,
+    "hint": 330
+   },
+   {
+    "name": "man's green shirt",
+    "seed": [
+     420,
+     670
+    ],
+    "r": 70,
+    "hue": 200,
+    "hint": 120
+   }
+  ]
+ },
+ "H23": {
+  "file": "image-MAHdI_Y-mik.png",
+  "place": "library",
+  "picks": [
+   {
+    "name": "green lamp shade",
+    "seed": [
+     800,
+     560
+    ],
+    "r": 60,
+    "hue": 150,
+    "hint": 120
+   },
+   {
+    "name": "girl's purple top",
+    "seed": [
+     520,
+     660
+    ],
+    "r": 90,
+    "hue": 150,
+    "hint": 280
+   },
+   {
+    "name": "green book",
+    "seed": [
+     1040,
+     640
+    ],
+    "r": 70,
+    "hue": 150,
+    "hint": 120
+   }
+  ]
+ },
+ "H24": {
+  "file": "image-MAHdIiHDl5g.png",
+  "place": "Moroccan spice market",
+  "picks": [
+   {
+    "name": "red fez hat",
+    "seed": [
+     667,
+     60
+    ],
+    "r": 160,
+    "hue": 200,
+    "htol": 10,
+    "smin": 60,
+    "vmin": 40
+   },
+   {
+    "name": "red spice heap",
+    "seed": [
+     733,
+     627
+    ],
+    "hue": 200,
+    "htol": 8,
+    "smin": 80,
+    "vmin": 40,
+    "box": [
+     490,
+     440,
+     970,
+     770
+    ],
+    "gmax": 22
+   },
+   {
+    "name": "yellow spice heap",
+    "seed": [
+     400,
+     627
+    ],
+    "hue": 240,
+    "htol": 8,
+    "smin": 80,
+    "vmin": 40,
+    "box": [
+     170,
+     415,
+     690,
+     775
+    ],
+    "gmax": 22
+   }
+  ]
+ }
+}

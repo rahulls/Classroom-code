@@ -1,0 +1,10152 @@
+[
+ {
+  "video": 1,
+  "title": "Speed Maths #1: Think Fast!",
+  "levels": "1-4",
+  "rage": false,
+  "hook": {
+   "text": "Numbers flash fast. Can your brain keep up?",
+   "voice": "Numbers flash fast. Can your brain keep up?"
+  },
+  "ending": "What was your score out of eight? Comment below!",
+  "sub_style": 1,
+  "thumbnail": "THINK FAST!",
+  "rounds": [
+   {
+    "game": "speed",
+    "level": 1,
+    "start": 8,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 3",
+      "say": "plus three",
+      "value": 11
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 6",
+      "say": "minus six",
+      "value": 5
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 7",
+      "say": "plus seven",
+      "value": 12
+     }
+    ],
+    "answer_value": 12,
+    "options": [
+     {
+      "value": 12,
+      "ok": true
+     },
+     {
+      "value": 14,
+      "ok": false
+     },
+     {
+      "value": 18,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 9,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 2.0,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 1,
+    "start": 6,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 5",
+      "say": "plus five",
+      "value": 11
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 7",
+      "say": "minus seven",
+      "value": 4
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 3",
+      "say": "plus three",
+      "value": 7
+     }
+    ],
+    "answer_value": 7,
+    "options": [
+     {
+      "value": 3,
+      "ok": false
+     },
+     {
+      "value": 4,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 17,
+      "ok": false
+     },
+     {
+      "value": 7,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 2.0,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 2,
+    "start": 9,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 13",
+      "say": "plus thirteen",
+      "value": 22
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 6",
+      "say": "minus six",
+      "value": 16
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 9",
+      "say": "minus nine",
+      "value": 7
+     }
+    ],
+    "answer_value": 7,
+    "options": [
+     {
+      "value": 7,
+      "ok": true
+     },
+     {
+      "value": 13,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 12,
+      "ok": false
+     },
+     {
+      "value": 2,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 2.0,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 2,
+    "start": 12,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 7",
+      "say": "plus seven",
+      "value": 19
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 8",
+      "say": "minus eight",
+      "value": 11
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 3",
+      "say": "plus three",
+      "value": 14
+     }
+    ],
+    "answer_value": 14,
+    "options": [
+     {
+      "value": 14,
+      "ok": true
+     },
+     {
+      "value": 16,
+      "ok": false
+     },
+     {
+      "value": 17,
+      "ok": false
+     },
+     {
+      "value": 22,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 2.0,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 3,
+    "start": 9,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 27
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 12",
+      "say": "minus twelve",
+      "value": 15
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 75
+     }
+    ],
+    "answer_value": 75,
+    "options": [
+     {
+      "value": 15,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 75,
+      "ok": true
+     },
+     {
+      "value": 76,
+      "ok": false
+     },
+     {
+      "value": 73,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.8,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 3,
+    "start": 5,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 3",
+      "say": "minus three",
+      "value": 2
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 8
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 3",
+      "say": "plus three",
+      "value": 11
+     }
+    ],
+    "answer_value": 11,
+    "options": [
+     {
+      "value": 11,
+      "ok": true
+     },
+     {
+      "value": 16,
+      "ok": false
+     },
+     {
+      "value": 10,
+      "ok": false
+     },
+     {
+      "value": 5,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.8,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 4,
+    "start": 5,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 2",
+      "say": "minus two",
+      "value": 3
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 9
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 3",
+      "say": "plus three",
+      "value": 12
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 4",
+      "say": "divided by four",
+      "value": 3
+     }
+    ],
+    "answer_value": 3,
+    "options": [
+     {
+      "value": 12,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 13,
+      "ok": false
+     },
+     {
+      "value": 3,
+      "ok": true
+     },
+     {
+      "value": 1,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.6,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 4,
+    "start": 5,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 4",
+      "say": "plus four",
+      "value": 9
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 18
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 4",
+      "say": "minus four",
+      "value": 14
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 2",
+      "say": "divided by two",
+      "value": 7
+     }
+    ],
+    "answer_value": 7,
+    "options": [
+     {
+      "value": 3,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 10,
+      "ok": false
+     },
+     {
+      "value": 7,
+      "ok": true
+     },
+     {
+      "value": 8,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.6,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 97 × 97?",
+    "voice": "Pop quiz! What is ninety-seven times ninety-seven? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "97 × 97 = 9409",
+    "steps": [
+     "= (100 − 3) × (100 − 3)",
+     "= 10000 − 600 + 9",
+     "= 9409"
+    ],
+    "answer_voice": "Here's the trick! Ninety-seven is a hundred minus three. So it's ten thousand, minus six hundred, plus nine. That's nine thousand four hundred and nine!",
+    "tag": "POP QUIZ!",
+    "question": "97 × 97",
+    "answer": 9409
+   }
+  }
+ },
+ {
+  "video": 2,
+  "title": "Speed Maths #2: Kids vs Adults: Who Is Faster?",
+  "levels": "3-6",
+  "rage": true,
+  "hook": {
+   "text": "Kids are faster at this. Prove them wrong!",
+   "voice": "Kids are faster at this. Prove them wrong!"
+  },
+  "ending": "What was your score out of eight? Comment below!",
+  "sub_style": 0,
+  "thumbnail": "KIDS VS ADULTS: WHO'S FASTER?",
+  "rounds": [
+   {
+    "game": "speed",
+    "level": 3,
+    "start": 12,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 24
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 1",
+      "say": "plus one",
+      "value": 25
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 12",
+      "say": "plus twelve",
+      "value": 37
+     }
+    ],
+    "answer_value": 37,
+    "options": [
+     {
+      "value": 25,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 27,
+      "ok": false
+     },
+     {
+      "value": 41,
+      "ok": false
+     },
+     {
+      "value": 37,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.8,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 3,
+    "start": 6,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 3",
+      "say": "minus three",
+      "value": 3
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 15
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 12",
+      "say": "minus twelve",
+      "value": 3
+     }
+    ],
+    "answer_value": 3,
+    "options": [
+     {
+      "value": 3,
+      "ok": true
+     },
+     {
+      "value": 7,
+      "ok": false
+     },
+     {
+      "value": 13,
+      "ok": false
+     },
+     {
+      "value": 18,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.8,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 4,
+    "start": 9,
+    "steps": [
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 3",
+      "say": "divided by three",
+      "value": 3
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 8",
+      "say": "plus eight",
+      "value": 11
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 9",
+      "say": "minus nine",
+      "value": 2
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 9",
+      "say": "plus nine",
+      "value": 11
+     }
+    ],
+    "answer_value": 11,
+    "options": [
+     {
+      "value": 17,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 16,
+      "ok": false
+     },
+     {
+      "value": 13,
+      "ok": false
+     },
+     {
+      "value": 11,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.6,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 4,
+    "start": 6,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 24
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 5",
+      "say": "plus five",
+      "value": 29
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 6",
+      "say": "plus six",
+      "value": 35
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 5",
+      "say": "divided by five",
+      "value": 7
+     }
+    ],
+    "answer_value": 7,
+    "options": [
+     {
+      "value": 12,
+      "ok": false
+     },
+     {
+      "value": 6,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 7,
+      "ok": true
+     },
+     {
+      "value": 2,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.6,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 5,
+    "start": 6,
+    "steps": [
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 36
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 4",
+      "say": "minus four",
+      "value": 32
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 2",
+      "say": "minus two",
+      "value": 30
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 1",
+      "say": "minus one",
+      "value": 29
+     }
+    ],
+    "answer_value": 29,
+    "options": [
+     {
+      "value": 31,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 29,
+      "ok": true
+     },
+     {
+      "value": 24,
+      "ok": false
+     },
+     {
+      "value": 26,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.5,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 5,
+    "start": 8,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 3",
+      "say": "minus three",
+      "value": 5
+     },
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 25
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 12",
+      "say": "plus twelve",
+      "value": 37
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 7",
+      "say": "plus seven",
+      "value": 44
+     }
+    ],
+    "answer_value": 44,
+    "options": [
+     {
+      "value": 42,
+      "ok": false
+     },
+     {
+      "value": 54,
+      "ok": false
+     },
+     {
+      "value": 83,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 44,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.5,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 6,
+    "start": 8,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 4",
+      "say": "minus four",
+      "value": 4
+     },
+     {
+      "op": "r",
+      "n": null,
+      "show": "√",
+      "say": "square root",
+      "value": 2
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 7",
+      "say": "plus seven",
+      "value": 9
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 3",
+      "say": "divided by three",
+      "value": 3
+     }
+    ],
+    "answer_value": 3,
+    "options": [
+     {
+      "value": 3,
+      "ok": true
+     },
+     {
+      "value": 13,
+      "ok": false
+     },
+     {
+      "value": 9,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 2,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.4,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 6,
+    "start": 8,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 2",
+      "say": "minus two",
+      "value": 6
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 3",
+      "say": "plus three",
+      "value": 9
+     },
+     {
+      "op": "r",
+      "n": null,
+      "show": "√",
+      "say": "square root",
+      "value": 3
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 12
+     }
+    ],
+    "answer_value": 12,
+    "options": [
+     {
+      "value": 36,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 10,
+      "ok": false
+     },
+     {
+      "value": 9,
+      "ok": false
+     },
+     {
+      "value": 12,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.4,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 32 × 28?",
+    "voice": "Pop quiz! What is thirty-two times twenty-eight? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "32 × 28 = 896",
+    "steps": [
+     "= (30 + 2) × (30 − 2)",
+     "= 900 − 4",
+     "= 896"
+    ],
+    "answer_voice": "Here's the trick! It's thirty plus two, times thirty minus two. That's thirty squared minus two squared: nine hundred minus four, so eight hundred and ninety-six!",
+    "tag": "POP QUIZ!",
+    "question": "32 × 28",
+    "answer": 896
+   }
+  }
+ },
+ {
+  "video": 3,
+  "title": "Speed Maths #3: Only Sharp Minds Finish Level 8!",
+  "levels": "5-8",
+  "rage": true,
+  "hook": {
+   "text": "Adults, no fingers allowed!",
+   "voice": "Adults, no fingers allowed!"
+  },
+  "ending": "What was your score out of eight? Comment below!",
+  "sub_style": 1,
+  "thumbnail": "ONLY SHARP MINDS FINISH LEVEL 8!",
+  "rounds": [
+   {
+    "game": "speed",
+    "level": 5,
+    "start": 6,
+    "steps": [
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 36
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 4",
+      "say": "divided by four",
+      "value": 9
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 10",
+      "say": "plus ten",
+      "value": 19
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 2",
+      "say": "minus two",
+      "value": 17
+     }
+    ],
+    "answer_value": 17,
+    "options": [
+     {
+      "value": 15,
+      "ok": false
+     },
+     {
+      "value": 7,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 17,
+      "ok": true
+     },
+     {
+      "value": 12,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.5,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 5,
+    "start": 3,
+    "steps": [
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 9
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 9",
+      "say": "divided by nine",
+      "value": 1
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 9",
+      "say": "plus nine",
+      "value": 10
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 30
+     }
+    ],
+    "answer_value": 30,
+    "options": [
+     {
+      "value": 30,
+      "ok": true
+     },
+     {
+      "value": 35,
+      "ok": false
+     },
+     {
+      "value": 54,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 26,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.5,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 6,
+    "start": 9,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 10",
+      "say": "plus ten",
+      "value": 19
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 11",
+      "say": "minus eleven",
+      "value": 8
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 16
+     },
+     {
+      "op": "r",
+      "n": null,
+      "show": "√",
+      "say": "square root",
+      "value": 4
+     }
+    ],
+    "answer_value": 4,
+    "options": [
+     {
+      "value": 4,
+      "ok": true
+     },
+     {
+      "value": 8,
+      "ok": false
+     },
+     {
+      "value": 14,
+      "ok": false
+     },
+     {
+      "value": 16,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.4,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 6,
+    "start": 6,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 12
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 3",
+      "say": "minus three",
+      "value": 9
+     },
+     {
+      "op": "r",
+      "n": null,
+      "show": "√",
+      "say": "square root",
+      "value": 3
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 15
+     }
+    ],
+    "answer_value": 15,
+    "options": [
+     {
+      "value": 20,
+      "ok": false
+     },
+     {
+      "value": 45,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 15,
+      "ok": true
+     },
+     {
+      "value": 25,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.4,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 7,
+    "start": 4,
+    "steps": [
+     {
+      "op": "!",
+      "n": null,
+      "show": "!",
+      "say": "factorial",
+      "value": 24
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 9",
+      "say": "plus nine",
+      "value": 33
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 3",
+      "say": "minus three",
+      "value": 30
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 2",
+      "say": "divided by two",
+      "value": 15
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 11",
+      "say": "plus eleven",
+      "value": 26
+     }
+    ],
+    "answer_value": 26,
+    "options": [
+     {
+      "value": 41,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 26,
+      "ok": true
+     },
+     {
+      "value": 24,
+      "ok": false
+     },
+     {
+      "value": 21,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.3,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 7,
+    "start": 9,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 6",
+      "say": "minus six",
+      "value": 3
+     },
+     {
+      "op": "!",
+      "n": null,
+      "show": "!",
+      "say": "factorial",
+      "value": 6
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 12
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 1",
+      "say": "plus one",
+      "value": 13
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 3",
+      "say": "plus three",
+      "value": 16
+     }
+    ],
+    "answer_value": 16,
+    "options": [
+     {
+      "value": 6,
+      "ok": false
+     },
+     {
+      "value": 16,
+      "ok": true
+     },
+     {
+      "value": 21,
+      "ok": false
+     },
+     {
+      "value": 10,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.3,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 8,
+    "start": 4,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 12
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 9",
+      "say": "plus nine",
+      "value": 21
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 84
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 12",
+      "say": "plus twelve",
+      "value": 96
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "25%",
+      "say": "twenty-five percent of that",
+      "value": 24
+     }
+    ],
+    "answer_value": 24,
+    "options": [
+     {
+      "value": 25,
+      "ok": false
+     },
+     {
+      "value": 16,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 24,
+      "ok": true
+     },
+     {
+      "value": 23,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.2,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 8,
+    "start": 11,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 11",
+      "say": "plus eleven",
+      "value": 22
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 8",
+      "say": "minus eight",
+      "value": 14
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 70
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "20%",
+      "say": "twenty percent of that",
+      "value": 14
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 28
+     }
+    ],
+    "answer_value": 28,
+    "options": [
+     {
+      "value": 28,
+      "ok": true
+     },
+     {
+      "value": 38,
+      "ok": false
+     },
+     {
+      "value": 140,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 24,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.2,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 534 × 5?",
+    "voice": "Pop quiz! What is five hundred and thirty-four times five? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "534 × 5 = 2670",
+    "steps": [
+     "= 534 × 10 ÷ 2",
+     "= 5340 ÷ 2",
+     "= 2670"
+    ],
+    "answer_voice": "Here's the trick! Times five is times ten, then half. Five thousand three hundred and forty, halved, is two thousand six hundred and seventy!",
+    "tag": "POP QUIZ!",
+    "question": "534 × 5",
+    "answer": 2670
+   }
+  }
+ },
+ {
+  "video": 4,
+  "title": "Speed Maths #4: Faster Every Round!",
+  "levels": "7-10",
+  "rage": false,
+  "hook": {
+   "text": "Can you keep up? No calculator. No pausing!",
+   "voice": "Can you keep up? No calculator. No pausing!"
+  },
+  "ending": "What was your score out of eight? Comment below!",
+  "sub_style": 3,
+  "thumbnail": "FASTER EVERY ROUND!",
+  "rounds": [
+   {
+    "game": "speed",
+    "level": 7,
+    "start": 9,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 7",
+      "say": "minus seven",
+      "value": 2
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 3",
+      "say": "plus three",
+      "value": 5
+     },
+     {
+      "op": "!",
+      "n": null,
+      "show": "!",
+      "say": "factorial",
+      "value": 120
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 12",
+      "say": "minus twelve",
+      "value": 108
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 9",
+      "say": "divided by nine",
+      "value": 12
+     }
+    ],
+    "answer_value": 12,
+    "options": [
+     {
+      "value": 11,
+      "ok": false
+     },
+     {
+      "value": 12,
+      "ok": true
+     },
+     {
+      "value": 108,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 15,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.3,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 7,
+    "start": 12,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 7",
+      "say": "minus seven",
+      "value": 5
+     },
+     {
+      "op": "!",
+      "n": null,
+      "show": "!",
+      "say": "factorial",
+      "value": 120
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 12",
+      "say": "minus twelve",
+      "value": 108
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 4",
+      "say": "plus four",
+      "value": 112
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 11",
+      "say": "plus eleven",
+      "value": 123
+     }
+    ],
+    "answer_value": 123,
+    "options": [
+     {
+      "value": 121,
+      "ok": false
+     },
+     {
+      "value": 119,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 123,
+      "ok": true
+     },
+     {
+      "value": 122,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.3,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 8,
+    "start": 4,
+    "steps": [
+     {
+      "op": "%",
+      "n": null,
+      "show": "50%",
+      "say": "fifty percent of that",
+      "value": 2
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 10
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 7",
+      "say": "plus seven",
+      "value": 17
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 85
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 11",
+      "say": "minus eleven",
+      "value": 74
+     }
+    ],
+    "answer_value": 74,
+    "options": [
+     {
+      "value": 85,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 78,
+      "ok": false
+     },
+     {
+      "value": 84,
+      "ok": false
+     },
+     {
+      "value": 74,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.2,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 8,
+    "start": 8,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 40
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "50%",
+      "say": "fifty percent of that",
+      "value": 20
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 5",
+      "say": "plus five",
+      "value": 25
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 7",
+      "say": "minus seven",
+      "value": 18
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 36
+     }
+    ],
+    "answer_value": 36,
+    "options": [
+     {
+      "value": 38,
+      "ok": false
+     },
+     {
+      "value": 36,
+      "ok": true
+     },
+     {
+      "value": 76,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 34,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.2,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 9,
+    "start": 4,
+    "steps": [
+     {
+      "op": "c",
+      "n": null,
+      "show": "³",
+      "say": "cubed",
+      "value": 64
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 8",
+      "say": "divided by eight",
+      "value": 8
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 4",
+      "say": "divided by four",
+      "value": 2
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 1",
+      "say": "plus one",
+      "value": 3
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 12
+     }
+    ],
+    "answer_value": 12,
+    "options": [
+     {
+      "value": 3,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 12,
+      "ok": true
+     },
+     {
+      "value": 8,
+      "ok": false
+     },
+     {
+      "value": 11,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.2,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 9,
+    "start": 6,
+    "steps": [
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 2",
+      "say": "divided by two",
+      "value": 3
+     },
+     {
+      "op": "c",
+      "n": null,
+      "show": "³",
+      "say": "cubed",
+      "value": 27
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 11",
+      "say": "minus eleven",
+      "value": 16
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 32
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 10",
+      "say": "minus ten",
+      "value": 22
+     }
+    ],
+    "answer_value": 22,
+    "options": [
+     {
+      "value": 21,
+      "ok": false
+     },
+     {
+      "value": 22,
+      "ok": true
+     },
+     {
+      "value": 26,
+      "ok": false
+     },
+     {
+      "value": 6,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.2,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 10,
+    "start": 4,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 10",
+      "say": "plus ten",
+      "value": 14
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 11",
+      "say": "plus eleven",
+      "value": 25
+     },
+     {
+      "op": "r",
+      "n": null,
+      "show": "√",
+      "say": "square root",
+      "value": 5
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 20
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 80
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "25%",
+      "say": "twenty-five percent of that",
+      "value": 20
+     }
+    ],
+    "answer_value": 20,
+    "options": [
+     {
+      "value": 5,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 20,
+      "ok": true
+     },
+     {
+      "value": 15,
+      "ok": false
+     },
+     {
+      "value": 19,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.1,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 10,
+    "start": 12,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 3",
+      "say": "minus three",
+      "value": 9
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 27
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 3",
+      "say": "minus three",
+      "value": 24
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "50%",
+      "say": "fifty percent of that",
+      "value": 12
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 4",
+      "say": "divided by four",
+      "value": 3
+     },
+     {
+      "op": "!",
+      "n": null,
+      "show": "!",
+      "say": "factorial",
+      "value": 6
+     }
+    ],
+    "answer_value": 6,
+    "options": [
+     {
+      "value": 3,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 1,
+      "ok": false
+     },
+     {
+      "value": 6,
+      "ok": true
+     },
+     {
+      "value": 8,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.1,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 86 × 99?",
+    "voice": "Pop quiz! What is eighty-six times ninety-nine? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "86 × 99 = 8514",
+    "steps": [
+     "= 86 × 100 − 86",
+     "= 8600 − 86",
+     "= 8514"
+    ],
+    "answer_voice": "Here's the trick! Times ninety-nine is times a hundred, minus once. Eight thousand six hundred minus eighty-six is eight thousand five hundred and fourteen!",
+    "tag": "POP QUIZ!",
+    "question": "86 × 99",
+    "answer": 8514
+   }
+  }
+ },
+ {
+  "video": 5,
+  "title": "Speed Maths #5: 10 Seconds to Answer!",
+  "levels": "1-4",
+  "rage": false,
+  "hook": {
+   "text": "Can you keep up? No calculator. No pausing!",
+   "voice": "Can you keep up? No calculator. No pausing!"
+  },
+  "ending": "What was your score out of eight? Comment below!",
+  "sub_style": 2,
+  "thumbnail": "10 SECONDS TO ANSWER!",
+  "rounds": [
+   {
+    "game": "speed",
+    "level": 1,
+    "start": 3,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 8",
+      "say": "plus eight",
+      "value": 11
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 7",
+      "say": "minus seven",
+      "value": 4
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 4",
+      "say": "plus four",
+      "value": 8
+     }
+    ],
+    "answer_value": 8,
+    "options": [
+     {
+      "value": 8,
+      "ok": true
+     },
+     {
+      "value": 4,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 6,
+      "ok": false
+     },
+     {
+      "value": 11,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 2.0,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 1,
+    "start": 3,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 6",
+      "say": "plus six",
+      "value": 9
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 9",
+      "say": "plus nine",
+      "value": 18
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 3",
+      "say": "minus three",
+      "value": 15
+     }
+    ],
+    "answer_value": 15,
+    "options": [
+     {
+      "value": 6,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 15,
+      "ok": true
+     },
+     {
+      "value": 25,
+      "ok": false
+     },
+     {
+      "value": 17,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 2.0,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 2,
+    "start": 3,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 9",
+      "say": "plus nine",
+      "value": 12
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 5",
+      "say": "plus five",
+      "value": 17
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 19",
+      "say": "plus nineteen",
+      "value": 36
+     }
+    ],
+    "answer_value": 36,
+    "options": [
+     {
+      "value": 26,
+      "ok": false
+     },
+     {
+      "value": 36,
+      "ok": true
+     },
+     {
+      "value": 40,
+      "ok": false
+     },
+     {
+      "value": 31,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 2.0,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 2,
+    "start": 2,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 10",
+      "say": "plus ten",
+      "value": 12
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 17",
+      "say": "plus seventeen",
+      "value": 29
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 11",
+      "say": "plus eleven",
+      "value": 40
+     }
+    ],
+    "answer_value": 40,
+    "options": [
+     {
+      "value": 50,
+      "ok": false
+     },
+     {
+      "value": 40,
+      "ok": true
+     },
+     {
+      "value": 30,
+      "ok": false
+     },
+     {
+      "value": 29,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 2.0,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 3,
+    "start": 11,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 6",
+      "say": "minus six",
+      "value": 5
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 15
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 75
+     }
+    ],
+    "answer_value": 75,
+    "options": [
+     {
+      "value": 71,
+      "ok": false
+     },
+     {
+      "value": 65,
+      "ok": false
+     },
+     {
+      "value": 15,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 75,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.8,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 3,
+    "start": 10,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 30
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 60
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 5",
+      "say": "plus five",
+      "value": 65
+     }
+    ],
+    "answer_value": 65,
+    "options": [
+     {
+      "value": 68,
+      "ok": false
+     },
+     {
+      "value": 25,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 65,
+      "ok": true
+     },
+     {
+      "value": 55,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.8,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 4,
+    "start": 4,
+    "steps": [
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 2",
+      "say": "divided by two",
+      "value": 2
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 4",
+      "say": "plus four",
+      "value": 6
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 6",
+      "say": "plus six",
+      "value": 12
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 6",
+      "say": "minus six",
+      "value": 6
+     }
+    ],
+    "answer_value": 6,
+    "options": [
+     {
+      "value": 6,
+      "ok": true
+     },
+     {
+      "value": 2,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 3,
+      "ok": false
+     },
+     {
+      "value": 10,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.6,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 4,
+    "start": 6,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 12
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 6",
+      "say": "plus six",
+      "value": 18
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 8",
+      "say": "plus eight",
+      "value": 26
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 2",
+      "say": "divided by two",
+      "value": 13
+     }
+    ],
+    "answer_value": 13,
+    "options": [
+     {
+      "value": 12,
+      "ok": false
+     },
+     {
+      "value": 13,
+      "ok": true
+     },
+     {
+      "value": 14,
+      "ok": false
+     },
+     {
+      "value": 10,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.6,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 56 × 25?",
+    "voice": "Pop quiz! What is fifty-six times twenty-five? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "56 × 25 = 1400",
+    "steps": [
+     "= 56 ÷ 4 × 100",
+     "= 14 × 100",
+     "= 1400"
+    ],
+    "answer_voice": "Here's the trick! Times twenty-five is the same as divide by four, times a hundred. Fifty-six divided by four is fourteen. That's one thousand four hundred!",
+    "tag": "POP QUIZ!",
+    "question": "56 × 25",
+    "answer": 1400
+   }
+  }
+ },
+ {
+  "video": 6,
+  "title": "Speed Maths #6: Can Your Brain Keep Up?",
+  "levels": "3-6",
+  "rage": true,
+  "hook": {
+   "text": "Kids are faster at this. Prove them wrong!",
+   "voice": "Kids are faster at this. Prove them wrong!"
+  },
+  "ending": "What was your score out of eight? Comment below!",
+  "sub_style": 0,
+  "thumbnail": "CAN YOUR BRAIN KEEP UP?",
+  "rounds": [
+   {
+    "game": "speed",
+    "level": 3,
+    "start": 8,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 9",
+      "say": "plus nine",
+      "value": 17
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 7",
+      "say": "minus seven",
+      "value": 10
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 50
+     }
+    ],
+    "answer_value": 50,
+    "options": [
+     {
+      "value": 85,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 40,
+      "ok": false
+     },
+     {
+      "value": 60,
+      "ok": false
+     },
+     {
+      "value": 50,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.8,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 3,
+    "start": 9,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 7",
+      "say": "minus seven",
+      "value": 2
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 6
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 18
+     }
+    ],
+    "answer_value": 18,
+    "options": [
+     {
+      "value": 6,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 18,
+      "ok": true
+     },
+     {
+      "value": 17,
+      "ok": false
+     },
+     {
+      "value": 22,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.8,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 4,
+    "start": 10,
+    "steps": [
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 2",
+      "say": "divided by two",
+      "value": 5
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 1",
+      "say": "plus one",
+      "value": 6
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 30
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 3",
+      "say": "minus three",
+      "value": 27
+     }
+    ],
+    "answer_value": 27,
+    "options": [
+     {
+      "value": 27,
+      "ok": true
+     },
+     {
+      "value": 52,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 28,
+      "ok": false
+     },
+     {
+      "value": 26,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.6,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 4,
+    "start": 6,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 4",
+      "say": "minus four",
+      "value": 2
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 2",
+      "say": "divided by two",
+      "value": 1
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 1",
+      "say": "plus one",
+      "value": 2
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 6",
+      "say": "plus six",
+      "value": 8
+     }
+    ],
+    "answer_value": 8,
+    "options": [
+     {
+      "value": 2,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 8,
+      "ok": true
+     },
+     {
+      "value": 5,
+      "ok": false
+     },
+     {
+      "value": 4,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.6,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 5,
+    "start": 11,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 1",
+      "say": "plus one",
+      "value": 12
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 3",
+      "say": "divided by three",
+      "value": 4
+     },
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 16
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 80
+     }
+    ],
+    "answer_value": 80,
+    "options": [
+     {
+      "value": 80,
+      "ok": true
+     },
+     {
+      "value": 20,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 90,
+      "ok": false
+     },
+     {
+      "value": 85,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.5,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 5,
+    "start": 9,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 4",
+      "say": "minus four",
+      "value": 5
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 10
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 2",
+      "say": "plus two",
+      "value": 12
+     },
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 144
+     }
+    ],
+    "answer_value": 144,
+    "options": [
+     {
+      "value": 141,
+      "ok": false
+     },
+     {
+      "value": 12,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 144,
+      "ok": true
+     },
+     {
+      "value": 140,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.5,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 6,
+    "start": 9,
+    "steps": [
+     {
+      "op": "r",
+      "n": null,
+      "show": "√",
+      "say": "square root",
+      "value": 3
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 9
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 45
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 4",
+      "say": "minus four",
+      "value": 41
+     }
+    ],
+    "answer_value": 41,
+    "options": [
+     {
+      "value": 43,
+      "ok": false
+     },
+     {
+      "value": 39,
+      "ok": false
+     },
+     {
+      "value": 41,
+      "ok": true
+     },
+     {
+      "value": 11,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.4,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 6,
+    "start": 12,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 24
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 8",
+      "say": "minus eight",
+      "value": 16
+     },
+     {
+      "op": "r",
+      "n": null,
+      "show": "√",
+      "say": "square root",
+      "value": 4
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 16
+     }
+    ],
+    "answer_value": 16,
+    "options": [
+     {
+      "value": 11,
+      "ok": false
+     },
+     {
+      "value": 14,
+      "ok": false
+     },
+     {
+      "value": 8,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 16,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.4,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 99 × 11?",
+    "voice": "Pop quiz! What is ninety-nine times eleven? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "99 × 11 = 1089",
+    "steps": [
+     "9 + 9 = 18",
+     "9 + 1 = 10, then 8, then 9",
+     "= 1089"
+    ],
+    "answer_voice": "Here's the trick! Add the digits: nine plus nine is eighteen. Put the eight in the middle and carry the one. That's one thousand and eighty-nine!",
+    "tag": "POP QUIZ!",
+    "question": "99 × 11",
+    "answer": 1089
+   }
+  }
+ },
+ {
+  "video": 7,
+  "title": "Speed Maths #7: Most People Lose Count at Level 7!",
+  "levels": "5-8",
+  "rage": true,
+  "hook": {
+   "text": "Kids are faster at this. Prove them wrong!",
+   "voice": "Kids are faster at this. Prove them wrong!"
+  },
+  "ending": "What was your score out of eight? Comment below!",
+  "sub_style": 1,
+  "thumbnail": "MOST PEOPLE LOSE COUNT AT LEVEL 7!",
+  "rounds": [
+   {
+    "game": "speed",
+    "level": 5,
+    "start": 4,
+    "steps": [
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 16
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 9",
+      "say": "plus nine",
+      "value": 25
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 10",
+      "say": "plus ten",
+      "value": 35
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 8",
+      "say": "minus eight",
+      "value": 27
+     }
+    ],
+    "answer_value": 27,
+    "options": [
+     {
+      "value": 26,
+      "ok": false
+     },
+     {
+      "value": 15,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 27,
+      "ok": true
+     },
+     {
+      "value": 32,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.5,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 5,
+    "start": 6,
+    "steps": [
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 36
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 3",
+      "say": "divided by three",
+      "value": 12
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 1",
+      "say": "plus one",
+      "value": 13
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 6",
+      "say": "minus six",
+      "value": 7
+     }
+    ],
+    "answer_value": 7,
+    "options": [
+     {
+      "value": 17,
+      "ok": false
+     },
+     {
+      "value": 4,
+      "ok": false
+     },
+     {
+      "value": 31,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 7,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.5,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 6,
+    "start": 9,
+    "steps": [
+     {
+      "op": "r",
+      "n": null,
+      "show": "√",
+      "say": "square root",
+      "value": 3
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 9",
+      "say": "plus nine",
+      "value": 12
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 24
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 96
+     }
+    ],
+    "answer_value": 96,
+    "options": [
+     {
+      "value": 91,
+      "ok": false
+     },
+     {
+      "value": 24,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 97,
+      "ok": false
+     },
+     {
+      "value": 96,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.4,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 6,
+    "start": 8,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 4",
+      "say": "minus four",
+      "value": 4
+     },
+     {
+      "op": "r",
+      "n": null,
+      "show": "√",
+      "say": "square root",
+      "value": 2
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 10
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 40
+     }
+    ],
+    "answer_value": 40,
+    "options": [
+     {
+      "value": 8,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 41,
+      "ok": false
+     },
+     {
+      "value": 36,
+      "ok": false
+     },
+     {
+      "value": 40,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.4,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 7,
+    "start": 2,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 4
+     },
+     {
+      "op": "!",
+      "n": null,
+      "show": "!",
+      "say": "factorial",
+      "value": 24
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 6",
+      "say": "minus six",
+      "value": 18
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 12",
+      "say": "minus twelve",
+      "value": 6
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 12
+     }
+    ],
+    "answer_value": 12,
+    "options": [
+     {
+      "value": 24,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 11,
+      "ok": false
+     },
+     {
+      "value": 12,
+      "ok": true
+     },
+     {
+      "value": 13,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.3,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 7,
+    "start": 3,
+    "steps": [
+     {
+      "op": "!",
+      "n": null,
+      "show": "!",
+      "say": "factorial",
+      "value": 6
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 24
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 4",
+      "say": "minus four",
+      "value": 20
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 80
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 9",
+      "say": "minus nine",
+      "value": 71
+     }
+    ],
+    "answer_value": 71,
+    "options": [
+     {
+      "value": 71,
+      "ok": true
+     },
+     {
+      "value": 61,
+      "ok": false
+     },
+     {
+      "value": 11,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 74,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.3,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 8,
+    "start": 10,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 40
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "50%",
+      "say": "fifty percent of that",
+      "value": 20
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 6",
+      "say": "minus six",
+      "value": 14
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 2",
+      "say": "plus two",
+      "value": 16
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 3",
+      "say": "minus three",
+      "value": 13
+     }
+    ],
+    "answer_value": 13,
+    "options": [
+     {
+      "value": 14,
+      "ok": false
+     },
+     {
+      "value": 10,
+      "ok": false
+     },
+     {
+      "value": 13,
+      "ok": true
+     },
+     {
+      "value": 16,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.2,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 8,
+    "start": 12,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 2",
+      "say": "minus two",
+      "value": 10
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 20
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "50%",
+      "say": "fifty percent of that",
+      "value": 10
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 6",
+      "say": "plus six",
+      "value": 16
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 4",
+      "say": "divided by four",
+      "value": 4
+     }
+    ],
+    "answer_value": 4,
+    "options": [
+     {
+      "value": 8,
+      "ok": false
+     },
+     {
+      "value": 16,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 4,
+      "ok": true
+     },
+     {
+      "value": 2,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.2,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 45 × 45?",
+    "voice": "Pop quiz! What is forty-five times forty-five? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "45 × 45 = 2025",
+    "steps": [
+     "4 × 5 = 20",
+     "then write 25 after it",
+     "= 2025"
+    ],
+    "answer_voice": "Here's the trick! For a number ending in five, take four times five, that's twenty, then put twenty-five on the end. Two thousand and twenty-five!",
+    "tag": "POP QUIZ!",
+    "question": "45 × 45",
+    "answer": 2025
+   }
+  }
+ },
+ {
+  "video": 8,
+  "title": "Speed Maths #8: No Calculator Allowed!",
+  "levels": "7-10",
+  "rage": false,
+  "hook": {
+   "text": "Numbers flash fast. Can your brain keep up?",
+   "voice": "Numbers flash fast. Can your brain keep up?"
+  },
+  "ending": "What was your score out of eight? Comment below!",
+  "sub_style": 2,
+  "thumbnail": "NO CALCULATOR ALLOWED!",
+  "rounds": [
+   {
+    "game": "speed",
+    "level": 7,
+    "start": 6,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 18
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 2",
+      "say": "plus two",
+      "value": 20
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 4",
+      "say": "divided by four",
+      "value": 5
+     },
+     {
+      "op": "!",
+      "n": null,
+      "show": "!",
+      "say": "factorial",
+      "value": 120
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 5",
+      "say": "divided by five",
+      "value": 24
+     }
+    ],
+    "answer_value": 24,
+    "options": [
+     {
+      "value": 29,
+      "ok": false
+     },
+     {
+      "value": 24,
+      "ok": true
+     },
+     {
+      "value": 19,
+      "ok": false
+     },
+     {
+      "value": 1,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.3,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 7,
+    "start": 9,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 8",
+      "say": "plus eight",
+      "value": 17
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 12",
+      "say": "minus twelve",
+      "value": 5
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 15
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 11",
+      "say": "minus eleven",
+      "value": 4
+     },
+     {
+      "op": "!",
+      "n": null,
+      "show": "!",
+      "say": "factorial",
+      "value": 24
+     }
+    ],
+    "answer_value": 24,
+    "options": [
+     {
+      "value": 24,
+      "ok": true
+     },
+     {
+      "value": 4,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 28,
+      "ok": false
+     },
+     {
+      "value": 23,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.3,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 8,
+    "start": 5,
+    "steps": [
+     {
+      "op": "%",
+      "n": null,
+      "show": "20%",
+      "say": "twenty percent of that",
+      "value": 1
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 4
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 6",
+      "say": "plus six",
+      "value": 10
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 7",
+      "say": "minus seven",
+      "value": 3
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 10",
+      "say": "plus ten",
+      "value": 13
+     }
+    ],
+    "answer_value": 13,
+    "options": [
+     {
+      "value": 3,
+      "ok": false
+     },
+     {
+      "value": 13,
+      "ok": true
+     },
+     {
+      "value": 29,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 8,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.2,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 8,
+    "start": 4,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 9",
+      "say": "plus nine",
+      "value": 13
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 9",
+      "say": "minus nine",
+      "value": 4
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 9",
+      "say": "plus nine",
+      "value": 13
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 5",
+      "say": "plus five",
+      "value": 18
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "50%",
+      "say": "fifty percent of that",
+      "value": 9
+     }
+    ],
+    "answer_value": 9,
+    "options": [
+     {
+      "value": 9,
+      "ok": true
+     },
+     {
+      "value": 18,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 5,
+      "ok": false
+     },
+     {
+      "value": 4,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.2,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 9,
+    "start": 5,
+    "steps": [
+     {
+      "op": "c",
+      "n": null,
+      "show": "³",
+      "say": "cubed",
+      "value": 125
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 11",
+      "say": "minus eleven",
+      "value": 114
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 12",
+      "say": "minus twelve",
+      "value": 102
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 3",
+      "say": "minus three",
+      "value": 99
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 9",
+      "say": "divided by nine",
+      "value": 11
+     }
+    ],
+    "answer_value": 11,
+    "options": [
+     {
+      "value": 9,
+      "ok": false
+     },
+     {
+      "value": 14,
+      "ok": false
+     },
+     {
+      "value": 11,
+      "ok": true
+     },
+     {
+      "value": 99,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.2,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 9,
+    "start": 3,
+    "steps": [
+     {
+      "op": "c",
+      "n": null,
+      "show": "³",
+      "say": "cubed",
+      "value": 27
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 3",
+      "say": "divided by three",
+      "value": 9
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 7",
+      "say": "plus seven",
+      "value": 16
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 48
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 1",
+      "say": "minus one",
+      "value": 47
+     }
+    ],
+    "answer_value": 47,
+    "options": [
+     {
+      "value": 101,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 47,
+      "ok": true
+     },
+     {
+      "value": 46,
+      "ok": false
+     },
+     {
+      "value": 50,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.2,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 10,
+    "start": 2,
+    "steps": [
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 4
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "25%",
+      "say": "twenty-five percent of that",
+      "value": 1
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 4
+     },
+     {
+      "op": "c",
+      "n": null,
+      "show": "³",
+      "say": "cubed",
+      "value": 64
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 8",
+      "say": "minus eight",
+      "value": 56
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 7",
+      "say": "divided by seven",
+      "value": 8
+     }
+    ],
+    "answer_value": 8,
+    "options": [
+     {
+      "value": 13,
+      "ok": false
+     },
+     {
+      "value": 8,
+      "ok": true
+     },
+     {
+      "value": 56,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 4,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.1,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 10,
+    "start": 4,
+    "steps": [
+     {
+      "op": "c",
+      "n": null,
+      "show": "³",
+      "say": "cubed",
+      "value": 64
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 4",
+      "say": "divided by four",
+      "value": 16
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "50%",
+      "say": "fifty percent of that",
+      "value": 8
+     },
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 64
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "50%",
+      "say": "fifty percent of that",
+      "value": 32
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 4",
+      "say": "plus four",
+      "value": 36
+     }
+    ],
+    "answer_value": 36,
+    "options": [
+     {
+      "value": 32,
+      "ok": false
+     },
+     {
+      "value": 36,
+      "ok": true
+     },
+     {
+      "value": 8,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 37,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.1,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 101 × 101?",
+    "voice": "Pop quiz! What is one hundred and one times one hundred and one? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "101 × 101 = 10201",
+    "steps": [
+     "= (100 + 1) × (100 + 1)",
+     "= 10000 + 200 + 1",
+     "= 10201"
+    ],
+    "answer_voice": "Here's the trick! One hundred and one is a hundred plus one. So it's ten thousand, plus two hundred, plus one. That's ten thousand two hundred and one!",
+    "tag": "POP QUIZ!",
+    "question": "101 × 101",
+    "answer": 10201
+   }
+  }
+ },
+ {
+  "video": 9,
+  "title": "Speed Maths #9: Think Fast!",
+  "levels": "1-4",
+  "rage": false,
+  "hook": {
+   "text": "Can you keep up? No calculator. No pausing!",
+   "voice": "Can you keep up? No calculator. No pausing!"
+  },
+  "ending": "What was your score out of eight? Comment below!",
+  "sub_style": 0,
+  "thumbnail": "THINK FAST!",
+  "rounds": [
+   {
+    "game": "speed",
+    "level": 1,
+    "start": 4,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 8",
+      "say": "plus eight",
+      "value": 12
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 2",
+      "say": "plus two",
+      "value": 14
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 2",
+      "say": "plus two",
+      "value": 16
+     }
+    ],
+    "answer_value": 16,
+    "options": [
+     {
+      "value": 15,
+      "ok": false
+     },
+     {
+      "value": 14,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 13,
+      "ok": false
+     },
+     {
+      "value": 16,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 2.0,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 1,
+    "start": 8,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 1",
+      "say": "minus one",
+      "value": 7
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 5",
+      "say": "plus five",
+      "value": 12
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 3",
+      "say": "minus three",
+      "value": 9
+     }
+    ],
+    "answer_value": 9,
+    "options": [
+     {
+      "value": 6,
+      "ok": false
+     },
+     {
+      "value": 10,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 12,
+      "ok": false
+     },
+     {
+      "value": 9,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 2.0,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 2,
+    "start": 11,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 8",
+      "say": "minus eight",
+      "value": 3
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 6",
+      "say": "plus six",
+      "value": 9
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 4",
+      "say": "minus four",
+      "value": 5
+     }
+    ],
+    "answer_value": 5,
+    "options": [
+     {
+      "value": 13,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 5,
+      "ok": true
+     },
+     {
+      "value": 7,
+      "ok": false
+     },
+     {
+      "value": 15,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 2.0,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 2,
+    "start": 4,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 12",
+      "say": "plus twelve",
+      "value": 16
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 17",
+      "say": "plus seventeen",
+      "value": 33
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 16",
+      "say": "plus sixteen",
+      "value": 49
+     }
+    ],
+    "answer_value": 49,
+    "options": [
+     {
+      "value": 49,
+      "ok": true
+     },
+     {
+      "value": 51,
+      "ok": false
+     },
+     {
+      "value": 32,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 52,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 2.0,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 3,
+    "start": 12,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 36
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 5",
+      "say": "minus five",
+      "value": 31
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 3",
+      "say": "minus three",
+      "value": 28
+     }
+    ],
+    "answer_value": 28,
+    "options": [
+     {
+      "value": 28,
+      "ok": true
+     },
+     {
+      "value": 31,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 30,
+      "ok": false
+     },
+     {
+      "value": 26,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.8,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 3,
+    "start": 4,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 3",
+      "say": "minus three",
+      "value": 1
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 1",
+      "say": "plus one",
+      "value": 2
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 10
+     }
+    ],
+    "answer_value": 10,
+    "options": [
+     {
+      "value": 10,
+      "ok": true
+     },
+     {
+      "value": 6,
+      "ok": false
+     },
+     {
+      "value": 13,
+      "ok": false
+     },
+     {
+      "value": 5,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.8,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 4,
+    "start": 5,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 20
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 1",
+      "say": "minus one",
+      "value": 19
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 3",
+      "say": "minus three",
+      "value": 16
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 2",
+      "say": "divided by two",
+      "value": 8
+     }
+    ],
+    "answer_value": 8,
+    "options": [
+     {
+      "value": 4,
+      "ok": false
+     },
+     {
+      "value": 8,
+      "ok": true
+     },
+     {
+      "value": 6,
+      "ok": false
+     },
+     {
+      "value": 16,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.6,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 4,
+    "start": 9,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 2",
+      "say": "plus two",
+      "value": 11
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 3",
+      "say": "plus three",
+      "value": 14
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 4",
+      "say": "plus four",
+      "value": 18
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 9",
+      "say": "divided by nine",
+      "value": 2
+     }
+    ],
+    "answer_value": 2,
+    "options": [
+     {
+      "value": 6,
+      "ok": false
+     },
+     {
+      "value": 2,
+      "ok": true
+     },
+     {
+      "value": 18,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 12,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.6,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 51 × 49?",
+    "voice": "Pop quiz! What is fifty-one times forty-nine? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "51 × 49 = 2499",
+    "steps": [
+     "= (50 + 1) × (50 − 1)",
+     "= 2500 − 1",
+     "= 2499"
+    ],
+    "answer_voice": "Here's the trick! It's fifty plus one, times fifty minus one. That's fifty squared minus one squared: two thousand five hundred minus one, so two thousand four hundred and ninety-nine!",
+    "tag": "POP QUIZ!",
+    "question": "51 × 49",
+    "answer": 2499
+   }
+  }
+ },
+ {
+  "video": 10,
+  "title": "Speed Maths #10: Kids vs Adults: Who Is Faster?",
+  "levels": "3-6",
+  "rage": true,
+  "hook": {
+   "text": "Adults, no fingers allowed!",
+   "voice": "Adults, no fingers allowed!"
+  },
+  "ending": "What was your score out of eight? Comment below!",
+  "sub_style": 2,
+  "thumbnail": "KIDS VS ADULTS: WHO'S FASTER?",
+  "rounds": [
+   {
+    "game": "speed",
+    "level": 3,
+    "start": 3,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 12",
+      "say": "plus twelve",
+      "value": 15
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 1",
+      "say": "minus one",
+      "value": 14
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 70
+     }
+    ],
+    "answer_value": 70,
+    "options": [
+     {
+      "value": 68,
+      "ok": false
+     },
+     {
+      "value": 10,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 70,
+      "ok": true
+     },
+     {
+      "value": 69,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.8,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 3,
+    "start": 6,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 30
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 8",
+      "say": "plus eight",
+      "value": 38
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 4",
+      "say": "plus four",
+      "value": 42
+     }
+    ],
+    "answer_value": 42,
+    "options": [
+     {
+      "value": 43,
+      "ok": false
+     },
+     {
+      "value": 42,
+      "ok": true
+     },
+     {
+      "value": 38,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 47,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.8,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 4,
+    "start": 10,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 6",
+      "say": "minus six",
+      "value": 4
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 8",
+      "say": "plus eight",
+      "value": 12
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 3",
+      "say": "divided by three",
+      "value": 4
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 4",
+      "say": "plus four",
+      "value": 8
+     }
+    ],
+    "answer_value": 8,
+    "options": [
+     {
+      "value": 7,
+      "ok": false
+     },
+     {
+      "value": 16,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 5,
+      "ok": false
+     },
+     {
+      "value": 8,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.6,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 4,
+    "start": 4,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 3",
+      "say": "plus three",
+      "value": 7
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 7",
+      "say": "divided by seven",
+      "value": 1
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 11",
+      "say": "plus eleven",
+      "value": 12
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 3",
+      "say": "minus three",
+      "value": 9
+     }
+    ],
+    "answer_value": 9,
+    "options": [
+     {
+      "value": 12,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 19,
+      "ok": false
+     },
+     {
+      "value": 9,
+      "ok": true
+     },
+     {
+      "value": 7,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.6,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 5,
+    "start": 12,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 5",
+      "say": "minus five",
+      "value": 7
+     },
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 49
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 1",
+      "say": "minus one",
+      "value": 48
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 96
+     }
+    ],
+    "answer_value": 96,
+    "options": [
+     {
+      "value": 12,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 96,
+      "ok": true
+     },
+     {
+      "value": 106,
+      "ok": false
+     },
+     {
+      "value": 101,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.5,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 5,
+    "start": 9,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 2",
+      "say": "plus two",
+      "value": 11
+     },
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 121
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 5",
+      "say": "minus five",
+      "value": 116
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 5",
+      "say": "plus five",
+      "value": 121
+     }
+    ],
+    "answer_value": 121,
+    "options": [
+     {
+      "value": 121,
+      "ok": true
+     },
+     {
+      "value": 126,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 111,
+      "ok": false
+     },
+     {
+      "value": 117,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.5,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 6,
+    "start": 4,
+    "steps": [
+     {
+      "op": "r",
+      "n": null,
+      "show": "√",
+      "say": "square root",
+      "value": 2
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 11",
+      "say": "plus eleven",
+      "value": 13
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 9",
+      "say": "minus nine",
+      "value": 4
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 6",
+      "say": "plus six",
+      "value": 10
+     }
+    ],
+    "answer_value": 10,
+    "options": [
+     {
+      "value": 20,
+      "ok": false
+     },
+     {
+      "value": 10,
+      "ok": true
+     },
+     {
+      "value": 12,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 8,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.4,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 6,
+    "start": 12,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 2",
+      "say": "plus two",
+      "value": 14
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 2",
+      "say": "plus two",
+      "value": 16
+     },
+     {
+      "op": "r",
+      "n": null,
+      "show": "√",
+      "say": "square root",
+      "value": 4
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 12
+     }
+    ],
+    "answer_value": 12,
+    "options": [
+     {
+      "value": 12,
+      "ok": true
+     },
+     {
+      "value": 8,
+      "ok": false
+     },
+     {
+      "value": 48,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 13,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.4,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 386 × 5?",
+    "voice": "Pop quiz! What is three hundred and eighty-six times five? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "386 × 5 = 1930",
+    "steps": [
+     "= 386 × 10 ÷ 2",
+     "= 3860 ÷ 2",
+     "= 1930"
+    ],
+    "answer_voice": "Here's the trick! Times five is times ten, then half. Three thousand eight hundred and sixty, halved, is one thousand nine hundred and thirty!",
+    "tag": "POP QUIZ!",
+    "question": "386 × 5",
+    "answer": 1930
+   }
+  }
+ },
+ {
+  "video": 11,
+  "title": "Speed Maths #11: Only Sharp Minds Finish Level 8!",
+  "levels": "5-8",
+  "rage": true,
+  "hook": {
+   "text": "Kids are faster at this. Prove them wrong!",
+   "voice": "Kids are faster at this. Prove them wrong!"
+  },
+  "ending": "What was your score out of eight? Comment below!",
+  "sub_style": 1,
+  "thumbnail": "ONLY SHARP MINDS FINISH LEVEL 8!",
+  "rounds": [
+   {
+    "game": "speed",
+    "level": 5,
+    "start": 2,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 10
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 11",
+      "say": "plus eleven",
+      "value": 21
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 3",
+      "say": "divided by three",
+      "value": 7
+     },
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 49
+     }
+    ],
+    "answer_value": 49,
+    "options": [
+     {
+      "value": 7,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 49,
+      "ok": true
+     },
+     {
+      "value": 48,
+      "ok": false
+     },
+     {
+      "value": 39,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.5,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 5,
+    "start": 6,
+    "steps": [
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 36
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 6",
+      "say": "divided by six",
+      "value": 6
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 5",
+      "say": "plus five",
+      "value": 11
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 10",
+      "say": "minus ten",
+      "value": 1
+     }
+    ],
+    "answer_value": 1,
+    "options": [
+     {
+      "value": 11,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 6,
+      "ok": false
+     },
+     {
+      "value": 2,
+      "ok": false
+     },
+     {
+      "value": 1,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.5,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 6,
+    "start": 5,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 25
+     },
+     {
+      "op": "r",
+      "n": null,
+      "show": "√",
+      "say": "square root",
+      "value": 5
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 7",
+      "say": "plus seven",
+      "value": 12
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 6",
+      "say": "plus six",
+      "value": 18
+     }
+    ],
+    "answer_value": 18,
+    "options": [
+     {
+      "value": 19,
+      "ok": false
+     },
+     {
+      "value": 18,
+      "ok": true
+     },
+     {
+      "value": 12,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 23,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.4,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 6,
+    "start": 12,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 36
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 10",
+      "say": "plus ten",
+      "value": 46
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 3",
+      "say": "plus three",
+      "value": 49
+     },
+     {
+      "op": "r",
+      "n": null,
+      "show": "√",
+      "say": "square root",
+      "value": 7
+     }
+    ],
+    "answer_value": 7,
+    "options": [
+     {
+      "value": 7,
+      "ok": true
+     },
+     {
+      "value": 9,
+      "ok": false
+     },
+     {
+      "value": 5,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 3,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.4,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 7,
+    "start": 5,
+    "steps": [
+     {
+      "op": "!",
+      "n": null,
+      "show": "!",
+      "say": "factorial",
+      "value": 120
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 6",
+      "say": "divided by six",
+      "value": 20
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 6",
+      "say": "minus six",
+      "value": 14
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 70
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 9",
+      "say": "minus nine",
+      "value": 61
+     }
+    ],
+    "answer_value": 61,
+    "options": [
+     {
+      "value": 60,
+      "ok": false
+     },
+     {
+      "value": 61,
+      "ok": true
+     },
+     {
+      "value": 62,
+      "ok": false
+     },
+     {
+      "value": 91,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.3,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 7,
+    "start": 2,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 4
+     },
+     {
+      "op": "!",
+      "n": null,
+      "show": "!",
+      "say": "factorial",
+      "value": 24
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 1",
+      "say": "minus one",
+      "value": 23
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 4",
+      "say": "plus four",
+      "value": 27
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 5",
+      "say": "minus five",
+      "value": 22
+     }
+    ],
+    "answer_value": 22,
+    "options": [
+     {
+      "value": 27,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 22,
+      "ok": true
+     },
+     {
+      "value": 18,
+      "ok": false
+     },
+     {
+      "value": 20,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.3,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 8,
+    "start": 10,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 20
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 80
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "25%",
+      "say": "twenty-five percent of that",
+      "value": 20
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 100
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 10",
+      "say": "minus ten",
+      "value": 90
+     }
+    ],
+    "answer_value": 90,
+    "options": [
+     {
+      "value": 90,
+      "ok": true
+     },
+     {
+      "value": 94,
+      "ok": false
+     },
+     {
+      "value": 390,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 85,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.2,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 8,
+    "start": 6,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 10",
+      "say": "plus ten",
+      "value": 16
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 5",
+      "say": "plus five",
+      "value": 21
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 8",
+      "say": "plus eight",
+      "value": 29
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 11",
+      "say": "plus eleven",
+      "value": 40
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "25%",
+      "say": "twenty-five percent of that",
+      "value": 10
+     }
+    ],
+    "answer_value": 10,
+    "options": [
+     {
+      "value": 10,
+      "ok": true
+     },
+     {
+      "value": 6,
+      "ok": false
+     },
+     {
+      "value": 8,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 11,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.2,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 66 × 99?",
+    "voice": "Pop quiz! What is sixty-six times ninety-nine? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "66 × 99 = 6534",
+    "steps": [
+     "= 66 × 100 − 66",
+     "= 6600 − 66",
+     "= 6534"
+    ],
+    "answer_voice": "Here's the trick! Times ninety-nine is times a hundred, minus once. Six thousand six hundred minus sixty-six is six thousand five hundred and thirty-four!",
+    "tag": "POP QUIZ!",
+    "question": "66 × 99",
+    "answer": 6534
+   }
+  }
+ },
+ {
+  "video": 12,
+  "title": "Speed Maths #12: Faster Every Round!",
+  "levels": "7-10",
+  "rage": false,
+  "hook": {
+   "text": "Numbers flash fast. Can your brain keep up?",
+   "voice": "Numbers flash fast. Can your brain keep up?"
+  },
+  "ending": "What was your score out of eight? Comment below!",
+  "sub_style": 3,
+  "thumbnail": "FASTER EVERY ROUND!",
+  "rounds": [
+   {
+    "game": "speed",
+    "level": 7,
+    "start": 12,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 8",
+      "say": "minus eight",
+      "value": 4
+     },
+     {
+      "op": "!",
+      "n": null,
+      "show": "!",
+      "say": "factorial",
+      "value": 24
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 5",
+      "say": "minus five",
+      "value": 19
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 9",
+      "say": "minus nine",
+      "value": 10
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 7",
+      "say": "minus seven",
+      "value": 3
+     }
+    ],
+    "answer_value": 3,
+    "options": [
+     {
+      "value": 10,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 3,
+      "ok": true
+     },
+     {
+      "value": 2,
+      "ok": false
+     },
+     {
+      "value": 7,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.3,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 7,
+    "start": 4,
+    "steps": [
+     {
+      "op": "!",
+      "n": null,
+      "show": "!",
+      "say": "factorial",
+      "value": 24
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 10",
+      "say": "plus ten",
+      "value": 34
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 8",
+      "say": "minus eight",
+      "value": 26
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 12",
+      "say": "minus twelve",
+      "value": 14
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 7",
+      "say": "plus seven",
+      "value": 21
+     }
+    ],
+    "answer_value": 21,
+    "options": [
+     {
+      "value": 25,
+      "ok": false
+     },
+     {
+      "value": 26,
+      "ok": false
+     },
+     {
+      "value": 33,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 21,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.3,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 8,
+    "start": 5,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 20
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "20%",
+      "say": "twenty percent of that",
+      "value": 4
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 20
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 4",
+      "say": "minus four",
+      "value": 16
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 12",
+      "say": "plus twelve",
+      "value": 28
+     }
+    ],
+    "answer_value": 28,
+    "options": [
+     {
+      "value": 23,
+      "ok": false
+     },
+     {
+      "value": 28,
+      "ok": true
+     },
+     {
+      "value": 108,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 30,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.2,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 8,
+    "start": 12,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 2",
+      "say": "minus two",
+      "value": 10
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "20%",
+      "say": "twenty percent of that",
+      "value": 2
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 1",
+      "say": "plus one",
+      "value": 3
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 11",
+      "say": "plus eleven",
+      "value": 14
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 2",
+      "say": "divided by two",
+      "value": 7
+     }
+    ],
+    "answer_value": 7,
+    "options": [
+     {
+      "value": 17,
+      "ok": false
+     },
+     {
+      "value": 14,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 7,
+      "ok": true
+     },
+     {
+      "value": 12,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.2,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 9,
+    "start": 5,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 1",
+      "say": "minus one",
+      "value": 4
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 12
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 7",
+      "say": "minus seven",
+      "value": 5
+     },
+     {
+      "op": "c",
+      "n": null,
+      "show": "³",
+      "say": "cubed",
+      "value": 125
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 4",
+      "say": "plus four",
+      "value": 129
+     }
+    ],
+    "answer_value": 129,
+    "options": [
+     {
+      "value": 130,
+      "ok": false
+     },
+     {
+      "value": 125,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 131,
+      "ok": false
+     },
+     {
+      "value": 129,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.2,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 9,
+    "start": 10,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 7",
+      "say": "minus seven",
+      "value": 3
+     },
+     {
+      "op": "c",
+      "n": null,
+      "show": "³",
+      "say": "cubed",
+      "value": 27
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 5",
+      "say": "plus five",
+      "value": 32
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 7",
+      "say": "minus seven",
+      "value": 25
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 1",
+      "say": "minus one",
+      "value": 24
+     }
+    ],
+    "answer_value": 24,
+    "options": [
+     {
+      "value": 34,
+      "ok": false
+     },
+     {
+      "value": 24,
+      "ok": true
+     },
+     {
+      "value": 25,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 29,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.2,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 10,
+    "start": 9,
+    "steps": [
+     {
+      "op": "r",
+      "n": null,
+      "show": "√",
+      "say": "square root",
+      "value": 3
+     },
+     {
+      "op": "!",
+      "n": null,
+      "show": "!",
+      "say": "factorial",
+      "value": 6
+     },
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 36
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 72
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 9",
+      "say": "plus nine",
+      "value": 81
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 11",
+      "say": "plus eleven",
+      "value": 92
+     }
+    ],
+    "answer_value": 92,
+    "options": [
+     {
+      "value": 81,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 87,
+      "ok": false
+     },
+     {
+      "value": 93,
+      "ok": false
+     },
+     {
+      "value": 92,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.1,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 10,
+    "start": 4,
+    "steps": [
+     {
+      "op": "%",
+      "n": null,
+      "show": "25%",
+      "say": "twenty-five percent of that",
+      "value": 1
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 2
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "50%",
+      "say": "fifty percent of that",
+      "value": 1
+     },
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 1
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 12",
+      "say": "plus twelve",
+      "value": 13
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 11",
+      "say": "minus eleven",
+      "value": 2
+     }
+    ],
+    "answer_value": 2,
+    "options": [
+     {
+      "value": 4,
+      "ok": false
+     },
+     {
+      "value": 3,
+      "ok": false
+     },
+     {
+      "value": 13,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 2,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.1,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 68 × 25?",
+    "voice": "Pop quiz! What is sixty-eight times twenty-five? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "68 × 25 = 1700",
+    "steps": [
+     "= 68 ÷ 4 × 100",
+     "= 17 × 100",
+     "= 1700"
+    ],
+    "answer_voice": "Here's the trick! Times twenty-five is the same as divide by four, times a hundred. Sixty-eight divided by four is seventeen. That's one thousand seven hundred!",
+    "tag": "POP QUIZ!",
+    "question": "68 × 25",
+    "answer": 1700
+   }
+  }
+ },
+ {
+  "video": 13,
+  "title": "Speed Maths #13: 10 Seconds to Answer!",
+  "levels": "1-4",
+  "rage": false,
+  "hook": {
+   "text": "Eight rounds. Faster every time. Ready?",
+   "voice": "Eight rounds. Faster every time. Ready?"
+  },
+  "ending": "What was your score out of eight? Comment below!",
+  "sub_style": 3,
+  "thumbnail": "10 SECONDS TO ANSWER!",
+  "rounds": [
+   {
+    "game": "speed",
+    "level": 1,
+    "start": 8,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 3",
+      "say": "plus three",
+      "value": 11
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 6",
+      "say": "minus six",
+      "value": 5
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 2",
+      "say": "plus two",
+      "value": 7
+     }
+    ],
+    "answer_value": 7,
+    "options": [
+     {
+      "value": 13,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 7,
+      "ok": true
+     },
+     {
+      "value": 11,
+      "ok": false
+     },
+     {
+      "value": 12,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 2.0,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 1,
+    "start": 6,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 2",
+      "say": "plus two",
+      "value": 8
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 4",
+      "say": "plus four",
+      "value": 12
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 5",
+      "say": "minus five",
+      "value": 7
+     }
+    ],
+    "answer_value": 7,
+    "options": [
+     {
+      "value": 8,
+      "ok": false
+     },
+     {
+      "value": 9,
+      "ok": false
+     },
+     {
+      "value": 5,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 7,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 2.0,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 2,
+    "start": 2,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 9",
+      "say": "plus nine",
+      "value": 11
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 16",
+      "say": "plus sixteen",
+      "value": 27
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 7",
+      "say": "minus seven",
+      "value": 20
+     }
+    ],
+    "answer_value": 20,
+    "options": [
+     {
+      "value": 24,
+      "ok": false
+     },
+     {
+      "value": 20,
+      "ok": true
+     },
+     {
+      "value": 10,
+      "ok": false
+     },
+     {
+      "value": 27,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 2.0,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 2,
+    "start": 8,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 13",
+      "say": "plus thirteen",
+      "value": 21
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 11",
+      "say": "plus eleven",
+      "value": 32
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 4",
+      "say": "minus four",
+      "value": 28
+     }
+    ],
+    "answer_value": 28,
+    "options": [
+     {
+      "value": 28,
+      "ok": true
+     },
+     {
+      "value": 29,
+      "ok": false
+     },
+     {
+      "value": 17,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 38,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 2.0,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 3,
+    "start": 10,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 40
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 11",
+      "say": "minus eleven",
+      "value": 29
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 5",
+      "say": "plus five",
+      "value": 34
+     }
+    ],
+    "answer_value": 34,
+    "options": [
+     {
+      "value": 35,
+      "ok": false
+     },
+     {
+      "value": 29,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 34,
+      "ok": true
+     },
+     {
+      "value": 33,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.8,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 3,
+    "start": 11,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 2",
+      "say": "minus two",
+      "value": 9
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 6",
+      "say": "minus six",
+      "value": 3
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 15
+     }
+    ],
+    "answer_value": 15,
+    "options": [
+     {
+      "value": 19,
+      "ok": false
+     },
+     {
+      "value": 11,
+      "ok": false
+     },
+     {
+      "value": 15,
+      "ok": true
+     },
+     {
+      "value": 45,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.8,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 4,
+    "start": 3,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 15
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 45
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 5",
+      "say": "minus five",
+      "value": 40
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 8",
+      "say": "divided by eight",
+      "value": 5
+     }
+    ],
+    "answer_value": 5,
+    "options": [
+     {
+      "value": 15,
+      "ok": false
+     },
+     {
+      "value": 7,
+      "ok": false
+     },
+     {
+      "value": 5,
+      "ok": true
+     },
+     {
+      "value": 40,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.6,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 4,
+    "start": 3,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 12
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 10",
+      "say": "minus ten",
+      "value": 2
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 10",
+      "say": "plus ten",
+      "value": 12
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 4",
+      "say": "divided by four",
+      "value": 3
+     }
+    ],
+    "answer_value": 3,
+    "options": [
+     {
+      "value": 12,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 3,
+      "ok": true
+     },
+     {
+      "value": 2,
+      "ok": false
+     },
+     {
+      "value": 4,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.6,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 81 × 11?",
+    "voice": "Pop quiz! What is eighty-one times eleven? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "81 × 11 = 891",
+    "steps": [
+     "8 + 1 = 9",
+     "put 9 between 8 and 1",
+     "= 891"
+    ],
+    "answer_voice": "Here's the trick! Add the digits: nine. Put it in the middle. That's eight hundred and ninety-one!",
+    "tag": "POP QUIZ!",
+    "question": "81 × 11",
+    "answer": 891
+   }
+  }
+ },
+ {
+  "video": 14,
+  "title": "Speed Maths #14: Can Your Brain Keep Up?",
+  "levels": "3-6",
+  "rage": true,
+  "hook": {
+   "text": "Bet a kid keeps up better than you!",
+   "voice": "Bet a kid keeps up better than you!"
+  },
+  "ending": "What was your score out of eight? Comment below!",
+  "sub_style": 1,
+  "thumbnail": "CAN YOUR BRAIN KEEP UP?",
+  "rounds": [
+   {
+    "game": "speed",
+    "level": 3,
+    "start": 8,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 32
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 12",
+      "say": "minus twelve",
+      "value": 20
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 11",
+      "say": "plus eleven",
+      "value": 31
+     }
+    ],
+    "answer_value": 31,
+    "options": [
+     {
+      "value": 26,
+      "ok": false
+     },
+     {
+      "value": 30,
+      "ok": false
+     },
+     {
+      "value": 43,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 31,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.8,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 3,
+    "start": 8,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 10",
+      "say": "plus ten",
+      "value": 18
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 36
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 9",
+      "say": "minus nine",
+      "value": 27
+     }
+    ],
+    "answer_value": 27,
+    "options": [
+     {
+      "value": 27,
+      "ok": true
+     },
+     {
+      "value": 29,
+      "ok": false
+     },
+     {
+      "value": 28,
+      "ok": false
+     },
+     {
+      "value": 9,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.8,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 4,
+    "start": 9,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 3",
+      "say": "minus three",
+      "value": 6
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 2",
+      "say": "divided by two",
+      "value": 3
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 9",
+      "say": "plus nine",
+      "value": 12
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 3",
+      "say": "minus three",
+      "value": 9
+     }
+    ],
+    "answer_value": 9,
+    "options": [
+     {
+      "value": 8,
+      "ok": false
+     },
+     {
+      "value": 7,
+      "ok": false
+     },
+     {
+      "value": 12,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 9,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.6,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 4,
+    "start": 4,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 11",
+      "say": "plus eleven",
+      "value": 15
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 30
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 2",
+      "say": "minus two",
+      "value": 28
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 7",
+      "say": "divided by seven",
+      "value": 4
+     }
+    ],
+    "answer_value": 4,
+    "options": [
+     {
+      "value": 28,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 9,
+      "ok": false
+     },
+     {
+      "value": 7,
+      "ok": false
+     },
+     {
+      "value": 4,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.6,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 5,
+    "start": 6,
+    "steps": [
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 6",
+      "say": "divided by six",
+      "value": 1
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 6",
+      "say": "plus six",
+      "value": 7
+     },
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 49
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 98
+     }
+    ],
+    "answer_value": 98,
+    "options": [
+     {
+      "value": 98,
+      "ok": true
+     },
+     {
+      "value": 288,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 95,
+      "ok": false
+     },
+     {
+      "value": 94,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.5,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 5,
+    "start": 6,
+    "steps": [
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 36
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 3",
+      "say": "minus three",
+      "value": 33
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 66
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 1",
+      "say": "plus one",
+      "value": 67
+     }
+    ],
+    "answer_value": 67,
+    "options": [
+     {
+      "value": 73,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 67,
+      "ok": true
+     },
+     {
+      "value": 68,
+      "ok": false
+     },
+     {
+      "value": 66,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.5,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 6,
+    "start": 8,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 32
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 4",
+      "say": "plus four",
+      "value": 36
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 144
+     },
+     {
+      "op": "r",
+      "n": null,
+      "show": "√",
+      "say": "square root",
+      "value": 12
+     }
+    ],
+    "answer_value": 12,
+    "options": [
+     {
+      "value": 8,
+      "ok": false
+     },
+     {
+      "value": 17,
+      "ok": false
+     },
+     {
+      "value": 144,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 12,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.4,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 6,
+    "start": 9,
+    "steps": [
+     {
+      "op": "r",
+      "n": null,
+      "show": "√",
+      "say": "square root",
+      "value": 3
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 9
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 5",
+      "say": "minus five",
+      "value": 4
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 20
+     }
+    ],
+    "answer_value": 20,
+    "options": [
+     {
+      "value": 20,
+      "ok": true
+     },
+     {
+      "value": 110,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 10,
+      "ok": false
+     },
+     {
+      "value": 17,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.4,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 55 × 55?",
+    "voice": "Pop quiz! What is fifty-five times fifty-five? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "55 × 55 = 3025",
+    "steps": [
+     "5 × 6 = 30",
+     "then write 25 after it",
+     "= 3025"
+    ],
+    "answer_voice": "Here's the trick! For a number ending in five, take five times six, that's thirty, then put twenty-five on the end. Three thousand and twenty-five!",
+    "tag": "POP QUIZ!",
+    "question": "55 × 55",
+    "answer": 3025
+   }
+  }
+ },
+ {
+  "video": 15,
+  "title": "Speed Maths #15: Most People Lose Count at Level 7!",
+  "levels": "5-8",
+  "rage": true,
+  "hook": {
+   "text": "Bet a kid keeps up better than you!",
+   "voice": "Bet a kid keeps up better than you!"
+  },
+  "ending": "What was your score out of eight? Comment below!",
+  "sub_style": 1,
+  "thumbnail": "MOST PEOPLE LOSE COUNT AT LEVEL 7!",
+  "rounds": [
+   {
+    "game": "speed",
+    "level": 5,
+    "start": 12,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 11",
+      "say": "minus eleven",
+      "value": 1
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 10",
+      "say": "plus ten",
+      "value": 11
+     },
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 121
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 5",
+      "say": "plus five",
+      "value": 126
+     }
+    ],
+    "answer_value": 126,
+    "options": [
+     {
+      "value": 124,
+      "ok": false
+     },
+     {
+      "value": 122,
+      "ok": false
+     },
+     {
+      "value": 126,
+      "ok": true
+     },
+     {
+      "value": 16,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.5,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 5,
+    "start": 9,
+    "steps": [
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 81
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 4",
+      "say": "minus four",
+      "value": 77
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 11",
+      "say": "plus eleven",
+      "value": 88
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 2",
+      "say": "divided by two",
+      "value": 44
+     }
+    ],
+    "answer_value": 44,
+    "options": [
+     {
+      "value": 39,
+      "ok": false
+     },
+     {
+      "value": 43,
+      "ok": false
+     },
+     {
+      "value": 44,
+      "ok": true
+     },
+     {
+      "value": 46,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.5,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 6,
+    "start": 5,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 25
+     },
+     {
+      "op": "r",
+      "n": null,
+      "show": "√",
+      "say": "square root",
+      "value": 5
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 20
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 5",
+      "say": "minus five",
+      "value": 15
+     }
+    ],
+    "answer_value": 15,
+    "options": [
+     {
+      "value": 20,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 15,
+      "ok": true
+     },
+     {
+      "value": 18,
+      "ok": false
+     },
+     {
+      "value": 25,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.4,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 6,
+    "start": 5,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 15
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 1",
+      "say": "plus one",
+      "value": 16
+     },
+     {
+      "op": "r",
+      "n": null,
+      "show": "√",
+      "say": "square root",
+      "value": 4
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 12
+     }
+    ],
+    "answer_value": 12,
+    "options": [
+     {
+      "value": 48,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 10,
+      "ok": false
+     },
+     {
+      "value": 12,
+      "ok": true
+     },
+     {
+      "value": 9,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.4,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 7,
+    "start": 8,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 6",
+      "say": "minus six",
+      "value": 2
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 10
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 6",
+      "say": "minus six",
+      "value": 4
+     },
+     {
+      "op": "!",
+      "n": null,
+      "show": "!",
+      "say": "factorial",
+      "value": 24
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 7",
+      "say": "plus seven",
+      "value": 31
+     }
+    ],
+    "answer_value": 31,
+    "options": [
+     {
+      "value": 11,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 31,
+      "ok": true
+     },
+     {
+      "value": 26,
+      "ok": false
+     },
+     {
+      "value": 36,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.3,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 7,
+    "start": 3,
+    "steps": [
+     {
+      "op": "!",
+      "n": null,
+      "show": "!",
+      "say": "factorial",
+      "value": 6
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 30
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 120
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 7",
+      "say": "plus seven",
+      "value": 127
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 9",
+      "say": "minus nine",
+      "value": 118
+     }
+    ],
+    "answer_value": 118,
+    "options": [
+     {
+      "value": 117,
+      "ok": false
+     },
+     {
+      "value": 118,
+      "ok": true
+     },
+     {
+      "value": 113,
+      "ok": false
+     },
+     {
+      "value": 127,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.3,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 8,
+    "start": 2,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 4
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 12
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "50%",
+      "say": "fifty percent of that",
+      "value": 6
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 30
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "50%",
+      "say": "fifty percent of that",
+      "value": 15
+     }
+    ],
+    "answer_value": 15,
+    "options": [
+     {
+      "value": 10,
+      "ok": false
+     },
+     {
+      "value": 15,
+      "ok": true
+     },
+     {
+      "value": 30,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 5,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.2,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 8,
+    "start": 10,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 20
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "10%",
+      "say": "ten percent of that",
+      "value": 2
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 8
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 3",
+      "say": "plus three",
+      "value": 11
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 44
+     }
+    ],
+    "answer_value": 44,
+    "options": [
+     {
+      "value": 44,
+      "ok": true
+     },
+     {
+      "value": 45,
+      "ok": false
+     },
+     {
+      "value": 28,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 39,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.2,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 101 × 101?",
+    "voice": "Pop quiz! What is one hundred and one times one hundred and one? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "101 × 101 = 10201",
+    "steps": [
+     "= (100 + 1) × (100 + 1)",
+     "= 10000 + 200 + 1",
+     "= 10201"
+    ],
+    "answer_voice": "Here's the trick! One hundred and one is a hundred plus one. So it's ten thousand, plus two hundred, plus one. That's ten thousand two hundred and one!",
+    "tag": "POP QUIZ!",
+    "question": "101 × 101",
+    "answer": 10201
+   }
+  }
+ },
+ {
+  "video": 16,
+  "title": "Speed Maths #16: No Calculator Allowed!",
+  "levels": "7-10",
+  "rage": false,
+  "hook": {
+   "text": "Numbers flash fast. Can your brain keep up?",
+   "voice": "Numbers flash fast. Can your brain keep up?"
+  },
+  "ending": "What was your score out of eight? Comment below!",
+  "sub_style": 2,
+  "thumbnail": "NO CALCULATOR ALLOWED!",
+  "rounds": [
+   {
+    "game": "speed",
+    "level": 7,
+    "start": 3,
+    "steps": [
+     {
+      "op": "!",
+      "n": null,
+      "show": "!",
+      "say": "factorial",
+      "value": 6
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 24
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 2",
+      "say": "minus two",
+      "value": 22
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 66
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 4",
+      "say": "plus four",
+      "value": 70
+     }
+    ],
+    "answer_value": 70,
+    "options": [
+     {
+      "value": 72,
+      "ok": false
+     },
+     {
+      "value": 70,
+      "ok": true
+     },
+     {
+      "value": 76,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 67,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.3,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 7,
+    "start": 3,
+    "steps": [
+     {
+      "op": "!",
+      "n": null,
+      "show": "!",
+      "say": "factorial",
+      "value": 6
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 24
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 48
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 10",
+      "say": "plus ten",
+      "value": 58
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 4",
+      "say": "plus four",
+      "value": 62
+     }
+    ],
+    "answer_value": 62,
+    "options": [
+     {
+      "value": 38,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 62,
+      "ok": true
+     },
+     {
+      "value": 57,
+      "ok": false
+     },
+     {
+      "value": 63,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.3,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 8,
+    "start": 8,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 6",
+      "say": "minus six",
+      "value": 2
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 10
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "20%",
+      "say": "twenty percent of that",
+      "value": 2
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 10",
+      "say": "plus ten",
+      "value": 12
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 2",
+      "say": "divided by two",
+      "value": 6
+     }
+    ],
+    "answer_value": 6,
+    "options": [
+     {
+      "value": 2,
+      "ok": false
+     },
+     {
+      "value": 12,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 6,
+      "ok": true
+     },
+     {
+      "value": 1,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.2,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 8,
+    "start": 4,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 11",
+      "say": "plus eleven",
+      "value": 15
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 5",
+      "say": "minus five",
+      "value": 10
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 2",
+      "say": "divided by two",
+      "value": 5
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 11",
+      "say": "plus eleven",
+      "value": 16
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "25%",
+      "say": "twenty-five percent of that",
+      "value": 4
+     }
+    ],
+    "answer_value": 4,
+    "options": [
+     {
+      "value": 5,
+      "ok": false
+     },
+     {
+      "value": 16,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 4,
+      "ok": true
+     },
+     {
+      "value": 1,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.2,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 9,
+    "start": 10,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 12",
+      "say": "plus twelve",
+      "value": 22
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 4",
+      "say": "minus four",
+      "value": 18
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 6",
+      "say": "divided by six",
+      "value": 3
+     },
+     {
+      "op": "c",
+      "n": null,
+      "show": "³",
+      "say": "cubed",
+      "value": 27
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 54
+     }
+    ],
+    "answer_value": 54,
+    "options": [
+     {
+      "value": 54,
+      "ok": true
+     },
+     {
+      "value": 6,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 56,
+      "ok": false
+     },
+     {
+      "value": 52,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.2,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 9,
+    "start": 2,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 8
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 16
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 5",
+      "say": "minus five",
+      "value": 11
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 9",
+      "say": "minus nine",
+      "value": 2
+     },
+     {
+      "op": "c",
+      "n": null,
+      "show": "³",
+      "say": "cubed",
+      "value": 8
+     }
+    ],
+    "answer_value": 8,
+    "options": [
+     {
+      "value": 12,
+      "ok": false
+     },
+     {
+      "value": 2,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 8,
+      "ok": true
+     },
+     {
+      "value": 7,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.2,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 10,
+    "start": 8,
+    "steps": [
+     {
+      "op": "%",
+      "n": null,
+      "show": "25%",
+      "say": "twenty-five percent of that",
+      "value": 2
+     },
+     {
+      "op": "c",
+      "n": null,
+      "show": "³",
+      "say": "cubed",
+      "value": 8
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "25%",
+      "say": "twenty-five percent of that",
+      "value": 2
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 8
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 9",
+      "say": "plus nine",
+      "value": 17
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 4",
+      "say": "minus four",
+      "value": 13
+     }
+    ],
+    "answer_value": 13,
+    "options": [
+     {
+      "value": 13,
+      "ok": true
+     },
+     {
+      "value": 10,
+      "ok": false
+     },
+     {
+      "value": 16,
+      "ok": false
+     },
+     {
+      "value": 4,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.1,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 10,
+    "start": 6,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 2",
+      "say": "plus two",
+      "value": 8
+     },
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 64
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "25%",
+      "say": "twenty-five percent of that",
+      "value": 16
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 3",
+      "say": "plus three",
+      "value": 19
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 95
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 4",
+      "say": "plus four",
+      "value": 99
+     }
+    ],
+    "answer_value": 99,
+    "options": [
+     {
+      "value": 29,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 99,
+      "ok": true
+     },
+     {
+      "value": 95,
+      "ok": false
+     },
+     {
+      "value": 98,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.1,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 92 × 88?",
+    "voice": "Pop quiz! What is ninety-two times eighty-eight? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "92 × 88 = 8096",
+    "steps": [
+     "= (90 + 2) × (90 − 2)",
+     "= 8100 − 4",
+     "= 8096"
+    ],
+    "answer_voice": "Here's the trick! It's ninety plus two, times ninety minus two. That's ninety squared minus two squared: eight thousand one hundred minus four, so eight thousand and ninety-six!",
+    "tag": "POP QUIZ!",
+    "question": "92 × 88",
+    "answer": 8096
+   }
+  }
+ },
+ {
+  "video": 17,
+  "title": "Speed Maths #17: Think Fast!",
+  "levels": "1-4",
+  "rage": false,
+  "hook": {
+   "text": "Numbers flash fast. Can your brain keep up?",
+   "voice": "Numbers flash fast. Can your brain keep up?"
+  },
+  "ending": "What was your score out of eight? Comment below!",
+  "sub_style": 0,
+  "thumbnail": "THINK FAST!",
+  "rounds": [
+   {
+    "game": "speed",
+    "level": 1,
+    "start": 5,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 2",
+      "say": "minus two",
+      "value": 3
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 6",
+      "say": "plus six",
+      "value": 9
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 4",
+      "say": "plus four",
+      "value": 13
+     }
+    ],
+    "answer_value": 13,
+    "options": [
+     {
+      "value": 11,
+      "ok": false
+     },
+     {
+      "value": 15,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 9,
+      "ok": false
+     },
+     {
+      "value": 13,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 2.0,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 1,
+    "start": 8,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 3",
+      "say": "minus three",
+      "value": 5
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 2",
+      "say": "minus two",
+      "value": 3
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 6",
+      "say": "plus six",
+      "value": 9
+     }
+    ],
+    "answer_value": 9,
+    "options": [
+     {
+      "value": 14,
+      "ok": false
+     },
+     {
+      "value": 8,
+      "ok": false
+     },
+     {
+      "value": 3,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 9,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 2.0,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 2,
+    "start": 3,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 16",
+      "say": "plus sixteen",
+      "value": 19
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 12",
+      "say": "plus twelve",
+      "value": 31
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 8",
+      "say": "minus eight",
+      "value": 23
+     }
+    ],
+    "answer_value": 23,
+    "options": [
+     {
+      "value": 7,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 18,
+      "ok": false
+     },
+     {
+      "value": 13,
+      "ok": false
+     },
+     {
+      "value": 23,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 2.0,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 2,
+    "start": 11,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 17",
+      "say": "plus seventeen",
+      "value": 28
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 2",
+      "say": "minus two",
+      "value": 26
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 2",
+      "say": "minus two",
+      "value": 24
+     }
+    ],
+    "answer_value": 24,
+    "options": [
+     {
+      "value": 23,
+      "ok": false
+     },
+     {
+      "value": 24,
+      "ok": true
+     },
+     {
+      "value": 14,
+      "ok": false
+     },
+     {
+      "value": 7,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 2.0,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 3,
+    "start": 11,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 44
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 4",
+      "say": "minus four",
+      "value": 40
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 8",
+      "say": "plus eight",
+      "value": 48
+     }
+    ],
+    "answer_value": 48,
+    "options": [
+     {
+      "value": 48,
+      "ok": true
+     },
+     {
+      "value": 50,
+      "ok": false
+     },
+     {
+      "value": 40,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 38,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.8,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 3,
+    "start": 9,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 12",
+      "say": "plus twelve",
+      "value": 21
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 84
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 9",
+      "say": "plus nine",
+      "value": 93
+     }
+    ],
+    "answer_value": 93,
+    "options": [
+     {
+      "value": 88,
+      "ok": false
+     },
+     {
+      "value": 93,
+      "ok": true
+     },
+     {
+      "value": 30,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 94,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.8,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 4,
+    "start": 12,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 3",
+      "say": "plus three",
+      "value": 15
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 3",
+      "say": "divided by three",
+      "value": 5
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 2",
+      "say": "plus two",
+      "value": 7
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 6",
+      "say": "plus six",
+      "value": 13
+     }
+    ],
+    "answer_value": 13,
+    "options": [
+     {
+      "value": 10,
+      "ok": false
+     },
+     {
+      "value": 12,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 23,
+      "ok": false
+     },
+     {
+      "value": 13,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.6,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 4,
+    "start": 10,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 6",
+      "say": "plus six",
+      "value": 16
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 4",
+      "say": "divided by four",
+      "value": 4
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 6",
+      "say": "plus six",
+      "value": 10
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 20
+     }
+    ],
+    "answer_value": 20,
+    "options": [
+     {
+      "value": 10,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 16,
+      "ok": false
+     },
+     {
+      "value": 30,
+      "ok": false
+     },
+     {
+      "value": 20,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.6,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 588 × 5?",
+    "voice": "Pop quiz! What is five hundred and eighty-eight times five? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "588 × 5 = 2940",
+    "steps": [
+     "= 588 × 10 ÷ 2",
+     "= 5880 ÷ 2",
+     "= 2940"
+    ],
+    "answer_voice": "Here's the trick! Times five is times ten, then half. Five thousand eight hundred and eighty, halved, is two thousand nine hundred and forty!",
+    "tag": "POP QUIZ!",
+    "question": "588 × 5",
+    "answer": 2940
+   }
+  }
+ },
+ {
+  "video": 18,
+  "title": "Speed Maths #18: Kids vs Adults: Who Is Faster?",
+  "levels": "3-6",
+  "rage": true,
+  "hook": {
+   "text": "Adults, no fingers allowed!",
+   "voice": "Adults, no fingers allowed!"
+  },
+  "ending": "What was your score out of eight? Comment below!",
+  "sub_style": 2,
+  "thumbnail": "KIDS VS ADULTS: WHO'S FASTER?",
+  "rounds": [
+   {
+    "game": "speed",
+    "level": 3,
+    "start": 11,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 11",
+      "say": "plus eleven",
+      "value": 22
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 44
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 88
+     }
+    ],
+    "answer_value": 88,
+    "options": [
+     {
+      "value": 91,
+      "ok": false
+     },
+     {
+      "value": 88,
+      "ok": true
+     },
+     {
+      "value": 83,
+      "ok": false
+     },
+     {
+      "value": 44,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.8,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 3,
+    "start": 8,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 4",
+      "say": "plus four",
+      "value": 12
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 1",
+      "say": "plus one",
+      "value": 13
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 65
+     }
+    ],
+    "answer_value": 65,
+    "options": [
+     {
+      "value": 60,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 64,
+      "ok": false
+     },
+     {
+      "value": 66,
+      "ok": false
+     },
+     {
+      "value": 65,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.8,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 4,
+    "start": 11,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 3",
+      "say": "minus three",
+      "value": 8
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 1",
+      "say": "plus one",
+      "value": 9
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 6",
+      "say": "minus six",
+      "value": 3
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 3",
+      "say": "divided by three",
+      "value": 1
+     }
+    ],
+    "answer_value": 1,
+    "options": [
+     {
+      "value": 1,
+      "ok": true
+     },
+     {
+      "value": 11,
+      "ok": false
+     },
+     {
+      "value": 5,
+      "ok": false
+     },
+     {
+      "value": 2,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.6,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 4,
+    "start": 6,
+    "steps": [
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 2",
+      "say": "divided by two",
+      "value": 3
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 11",
+      "say": "plus eleven",
+      "value": 14
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 42
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 11",
+      "say": "minus eleven",
+      "value": 31
+     }
+    ],
+    "answer_value": 31,
+    "options": [
+     {
+      "value": 31,
+      "ok": true
+     },
+     {
+      "value": 33,
+      "ok": false
+     },
+     {
+      "value": 41,
+      "ok": false
+     },
+     {
+      "value": 3,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.6,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 5,
+    "start": 8,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 7",
+      "say": "minus seven",
+      "value": 1
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 3
+     },
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 9
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 9",
+      "say": "plus nine",
+      "value": 18
+     }
+    ],
+    "answer_value": 18,
+    "options": [
+     {
+      "value": 23,
+      "ok": false
+     },
+     {
+      "value": 19,
+      "ok": false
+     },
+     {
+      "value": 18,
+      "ok": true
+     },
+     {
+      "value": 9,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.5,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 5,
+    "start": 11,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 4",
+      "say": "plus four",
+      "value": 15
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 11",
+      "say": "minus eleven",
+      "value": 4
+     },
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 16
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 2",
+      "say": "minus two",
+      "value": 14
+     }
+    ],
+    "answer_value": 14,
+    "options": [
+     {
+      "value": 16,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 15,
+      "ok": false
+     },
+     {
+      "value": 14,
+      "ok": true
+     },
+     {
+      "value": 17,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.5,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 6,
+    "start": 11,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 10",
+      "say": "minus ten",
+      "value": 1
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 4
+     },
+     {
+      "op": "r",
+      "n": null,
+      "show": "√",
+      "say": "square root",
+      "value": 2
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 9",
+      "say": "plus nine",
+      "value": 11
+     }
+    ],
+    "answer_value": 11,
+    "options": [
+     {
+      "value": 8,
+      "ok": false
+     },
+     {
+      "value": 11,
+      "ok": true
+     },
+     {
+      "value": 13,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 10,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.4,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 6,
+    "start": 6,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 10",
+      "say": "plus ten",
+      "value": 16
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 8",
+      "say": "divided by eight",
+      "value": 2
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 2",
+      "say": "plus two",
+      "value": 4
+     },
+     {
+      "op": "r",
+      "n": null,
+      "show": "√",
+      "say": "square root",
+      "value": 2
+     }
+    ],
+    "answer_value": 2,
+    "options": [
+     {
+      "value": 2,
+      "ok": true
+     },
+     {
+      "value": 4,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 3,
+      "ok": false
+     },
+     {
+      "value": 5,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.4,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 33 × 99?",
+    "voice": "Pop quiz! What is thirty-three times ninety-nine? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "33 × 99 = 3267",
+    "steps": [
+     "= 33 × 100 − 33",
+     "= 3300 − 33",
+     "= 3267"
+    ],
+    "answer_voice": "Here's the trick! Times ninety-nine is times a hundred, minus once. Three thousand three hundred minus thirty-three is three thousand two hundred and sixty-seven!",
+    "tag": "POP QUIZ!",
+    "question": "33 × 99",
+    "answer": 3267
+   }
+  }
+ },
+ {
+  "video": 19,
+  "title": "Speed Maths #19: Only Sharp Minds Finish Level 8!",
+  "levels": "5-8",
+  "rage": true,
+  "hook": {
+   "text": "Kids are faster at this. Prove them wrong!",
+   "voice": "Kids are faster at this. Prove them wrong!"
+  },
+  "ending": "What was your score out of eight? Comment below!",
+  "sub_style": 1,
+  "thumbnail": "ONLY SHARP MINDS FINISH LEVEL 8!",
+  "rounds": [
+   {
+    "game": "speed",
+    "level": 5,
+    "start": 8,
+    "steps": [
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 64
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 8",
+      "say": "divided by eight",
+      "value": 8
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 2",
+      "say": "minus two",
+      "value": 6
+     },
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 36
+     }
+    ],
+    "answer_value": 36,
+    "options": [
+     {
+      "value": 36,
+      "ok": true
+     },
+     {
+      "value": 6,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 33,
+      "ok": false
+     },
+     {
+      "value": 46,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.5,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 5,
+    "start": 3,
+    "steps": [
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 9
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 7",
+      "say": "minus seven",
+      "value": 2
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 10
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 2",
+      "say": "plus two",
+      "value": 12
+     }
+    ],
+    "answer_value": 12,
+    "options": [
+     {
+      "value": 12,
+      "ok": true
+     },
+     {
+      "value": 10,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 7,
+      "ok": false
+     },
+     {
+      "value": 15,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.5,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 6,
+    "start": 8,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 40
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 3",
+      "say": "minus three",
+      "value": 37
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 12",
+      "say": "plus twelve",
+      "value": 49
+     },
+     {
+      "op": "r",
+      "n": null,
+      "show": "√",
+      "say": "square root",
+      "value": 7
+     }
+    ],
+    "answer_value": 7,
+    "options": [
+     {
+      "value": 49,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 7,
+      "ok": true
+     },
+     {
+      "value": 2,
+      "ok": false
+     },
+     {
+      "value": 3,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.4,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 6,
+    "start": 9,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 4",
+      "say": "minus four",
+      "value": 5
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 11",
+      "say": "plus eleven",
+      "value": 16
+     },
+     {
+      "op": "r",
+      "n": null,
+      "show": "√",
+      "say": "square root",
+      "value": 4
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 10",
+      "say": "plus ten",
+      "value": 14
+     }
+    ],
+    "answer_value": 14,
+    "options": [
+     {
+      "value": 4,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 10,
+      "ok": false
+     },
+     {
+      "value": 14,
+      "ok": true
+     },
+     {
+      "value": 11,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.4,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 7,
+    "start": 3,
+    "steps": [
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 15
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 11",
+      "say": "minus eleven",
+      "value": 4
+     },
+     {
+      "op": "!",
+      "n": null,
+      "show": "!",
+      "say": "factorial",
+      "value": 24
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 1",
+      "say": "minus one",
+      "value": 23
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 2",
+      "say": "times two",
+      "value": 46
+     }
+    ],
+    "answer_value": 46,
+    "options": [
+     {
+      "value": 44,
+      "ok": false
+     },
+     {
+      "value": 46,
+      "ok": true
+     },
+     {
+      "value": 23,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 42,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.3,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 7,
+    "start": 9,
+    "steps": [
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 6",
+      "say": "minus six",
+      "value": 3
+     },
+     {
+      "op": "!",
+      "n": null,
+      "show": "!",
+      "say": "factorial",
+      "value": 6
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 9",
+      "say": "plus nine",
+      "value": 15
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 9",
+      "say": "minus nine",
+      "value": 6
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 5",
+      "say": "plus five",
+      "value": 11
+     }
+    ],
+    "answer_value": 11,
+    "options": [
+     {
+      "value": 11,
+      "ok": true
+     },
+     {
+      "value": 20,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 6,
+      "ok": false
+     },
+     {
+      "value": 13,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.3,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 8,
+    "start": 11,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 8",
+      "say": "plus eight",
+      "value": 19
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 1",
+      "say": "minus one",
+      "value": 18
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 12",
+      "say": "plus twelve",
+      "value": 30
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "10%",
+      "say": "ten percent of that",
+      "value": 3
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 12
+     }
+    ],
+    "answer_value": 12,
+    "options": [
+     {
+      "value": 12,
+      "ok": true
+     },
+     {
+      "value": 120,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 2,
+      "ok": false
+     },
+     {
+      "value": 22,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.2,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 8,
+    "start": 7,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 8",
+      "say": "plus eight",
+      "value": 15
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "20%",
+      "say": "twenty percent of that",
+      "value": 3
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 1",
+      "say": "plus one",
+      "value": 4
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 9",
+      "say": "plus nine",
+      "value": 13
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 9",
+      "say": "plus nine",
+      "value": 22
+     }
+    ],
+    "answer_value": 22,
+    "options": [
+     {
+      "value": 22,
+      "ok": true
+     },
+     {
+      "value": 12,
+      "ok": false
+     },
+     {
+      "value": 13,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 23,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.2,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 96 × 25?",
+    "voice": "Pop quiz! What is ninety-six times twenty-five? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "96 × 25 = 2400",
+    "steps": [
+     "= 96 ÷ 4 × 100",
+     "= 24 × 100",
+     "= 2400"
+    ],
+    "answer_voice": "Here's the trick! Times twenty-five is the same as divide by four, times a hundred. Ninety-six divided by four is twenty-four. That's two thousand four hundred!",
+    "tag": "POP QUIZ!",
+    "question": "96 × 25",
+    "answer": 2400
+   }
+  }
+ },
+ {
+  "video": 20,
+  "title": "Speed Maths #20: Faster Every Round!",
+  "levels": "7-10",
+  "rage": false,
+  "hook": {
+   "text": "Numbers flash fast. Can your brain keep up?",
+   "voice": "Numbers flash fast. Can your brain keep up?"
+  },
+  "ending": "What was your score out of eight? Comment below!",
+  "sub_style": 0,
+  "thumbnail": "FASTER EVERY ROUND!",
+  "rounds": [
+   {
+    "game": "speed",
+    "level": 7,
+    "start": 4,
+    "steps": [
+     {
+      "op": "!",
+      "n": null,
+      "show": "!",
+      "say": "factorial",
+      "value": 24
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 9",
+      "say": "minus nine",
+      "value": 15
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 45
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 11",
+      "say": "minus eleven",
+      "value": 34
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 2",
+      "say": "minus two",
+      "value": 32
+     }
+    ],
+    "answer_value": 32,
+    "options": [
+     {
+      "value": 59,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 30,
+      "ok": false
+     },
+     {
+      "value": 34,
+      "ok": false
+     },
+     {
+      "value": 32,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.3,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 7,
+    "start": 7,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 10",
+      "say": "plus ten",
+      "value": 17
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 5",
+      "say": "minus five",
+      "value": 12
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 8",
+      "say": "minus eight",
+      "value": 4
+     },
+     {
+      "op": "!",
+      "n": null,
+      "show": "!",
+      "say": "factorial",
+      "value": 24
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 4",
+      "say": "minus four",
+      "value": 20
+     }
+    ],
+    "answer_value": 20,
+    "options": [
+     {
+      "value": 19,
+      "ok": false
+     },
+     {
+      "value": 24,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 23,
+      "ok": false
+     },
+     {
+      "value": 20,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.3,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 8,
+    "start": 2,
+    "steps": [
+     {
+      "op": "%",
+      "n": null,
+      "show": "50%",
+      "say": "fifty percent of that",
+      "value": 1
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 3
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 1",
+      "say": "plus one",
+      "value": 4
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 8",
+      "say": "plus eight",
+      "value": 12
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 9",
+      "say": "minus nine",
+      "value": 3
+     }
+    ],
+    "answer_value": 3,
+    "options": [
+     {
+      "value": 1,
+      "ok": false
+     },
+     {
+      "value": 7,
+      "ok": false
+     },
+     {
+      "value": 3,
+      "ok": true
+     },
+     {
+      "value": 6,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.2,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 8,
+    "start": 10,
+    "steps": [
+     {
+      "op": "%",
+      "n": null,
+      "show": "50%",
+      "say": "fifty percent of that",
+      "value": 5
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 25
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "20%",
+      "say": "twenty percent of that",
+      "value": 5
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 4",
+      "say": "times four",
+      "value": 20
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 100
+     }
+    ],
+    "answer_value": 100,
+    "options": [
+     {
+      "value": 110,
+      "ok": false
+     },
+     {
+      "value": 100,
+      "ok": true
+     },
+     {
+      "value": 99,
+      "ok": false
+     },
+     {
+      "value": 20,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 1,
+    "step_seconds": 1.2,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 9,
+    "start": 3,
+    "steps": [
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 3",
+      "say": "plus three",
+      "value": 6
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 3",
+      "say": "minus three",
+      "value": 3
+     },
+     {
+      "op": "c",
+      "n": null,
+      "show": "³",
+      "say": "cubed",
+      "value": 27
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 6",
+      "say": "minus six",
+      "value": 21
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 3",
+      "say": "plus three",
+      "value": 24
+     }
+    ],
+    "answer_value": 24,
+    "options": [
+     {
+      "value": 30,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 27,
+      "ok": false
+     },
+     {
+      "value": 29,
+      "ok": false
+     },
+     {
+      "value": 24,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "step_seconds": 1.2,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 9,
+    "start": 4,
+    "steps": [
+     {
+      "op": "c",
+      "n": null,
+      "show": "³",
+      "say": "cubed",
+      "value": 64
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 12",
+      "say": "plus twelve",
+      "value": 76
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 11",
+      "say": "minus eleven",
+      "value": 65
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 3",
+      "say": "times three",
+      "value": 195
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 7",
+      "say": "minus seven",
+      "value": 188
+     }
+    ],
+    "answer_value": 188,
+    "options": [
+     {
+      "value": 190,
+      "ok": false
+     },
+     {
+      "value": 184,
+      "ok": false
+     },
+     {
+      "value": 188,
+      "ok": true
+     },
+     {
+      "value": 195,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.2,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 10,
+    "start": 9,
+    "steps": [
+     {
+      "op": "s",
+      "n": null,
+      "show": "²",
+      "say": "squared",
+      "value": 81
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 3",
+      "say": "divided by three",
+      "value": 27
+     },
+     {
+      "op": "/",
+      "n": null,
+      "show": "÷ 3",
+      "say": "divided by three",
+      "value": 9
+     },
+     {
+      "op": "r",
+      "n": null,
+      "show": "√",
+      "say": "square root",
+      "value": 3
+     },
+     {
+      "op": "!",
+      "n": null,
+      "show": "!",
+      "say": "factorial",
+      "value": 6
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 3",
+      "say": "plus three",
+      "value": 9
+     }
+    ],
+    "answer_value": 9,
+    "options": [
+     {
+      "value": 9,
+      "ok": true
+     },
+     {
+      "value": 13,
+      "ok": false
+     },
+     {
+      "value": 6,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 8,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "step_seconds": 1.1,
+    "time": 10
+   },
+   {
+    "game": "speed",
+    "level": 10,
+    "start": 3,
+    "steps": [
+     {
+      "op": "!",
+      "n": null,
+      "show": "!",
+      "say": "factorial",
+      "value": 6
+     },
+     {
+      "op": "-",
+      "n": null,
+      "show": "− 2",
+      "say": "minus two",
+      "value": 4
+     },
+     {
+      "op": "r",
+      "n": null,
+      "show": "√",
+      "say": "square root",
+      "value": 2
+     },
+     {
+      "op": "+",
+      "n": null,
+      "show": "+ 6",
+      "say": "plus six",
+      "value": 8
+     },
+     {
+      "op": "%",
+      "n": null,
+      "show": "50%",
+      "say": "fifty percent of that",
+      "value": 4
+     },
+     {
+      "op": "x",
+      "n": null,
+      "show": "× 5",
+      "say": "times five",
+      "value": 20
+     }
+    ],
+    "answer_value": 20,
+    "options": [
+     {
+      "value": 25,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "value": 18,
+      "ok": false
+     },
+     {
+      "value": 20,
+      "ok": true
+     },
+     {
+      "value": 17,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "step_seconds": 1.1,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 91 × 11?",
+    "voice": "Pop quiz! What is ninety-one times eleven? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "91 × 11 = 1001",
+    "steps": [
+     "9 + 1 = 10",
+     "9 + 1 = 10, then 0, then 1",
+     "= 1001"
+    ],
+    "answer_voice": "Here's the trick! Add the digits: nine plus one is ten. Put the zero in the middle and carry the one. That's one thousand and one!",
+    "tag": "POP QUIZ!",
+    "question": "91 × 11",
+    "answer": 1001
+   }
+  }
+ }
+]

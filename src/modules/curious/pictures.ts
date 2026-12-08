@@ -6,9 +6,10 @@ import type Anthropic from "@anthropic-ai/sdk";
 import { UserError } from "@/core/action";
 import { canvaConnection, canvaPicture, withCanva, type PictureShape } from "@/modules/chaos/canva";
 import { askClaude } from "@/modules/chaos/generate";
+import { COMMONS_UA, commonsCredit, downloadCommons, searchCommons as searchCommonsShared, type CommonsPhoto } from "@/modules/media/wikimedia";
 import { PYTHON } from "@/modules/chaos/jobs";
 import { canvaToday, LIMIT_MESSAGE, usageFor } from "@/modules/chaos/usage";
-import { getDraft, getItem, itemDir, logEvent, pictureFile, saveCredit, savePicture } from "./store";
+import { getDraft, getItem, itemDir, logEvent, noPicture, pictureFile, saveCredit, savePicture } from "./store";
 
 // Pictures made for Rahul instead of uploaded (7 Dec 2026, "create images via Canva, create images via
 // Claude, upload images"):
@@ -76,7 +77,7 @@ function wanted(id: string, slot: string): Want {
 /** The fact pictures (first pictures) still missing. */
 export function missingSlots(id: string): string[] {
   const d = getDraft(id);
-  return d ? d.facts.flatMap((_, i) => (pictureFile(id, i + 1) ? [] : [String(i + 1)])) : [];
+  return d ? d.facts.flatMap((_, i) => (pictureFile(id, i + 1) || noPicture(id, i + 1) ? [] : [String(i + 1)])) : [];
 }
 
 /**
@@ -179,77 +180,10 @@ function saveFitted(id: string, slot: string, png: Buffer, square: boolean) {
 
 // ------------------------------------- Claude: a real photo -------------------------------------
 
-const COMMONS = "https://commons.wikimedia.org/w/api.php";
-// Wikimedia asks automated clients to name themselves (no personal details here)
-const UA = { "User-Agent": "RSC-Classroom-CuriousFacts/1.0 (private educational video tool)" };
-/** Free licences that allow use in a YouTube video with a credit line (no NC / ND) */
-const FREE = /^(cc0|public domain|pd\b|no restrictions|cc[ -]by(-sa)?[ -]\d)/i;
-const NOT_FREE = /\bnc\b|\bnd\b|non-?commercial|no ?deriv/i;
-
-type Candidate = { title: string; url: string; preview: string; width: number; height: number; license: string; artist: string };
-
-const strip = (html: string) =>
-  html
-    .replace(/<[^>]*>/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&quot;/g, '"')
-    .replace(/&#0?39;/g, "'")
-    .replace(/&nbsp;/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-
-type CommonsAnswer = {
-  query?: {
-    pages?: Record<
-      string,
-      {
-        title: string;
-        imageinfo?: { thumburl?: string; width: number; height: number; mime: string; extmetadata?: Record<string, { value?: string }> }[];
-      }
-    >;
-  };
-};
-
-async function searchCommons(q: string): Promise<Candidate[]> {
-  const u = new URL(COMMONS);
-  for (const [k, v] of Object.entries({
-    action: "query",
-    format: "json",
-    generator: "search",
-    gsrsearch: `${q} filetype:bitmap`,
-    gsrnamespace: "6",
-    gsrlimit: "12",
-    prop: "imageinfo",
-    iiprop: "url|size|mime|extmetadata",
-    iiurlwidth: "1280",
-    iiextmetadatafilter: "LicenseShortName|Artist|ObjectName",
-  }))
-    u.searchParams.set(k, v);
-  const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(30_000) });
-  if (!r.ok) throw new UserError(`Wikimedia Commons didn't answer (${r.status}).`);
-  const pages = Object.values(((await r.json()) as CommonsAnswer).query?.pages ?? {});
-  const out: Candidate[] = [];
-  for (const p of pages) {
-    const ii = p.imageinfo?.[0];
-    if (!ii?.thumburl || !/^image\/(jpeg|png|webp|tiff)$/.test(ii.mime)) continue;
-    if (Math.min(ii.width, ii.height) < 700) continue; // too small for a video
-    const meta = ii.extmetadata ?? {};
-    const license = strip(meta.LicenseShortName?.value ?? "");
-    if (!FREE.test(license) || NOT_FREE.test(license)) continue;
-    const name = strip(meta.ObjectName?.value ?? "") || p.title.replace(/^File:/, "").replace(/\.\w+$/, "");
-    out.push({
-      title: name,
-      url: ii.thumburl,
-      // Wikimedia serves fixed thumbnail widths; 330 px is one of them and plenty for choosing
-      preview: ii.thumburl.replace(/\/1280px-/, "/330px-"),
-      width: ii.width,
-      height: ii.height,
-      license,
-      artist: strip(meta.Artist?.value ?? "").replace(/^(image|photo(graph)?)\s*:\s*/i, "").slice(0, 80),
-    });
-  }
-  return out;
-}
+// The search itself is shared with every other picture slot (modules/media/wikimedia.ts, 8 Dec)
+type Candidate = CommonsPhoto;
+const UA = COMMONS_UA;
+const searchCommons = (q: string) => searchCommonsShared(q, 12);
 
 const QUERY_SCHEMA = { type: "object", additionalProperties: false, required: ["queries"], properties: { queries: { type: "array", items: { type: "string" } } } };
 const PICK_SCHEMA = { type: "object", additionalProperties: false, required: ["choice", "reason"], properties: { choice: { type: "integer" }, reason: { type: "string" } } };
@@ -305,13 +239,9 @@ async function findPhoto(id: string, slot: string, avoid: Set<string>) {
   };
   const chosen = shown[pick.choice - 1];
   if (!chosen) throw new UserError(`none of the photos fits (${pick.reason.slice(0, 120)})`);
-  const r = await fetch(chosen.url, { headers: UA, signal: AbortSignal.timeout(60_000) });
-  const type = r.headers.get("content-type")?.split(";")[0] ?? "";
-  const ext = { "image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp" }[type];
-  if (!r.ok || !ext) throw new UserError(`couldn't download the photo (${r.status})`);
-  savePicture(id, slot, `photo${ext}`, Buffer.from(await r.arrayBuffer()));
-  const pd = /^(cc0|public domain|pd\b|no restrictions)/i.test(chosen.license);
-  saveCredit(id, slot, `Photo: “${chosen.title}”${chosen.artist ? ` by ${chosen.artist}` : ""}, ${pd ? "public domain" : chosen.license}, via Wikimedia Commons`);
+  const { data, ext } = await downloadCommons(chosen.url);
+  savePicture(id, slot, `photo${ext}`, data);
+  saveCredit(id, slot, commonsCredit(chosen));
   avoid.add(chosen.url);
 }
 

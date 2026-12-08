@@ -1,0 +1,905 @@
+{
+ "_note": "The Slow Change: 3 objects per picture, chosen by eye (Rahul, 8 Dec: 'per photo extract 3 objects only'). seed = a point on the object in the picture's own pixels (1680 x 944); r = how far round the seed the cut-out may reach (it never leaves that box); hue = how far its colour turns (degrees). E-numbers follow the file names in sorted order.",
+ "E1": {
+  "file": "image-MAHdI2YDEZk.png",
+  "place": "world map on a desk",
+  "picks": [
+   {
+    "name": "Australia",
+    "seed": [
+     1300,
+     580
+    ],
+    "r": 170,
+    "hue": 150
+   },
+   {
+    "name": "Africa",
+    "seeds": [
+     [
+      900,
+      480
+     ],
+     [
+      880,
+      560
+     ]
+    ],
+    "box": [
+     800,
+     330,
+     1030,
+     660
+    ],
+    "hue": 200,
+    "htol": 12
+   },
+   {
+    "name": "compass rose",
+    "seed": [
+     210,
+     700
+    ],
+    "r": 110,
+    "hue": 180
+   }
+  ]
+ },
+ "E2": {
+  "file": "image-MAHdI3eJfxU.png",
+  "place": "kitchen",
+  "picks": [
+   {
+    "name": "woman's purple top",
+    "seed": [
+     900,
+     260
+    ],
+    "r": 180,
+    "hue": 150
+   },
+   {
+    "name": "blue cooking pot",
+    "seed": [
+     720,
+     390
+    ],
+    "r": 120,
+    "hue": 180
+   },
+   {
+    "name": "red apple",
+    "seed": [
+     1280,
+     640
+    ],
+    "r": 70,
+    "hue": 110
+   }
+  ]
+ },
+ "E3": {
+  "file": "image-MAHdI3O30og.png",
+  "place": "space",
+  "picks": [
+   {
+    "name": "Saturn",
+    "seed": [
+     280,
+     270
+    ],
+    "r": 260,
+    "hue": 180
+   },
+   {
+    "name": "rocket's red nose",
+    "seeds": [
+     [
+      520,
+      450
+     ],
+     [
+      550,
+      440
+     ]
+    ],
+    "r": 80,
+    "hue": 150,
+    "htol": 8,
+    "vmin": 100,
+    "hint": 0
+   },
+   {
+    "name": "Earth",
+    "r": 80,
+    "hue": 150,
+    "seeds": [
+     [
+      1160,
+      700
+     ],
+     [
+      1140,
+      720
+     ],
+     [
+      1180,
+      680
+     ]
+    ],
+    "vmin": 90,
+    "htol": 40,
+    "smin": 50
+   }
+  ]
+ },
+ "E4": {
+  "file": "image-MAHdI3UQyB8.png",
+  "place": "kitchen baking",
+  "picks": [
+   {
+    "name": "yellow note on the fridge",
+    "seed": [
+     1625,
+     190
+    ],
+    "r": 70,
+    "hue": 200,
+    "hint": 50
+   },
+   {
+    "name": "blue blender",
+    "r": 80,
+    "hue": 200,
+    "seeds": [
+     [
+      1430,
+      430
+     ],
+     [
+      1440,
+      460
+     ]
+    ]
+   },
+   {
+    "name": "pink cupcake picture",
+    "seed": [
+     470,
+     160
+    ],
+    "r": 90,
+    "hue": 150
+   }
+  ]
+ },
+ "E5": {
+  "file": "image-MAHdI58FCY8.png",
+  "place": "office",
+  "picks": [
+   {
+    "name": "woman's purple top",
+    "seed": [
+     320,
+     520
+    ],
+    "r": 200,
+    "hue": 150
+   },
+   {
+    "name": "man's green shirt",
+    "seed": [
+     1420,
+     460
+    ],
+    "r": 180,
+    "hue": 200
+   },
+   {
+    "name": "woman's yellow top",
+    "seed": [
+     1220,
+     380
+    ],
+    "r": 90,
+    "hue": 150,
+    "htol": 6,
+    "smin": 100
+   }
+  ]
+ },
+ "E6": {
+  "file": "image-MAHdI5ddQIg.png",
+  "place": "living room",
+  "picks": [
+   {
+    "name": "yellow cushion",
+    "seed": [
+     530,
+     440
+    ],
+    "r": 130,
+    "hue": 150
+   },
+   {
+    "name": "red cushion",
+    "r": 110,
+    "hue": 200,
+    "seeds": [
+     [
+      1010,
+      440
+     ],
+     [
+      980,
+      420
+     ]
+    ],
+    "htol": 7
+   },
+   {
+    "name": "green armchair",
+    "seed": [
+     150,
+     640
+    ],
+    "r": 260,
+    "hue": 180
+   }
+  ]
+ },
+ "E7": {
+  "file": "image-MAHdI8tX8Ck.png",
+  "place": "student's desk",
+  "picks": [
+   {
+    "name": "red alarm clock",
+    "seeds": [
+     [
+      905,
+      430
+     ],
+     [
+      960,
+      430
+     ]
+    ],
+    "r": 80,
+    "hue": 150,
+    "htol": 7,
+    "smin": 120,
+    "hint": 0
+   },
+   {
+    "name": "pink sticky note",
+    "seed": [
+     850,
+     200
+    ],
+    "r": 80,
+    "hue": 150
+   },
+   {
+    "name": "boy's red jumper",
+    "r": 240,
+    "hue": 200,
+    "seeds": [
+     [
+      1200,
+      560
+     ],
+     [
+      1250,
+      620
+     ]
+    ],
+    "htol": 6,
+    "smin": 110
+   }
+  ]
+ },
+ "E8": {
+  "file": "image-MAHdI9NbhaI.png",
+  "place": "solar system",
+  "picks": [
+   {
+    "name": "Jupiter",
+    "seed": [
+     860,
+     290
+    ],
+    "r": 170,
+    "hue": 180
+   },
+   {
+    "name": "Saturn",
+    "seed": [
+     1160,
+     290
+    ],
+    "r": 200,
+    "hue": 150
+   },
+   {
+    "name": "blue Neptune",
+    "r": 100,
+    "hue": 150,
+    "seeds": [
+     [
+      1590,
+      340
+     ]
+    ],
+    "vmin": 110
+   }
+  ]
+ },
+ "E9": {
+  "file": "image-MAHdI9rJF1o.png",
+  "place": "meeting room",
+  "picks": [
+   {
+    "name": "red bar on the chart",
+    "seed": [
+     970,
+     300
+    ],
+    "r": 90,
+    "hue": 150
+   },
+   {
+    "name": "green bar on the chart",
+    "seed": [
+     850,
+     340
+    ],
+    "r": 70,
+    "hue": 150
+   },
+   {
+    "name": "woman's purple suit",
+    "seed": [
+     320,
+     560
+    ],
+    "r": 160,
+    "hue": 150
+   }
+  ]
+ },
+ "E10": {
+  "file": "image-MAHdI_OnifU.png",
+  "place": "explorers' room",
+  "picks": [
+   {
+    "name": "blue globe",
+    "r": 220,
+    "hue": 150,
+    "seeds": [
+     [
+      1060,
+      420
+     ],
+     [
+      1120,
+      500
+     ]
+    ],
+    "box": [
+     930,
+     280,
+     1300,
+     620
+    ],
+    "vmin": 90
+   },
+   {
+    "name": "boy's red shirt",
+    "r": 140,
+    "hue": 150,
+    "seeds": [
+     [
+      480,
+      330
+     ],
+     [
+      470,
+      380
+     ]
+    ],
+    "htol": 6,
+    "smin": 160,
+    "vmin": 60
+   },
+   {
+    "name": "girl's purple top",
+    "seed": [
+     810,
+     500
+    ],
+    "r": 140,
+    "hue": 150
+   }
+  ]
+ },
+ "E11": {
+  "file": "image-MAHdIhjbr9A.png",
+  "place": "Thai floating market",
+  "mode": "3d",
+  "picks": [
+   {
+    "name": "girl's blue blouse",
+    "seed": [
+     960,
+     373
+    ],
+    "r": 320,
+    "hue": 200,
+    "htol": 12,
+    "smin": 40,
+    "vmin": 25
+   },
+   {
+    "name": "mangoes",
+    "seeds": [
+     [
+      1033,
+      640
+     ],
+     [
+      1300,
+      700
+     ],
+     [
+      1500,
+      760
+     ]
+    ],
+    "box": [
+     820,
+     560,
+     1600,
+     830
+    ],
+    "hue": 330,
+    "htol": 10,
+    "smin": 80,
+    "vmin": 60
+   },
+   {
+    "name": "green coconuts",
+    "seeds": [
+     [
+      1440,
+      470
+     ],
+     [
+      1600,
+      560
+     ],
+     [
+      1400,
+      580
+     ]
+    ],
+    "box": [
+     1330,
+     370,
+     1680,
+     640
+    ],
+    "hue": 300,
+    "htol": 9,
+    "smin": 60,
+    "vmin": 60
+   }
+  ]
+ },
+ "E12": {
+  "file": "image-MAHdIjztkTA.png",
+  "place": "Mexican market",
+  "mode": "3d",
+  "picks": [
+   {
+    "name": "green paper flag",
+    "seeds": [
+     [
+      830,
+      110
+     ],
+     [
+      950,
+      200
+     ]
+    ],
+    "r": 200,
+    "hue": 150,
+    "htol": 12,
+    "smin": 80,
+    "vmin": 50
+   },
+   {
+    "name": "purple paper flag",
+    "seed": [
+     160,
+     80
+    ],
+    "r": 200,
+    "hue": 120,
+    "htol": 12,
+    "smin": 80,
+    "vmin": 50
+   },
+   {
+    "name": "red chillies",
+    "seeds": [
+     [
+      200,
+      700
+     ],
+     [
+      400,
+      650
+     ],
+     [
+      600,
+      760
+     ]
+    ],
+    "box": [
+     0,
+     520,
+     830,
+     890
+    ],
+    "hue": 120,
+    "htol": 10,
+    "smin": 80,
+    "vmin": 30
+   }
+  ]
+ },
+ "E13": {
+  "file": "image-MAHdIkAd9Pc.png",
+  "place": "Japanese fish market",
+  "mode": "3d",
+  "picks": [
+   {
+    "name": "red lantern",
+    "seeds": [
+     [
+      1033,
+      160
+     ],
+     [
+      1153,
+      160
+     ],
+     [
+      1090,
+      240
+     ],
+     [
+      1090,
+      80
+     ]
+    ],
+    "box": [
+     1000,
+     20,
+     1180,
+     290
+    ],
+    "hue": 200,
+    "htol": 12,
+    "smin": 60,
+    "vmin": 50
+   },
+   {
+    "name": "blue crate",
+    "seeds": [
+     [
+      900,
+      500
+     ],
+     [
+      1060,
+      520
+     ]
+    ],
+    "r": 260,
+    "hue": 120,
+    "htol": 10,
+    "smin": 60,
+    "vmin": 40
+   },
+   {
+    "name": "crabs",
+    "seeds": [
+     [
+      813,
+      587
+     ]
+    ],
+    "box": [
+     580,
+     530,
+     1130,
+     740
+    ],
+    "hue": 120,
+    "htol": 10,
+    "smin": 80,
+    "vmin": 50
+   }
+  ]
+ },
+ "E14": {
+  "file": "image-MAHdIkZvI8g.png",
+  "place": "Indian flower market",
+  "mode": "3d",
+  "picks": [
+   {
+    "name": "small brass pot",
+    "seeds": [
+     [
+      1330,
+      590
+     ],
+     [
+      1300,
+      560
+     ]
+    ],
+    "box": [
+     1210,
+     470,
+     1430,
+     650
+    ],
+    "hue": 160,
+    "htol": 5,
+    "smin": 110,
+    "vmin": 80
+   },
+   {
+    "name": "woman's pink sari",
+    "seeds": [
+     [
+      953,
+      427
+     ],
+     [
+      960,
+      470
+     ],
+     [
+      945,
+      400
+     ]
+    ],
+    "box": [
+     915,
+     360,
+     995,
+     475
+    ],
+    "hue": 140,
+    "htol": 8,
+    "smin": 60,
+    "vmin": 90
+   },
+   {
+    "name": "white flowers",
+    "seeds": [
+     [
+      960,
+      513
+     ],
+     [
+      900,
+      520
+     ],
+     [
+      1010,
+      525
+     ]
+    ],
+    "box": [
+     860,
+     470,
+     1060,
+     560
+    ],
+    "hue": 0,
+    "tint": [
+     255,
+     120,
+     180
+    ],
+    "htol": 30,
+    "smin": 0,
+    "vmin": 200
+   }
+  ]
+ },
+ "E15": {
+  "file": "image-MAHdIwHKDyI.png",
+  "place": "asteroid field",
+  "picks": [
+   {
+    "name": "red planet",
+    "seed": [
+     1180,
+     140
+    ],
+    "r": 320,
+    "hue": 150
+   },
+   {
+    "name": "satellite's blue panels",
+    "seed": [
+     1330,
+     100
+    ],
+    "r": 120,
+    "hue": 150
+   }
+  ]
+ },
+ "E16": {
+  "file": "image-MAHdIxPorKE.png",
+  "place": "boy studying",
+  "picks": [
+   {
+    "name": "boy's red jumper",
+    "r": 260,
+    "hue": 200,
+    "seeds": [
+     [
+      1100,
+      450
+     ],
+     [
+      1200,
+      420
+     ]
+    ],
+    "htol": 6,
+    "smin": 110
+   },
+   {
+    "name": "green notebook",
+    "seed": [
+     1180,
+     790
+    ],
+    "r": 200,
+    "hue": 150
+   },
+   {
+    "name": "blue pencil pot",
+    "seed": [
+     590,
+     800
+    ],
+    "r": 90,
+    "hue": 150
+   }
+  ]
+ },
+ "E17": {
+  "file": "image-MAHdIxt7wNg.png",
+  "place": "airport",
+  "picks": [
+   {
+    "name": "boy's red hoodie",
+    "r": 160,
+    "hue": 150,
+    "seeds": [
+     [
+      270,
+      450
+     ],
+     [
+      240,
+      500
+     ]
+    ],
+    "htol": 6,
+    "smin": 120
+   },
+   {
+    "name": "green holdall",
+    "seed": [
+     400,
+     660
+    ],
+    "r": 150,
+    "hue": 150
+   },
+   {
+    "name": "woman's purple top",
+    "seed": [
+     600,
+     460
+    ],
+    "r": 120,
+    "hue": 150
+   }
+  ]
+ },
+ "E18": {
+  "file": "image-MAHdIyLj3XA.png",
+  "place": "New York street",
+  "picks": [
+   {
+    "name": "yellow taxi",
+    "seeds": [
+     [
+      400,
+      620
+     ],
+     [
+      550,
+      600
+     ],
+     [
+      250,
+      650
+     ],
+     [
+      600,
+      540
+     ]
+    ],
+    "r": 330,
+    "hue": 150,
+    "htol": 8,
+    "smin": 100
+   },
+   {
+    "name": "red fire hydrant",
+    "seed": [
+     1580,
+     760
+    ],
+    "r": 110,
+    "hue": 150
+   },
+   {
+    "name": "yellow umbrella",
+    "seed": [
+     1360,
+     260
+    ],
+    "r": 260,
+    "hue": 200
+   }
+  ]
+ },
+ "E19": {
+  "file": "image-MAHdIzGGW9g.png",
+  "place": "boss's office",
+  "picks": [
+   {
+    "name": "red tie",
+    "seed": [
+     850,
+     360
+    ],
+    "r": 70,
+    "hue": 150
+   },
+   {
+    "name": "pot plant",
+    "seed": [
+     60,
+     240
+    ],
+    "r": 110,
+    "hue": 150
+   }
+  ]
+ }
+}

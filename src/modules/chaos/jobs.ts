@@ -22,7 +22,9 @@ const THUMBNAILER = path.join(path.dirname(ENGINE), "thumbnail.py");
 const FACTS_ENGINE = path.join(path.dirname(ENGINE), "facts_video.py");
 /** Flag Memory Challenge videos (flags_video.py) */
 const FLAGS_ENGINE = path.join(path.dirname(ENGINE), "flags_video.py");
-const engineOf = (kind: JobSpec["kind"]) => (kind === "facts" ? FACTS_ENGINE : kind === "flags" ? FLAGS_ENGINE : ENGINE);
+/** The game videos (games_video.py: Make the Target, Speed Maths, ...; games-series.ts) */
+const GAMES_ENGINE = path.join(path.dirname(ENGINE), "games_video.py");
+const engineOf = (kind: JobSpec["kind"]) => (kind === "facts" ? FACTS_ENGINE : kind === "flags" ? FLAGS_ENGINE : kind === "game" ? GAMES_ENGINE : ENGINE);
 export const ENGINE_DIR = path.dirname(ENGINE);
 export const CHAOS_ASSETS = path.join(process.cwd(), "src", "Chaos creators");
 /**
@@ -93,7 +95,9 @@ export type JobSpec = {
   id: string;
   /** "facts" = a Did-you-know facts video (facts_video.py); "flags" = a Flag Memory Challenge
    *  (flags_video.py; `questions` counts rounds); missing = a quiz video. `questions` then counts facts. */
-  kind?: "quiz" | "facts" | "flags";
+  kind?: "quiz" | "facts" | "flags" | "game";
+  /** A game video (kind "game"): which game, e.g. "target"; its rounds are in content.json */
+  game?: string;
   /** Flag Memory Challenge: the level and sizes (the flags of each round are in rounds.json) */
   flags?: { level: FlagLevel; show: number; find: number; grid: number; flag_seconds: number; search_seconds: number };
   /** A Flag Flash series video (flags-series.ts): its level, stage, theme and stamp continent */
@@ -439,6 +443,50 @@ export function createFlagsJob(input: {
   // job.json first: the engine reads it as soon as it starts (then again with its pid)
   fs.writeFileSync(path.join(dir, "job.json"), JSON.stringify({ ...spec, ...engineSpec }, null, 1), "utf8");
   spec.pid = spawnEngine(FLAGS_ENGINE, dir);
+  fs.writeFileSync(path.join(dir, "job.json"), JSON.stringify({ ...spec, ...engineSpec }, null, 1), "utf8");
+  return { ...spec, status: statusOf(dir, spec) };
+}
+
+/**
+ * A game video (games_video.py; the games queue in games-series.ts): the content of one approved series
+ * video goes to content.json, the engine draws and narrates everything. No Canva.
+ */
+export function createGameJob(input: {
+  game: string;
+  title: string;
+  content: Record<string, unknown>;
+  /** files copied into the job folder before the engine starts (Guess the Country: photos/<code>.jpg) */
+  files?: { from: string; to: string }[];
+  rage: boolean;
+  rounds: number;
+  settings: JobSettings;
+  userId: string;
+  youtube?: Partial<YoutubeMeta>;
+}): JobView {
+  const id = `${Date.now().toString(36)}${randomBytes(4).toString("hex")}`;
+  const dir = jobDir(id);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "content.json"), JSON.stringify(input.content, null, 1), "utf8");
+  for (const f of input.files ?? []) {
+    fs.mkdirSync(path.dirname(path.join(dir, f.to)), { recursive: true });
+    fs.copyFileSync(f.from, path.join(dir, f.to));
+  }
+  const spec: JobSpec = {
+    id,
+    kind: "game",
+    game: input.game,
+    title: input.title,
+    format: "youtube",
+    questions: input.rounds,
+    settings: input.settings,
+    createdAt: new Date().toISOString(),
+    createdBy: input.userId,
+    exportName: exportName(input.title, "youtube", new Date()),
+  };
+  const engineSpec = { format: "youtube", rage: input.rage, settings: input.settings, models_dir: path.join(CHAOS_HOME, "models"), export_dir: VIDEO_FOLDER, export_name: spec.exportName };
+  if (input.youtube && (input.youtube.title || input.youtube.description || input.youtube.tags?.length || input.youtube.category)) saveYoutubeMeta(id, input.youtube);
+  fs.writeFileSync(path.join(dir, "job.json"), JSON.stringify({ ...spec, ...engineSpec }, null, 1), "utf8");
+  spec.pid = spawnEngine(GAMES_ENGINE, dir);
   fs.writeFileSync(path.join(dir, "job.json"), JSON.stringify({ ...spec, ...engineSpec }, null, 1), "utf8");
   return { ...spec, status: statusOf(dir, spec) };
 }

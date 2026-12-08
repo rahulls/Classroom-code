@@ -3,7 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ActionForm, FormMessage, SubmitButton } from "@/components/form";
+import { actionError, photoFields, WikimediaPicker } from "@/components/wikimedia-picker";
 import type { ActionState } from "@/core/action";
+import { commonsPictureAction } from "@/modules/curious/actions";
 import { CATEGORIES, DEFAULT_CATEGORY, emptyFact, explainWords, FORMATS, LIMITS, PLAYS, teaseOf, type Draft, type Fact, type Format, type Play } from "@/modules/curious/facts-csv";
 
 type Action = (prev: ActionState, fd: FormData) => Promise<ActionState>;
@@ -539,5 +541,22 @@ export function NewVideoFields() {
         </label>
       </div>
     </>
+  );
+}
+
+/** Step 1 of a picture slot: a free-licence photo from Wikimedia Commons (Rahul, 8 Dec 2026). */
+export function CommonsSlot({ id, n, query, shape = "square" }: { id: string; n: string; query: string; shape?: "square" | "wide" | "tall" }) {
+  const router = useRouter();
+  return (
+    <WikimediaPicker
+      query={query}
+      shape={shape}
+      label="🔎 Wikimedia"
+      onPick={async (p) => {
+        const err = actionError(await commonsPictureAction(undefined as unknown as ActionState, photoFields(p, { id, n })));
+        if (!err) router.refresh();
+        return err;
+      }}
+    />
   );
 }

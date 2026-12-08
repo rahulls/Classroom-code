@@ -150,3 +150,27 @@ export async function reviewSeriesVideoAction(prev: ActionState, fd: FormData): 
 export async function retrySeriesVideoAction(prev: ActionState, fd: FormData): Promise<ActionState> {
   return h.retrySeriesVideoAction(prev, fd);
 }
+
+export async function approveGameSeriesAction(prev: ActionState, fd: FormData): Promise<ActionState> {
+  return h.approveGameSeriesAction(prev, fd);
+}
+
+export async function gamesPauseAction(prev: ActionState, fd: FormData): Promise<ActionState> {
+  return h.gamesPauseAction(prev, fd);
+}
+
+export async function retryGameVideoAction(prev: ActionState, fd: FormData): Promise<ActionState> {
+  return h.retryGameVideoAction(prev, fd);
+}
+
+export async function gamesSettingsAction(prev: ActionState, fd: FormData): Promise<ActionState> {
+  return h.gamesSettingsAction(prev, fd);
+}
+
+export async function gamePublishTimeAction(prev: ActionState, fd: FormData): Promise<ActionState> {
+  return h.gamePublishTimeAction(prev, fd);
+}
+
+export async function approveGameVideoAction(prev: ActionState, fd: FormData): Promise<ActionState> {
+  return h.approveGameVideoAction(prev, fd);
+}

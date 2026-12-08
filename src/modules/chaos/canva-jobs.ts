@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { UserError } from "@/core/action";
 import { canvaDesign, canvaPicture, withCanva } from "./canva";
+import { setPhotoCredit } from "./photo-credits";
 import { factPicturePrompts, questionPicturePrompts } from "./generate";
 import { LIMIT_MESSAGE, canvaToday, msToIstMidnight, usageFor, usageSettings } from "./usage";
 import {
@@ -213,13 +214,14 @@ const stillOpen = (y: YourPictures | null) => (y && !y.released ? y.slots.filter
 
 export const MAX_PICTURE_BYTES = 10 * 1024 * 1024;
 /** Rahul's own picture for a slot: replaces the copy (or what will be copied). */
-export function saveYourPicture(id: string, name: string, data: Buffer) {
+export function saveYourPicture(id: string, name: string, data: Buffer, credit: string | null = null) {
   const y = yourPictures(id);
   if (!y?.slots.some((sl) => sl.name === name)) throw new UserError("That picture isn't one you can add for this video.");
   const dir = canvaDir(id);
   for (const f of fs.readdirSync(dir)) if (f.startsWith(`${name}-p`) && f.endsWith(".png")) fs.rmSync(path.join(dir, f));
   // The engine reads it with PIL, which goes by the content (JPG, PNG or WebP), not the name
   fs.writeFileSync(path.join(dir, `${name}-p1.png`), data);
+  setPhotoCredit(id, name, credit); // a Wikimedia photo's credit, or none for his own picture
   if (!y.uploaded.includes(name)) y.uploaded.push(name);
   writeYourPictures(id, y);
   return stillOpen(y).length;
@@ -282,13 +284,16 @@ export async function stagePicturePrompts(input: {
 }
 
 /** Rahul's picture for one row (or, with no data, takes it off again). */
-export function stagePicture(token: string, name: string, data: Buffer | null) {
+export function stagePicture(token: string, name: string, data: Buffer | null, credit: string | null = null) {
   const dir = stagedDir(token);
   if (!fs.existsSync(path.join(dir, "prompts.json"))) throw new UserError("Those pictures have expired. Get the prompts again.");
   if (!/^[qs]\d{1,3}$/.test(name)) throw new UserError("Unknown picture.");
   const file = path.join(dir, `${name}.img`);
   if (data) fs.writeFileSync(file, data);
   else fs.rmSync(file, { force: true });
+  // A Wikimedia photo's credit line (8 Dec 2026), moved into the job with the picture
+  if (data && credit) fs.writeFileSync(path.join(dir, `${name}.credit.txt`), credit, "utf8");
+  else fs.rmSync(path.join(dir, `${name}.credit.txt`), { force: true });
 }
 
 /**
@@ -313,6 +318,11 @@ export function adoptStagedPictures(token: string | undefined, jobId: string, ho
     if (!m) continue;
     fs.copyFileSync(path.join(dir, f), path.join(cdir, `${m[1]}-p1.png`));
     uploaded.push(m[1]!);
+    try {
+      setPhotoCredit(jobId, m[1]!, fs.readFileSync(path.join(dir, `${m[1]}.credit.txt`), "utf8"));
+    } catch {
+      /* his own picture: no credit */
+    }
   }
   writeYourPictures(jobId, { slots: [], uploaded, released: !hold });
   fs.rmSync(dir, { recursive: true, force: true });

@@ -1,0 +1,1 @@
+Natural Earth 1:50m admin-0 countries (public domain), naturalearthdata.com, via github.com/nvkelso/natural-earth-vector.

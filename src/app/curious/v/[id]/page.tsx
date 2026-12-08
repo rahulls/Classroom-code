@@ -13,6 +13,7 @@ import {
   rejectAction,
   deleteAction,
   makePicturesAction,
+  noPictureAction,
   removePictureAction,
   replaceCsvAction,
   replaceFactAction,
@@ -27,9 +28,9 @@ import { checkDraft, estimateSeconds, FORMATS, type Draft } from "@/modules/curi
 import { checkMaking, getProgress, missingPictures, renderDir, videoFile } from "@/modules/curious/making";
 import { checkUpload, getUpload, istLabel, nextDailySlot, publishMeta } from "@/modules/curious/publish";
 import { PIC_SOURCE_LABEL, pictureJob, slotName } from "@/modules/curious/pictures";
-import { getDraft, getItem, getSettings, ownThumbFile, picture2File, pictureCredit, pictureFile, STATUS_LABEL, videoBgFile, type Item } from "@/modules/curious/store";
+import { getDraft, getItem, getSettings, noPicture, ownThumbFile, picture2File, pictureCredit, pictureFile, STATUS_LABEL, videoBgFile, type Item } from "@/modules/curious/store";
 import { voiceLabel } from "@/modules/curious/voices";
-import { ActButton, AutoRefresh, CopyButton, FactsEditor, PictureUpload } from "../../parts";
+import { ActButton, AutoRefresh, CommonsSlot, CopyButton, FactsEditor, PictureUpload } from "../../parts";
 import { TONE } from "../../tone";
 
 export const dynamic = "force-dynamic";
@@ -69,12 +70,22 @@ const draftKey = (d: Draft) => {
 type CanvaState = { connected: boolean; left: number };
 const leftText = (n: number) => (Number.isFinite(n) ? `${n} left today` : "no daily limit");
 
-/** "Make with Canva" / "Find a photo" for one picture slot (hidden while pictures are being made). */
-function MakeButtons({ id, slot, canva, photo = true, busy }: { id: string; slot: string; canva: CanvaState; photo?: boolean; busy: boolean }) {
-  if (busy) return null;
+/**
+ * One picture slot's choices, in Rahul's order (8 Dec 2026): 1. Wikimedia (search it yourself, or
+ * let Claude pick), 2. upload / paste, 3. Canva, then (for a fact) 4. no picture. The Canva and
+ * Claude buttons hide while pictures are being made.
+ */
+function SlotChoices({ id, slot, query, shape = "square", canva, claude = true, busy, has }: { id: string; slot: string; query: string; shape?: "square" | "wide" | "tall"; canva: CanvaState | null; claude?: boolean; busy: boolean; has: boolean }) {
   return (
     <>
-      {canva.connected && (
+      <CommonsSlot id={id} n={slot} query={query} shape={shape} />
+      {claude && !busy && (
+        <ActButton action={makePicturesAction} fields={{ id, slots: slot, source: "claude" }} className="w-full" confirm="Let Claude search Wikimedia Commons and pick a free-licence photo for this picture?">
+          Claude picks one
+        </ActButton>
+      )}
+      <PictureUpload action={uploadPictureAction} id={id} n={slot} has={has} />
+      {canva?.connected && !busy && (
         <ActButton
           action={makePicturesAction}
           fields={{ id, slots: slot, source: "canva" }}
@@ -82,11 +93,6 @@ function MakeButtons({ id, slot, canva, photo = true, busy }: { id: string; slot
           confirm={`Make this picture with Canva from its prompt? It uses 1 Canva AI action (${leftText(canva.left)}).`}
         >
           Canva
-        </ActButton>
-      )}
-      {photo && (
-        <ActButton action={makePicturesAction} fields={{ id, slots: slot, source: "claude" }} className="w-full" confirm="Let Claude find a real free-licence photo for this picture (Wikimedia Commons)?">
-          Find photo
         </ActButton>
       )}
     </>
@@ -266,9 +272,18 @@ export default async function CuriousVideoPage({ params }: { params: Promise<{ i
           <div className="mb-2 flex flex-wrap items-center gap-2">
             <h2 className="text-lg font-semibold">2. Pictures</h2>
             <Badge tone={missing.length ? "warn" : "ok"}>
-              {d.facts.length - missing.length}/{d.facts.length} uploaded
+              {d.facts.length - missing.length}/{d.facts.length} ready
             </Badge>
             <span className="ml-auto flex flex-wrap items-start gap-2">
+              {missing.length > 0 && !picsBusy && (
+                <ActButton
+                  action={makePicturesAction}
+                  fields={{ id, slots: "missing", source: "claude" }}
+                  confirm={`Let Claude search Wikimedia Commons and pick free-licence photos for the ${missing.length} missing picture${missing.length > 1 ? "s" : ""}?`}
+                >
+                  Missing ones: Wikimedia (Claude picks)
+                </ActButton>
+              )}
               {missing.length > 0 && !picsBusy && canva.connected && (
                 <ActButton
                   action={makePicturesAction}
@@ -278,21 +293,14 @@ export default async function CuriousVideoPage({ params }: { params: Promise<{ i
                   Missing ones with Canva
                 </ActButton>
               )}
-              {missing.length > 0 && !picsBusy && (
-                <ActButton
-                  action={makePicturesAction}
-                  fields={{ id, slots: "missing", source: "claude" }}
-                  confirm={`Let Claude find real free-licence photos for the ${missing.length} missing picture${missing.length > 1 ? "s" : ""} (Wikimedia Commons)?`}
-                >
-                  Missing ones: find photos
-                </ActButton>
-              )}
               <CopyButton text={allPrompts} label="Copy all prompts" />
             </span>
           </div>
           <p className="mb-3 text-sm text-muted">
-            Three ways to get each picture: <b>upload</b> one you made from its prompt (square, at least 1024 × 1024, no text; JPG, PNG or WebP, or copy it and press Paste), let <b>Canva</b> draw it from the prompt
-            {canva.connected ? ` (1 Canva AI action each, ${leftText(canva.left)})` : " (connect Canva in Chaos Creators first)"}, or <b>Find photo</b>: Claude can&apos;t draw pictures, so it finds a real free-licence photo on Wikimedia Commons and picks the best one (the credit goes into the YouTube description). Each picture is shown with the fact and, blurred, behind it. A second picture (optional) appears as a second sticker next to the first.
+            For each picture, in this order: <b>1. Wikimedia</b>: search Wikimedia Commons and pick a free-licence photo yourself, or let Claude pick one (credits go into the YouTube description by
+            themselves). <b>2. Upload</b> one you made from its prompt (square, at least 1024 × 1024, no text; JPG, PNG or WebP, or copy it and press Paste). <b>3. Canva</b> draws it from the prompt
+            {canva.connected ? ` (1 Canva AI action each, ${leftText(canva.left)})` : " (connect Canva in Chaos Creators first)"}. <b>4. No picture</b>: the fact shows a &quot;?&quot; badge instead. Each
+            picture is shown with the fact and, blurred, behind it. A second picture (optional) appears as a second sticker next to the first.
           </p>
           {picJobShown && (
             <div className={`card mb-3 text-sm ${picJobShown.failed.length && !picsBusy ? "border-warn" : ""}`}>
@@ -321,6 +329,7 @@ export default async function CuriousVideoPage({ params }: { params: Promise<{ i
           <div className="grid gap-3 md:grid-cols-2">
             {d.facts.map((f, i) => {
               const pic = pictureFile(id, i + 1);
+              const none = !pic && noPicture(id, i + 1);
               return (
                 <div key={i} className="card flex gap-3">
                   <div className="w-32 shrink-0 space-y-2">
@@ -328,13 +337,18 @@ export default async function CuriousVideoPage({ params }: { params: Promise<{ i
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={file("pic", `&n=${i + 1}&t=${mtime(pic)}`)} alt={f.imageTitle} className="aspect-square w-32 rounded-lg object-cover" />
                     ) : (
-                      <div className="flex aspect-square w-32 items-center justify-center rounded-lg border border-dashed border-line text-xs text-muted">No picture</div>
+                      <div className={`flex aspect-square w-32 items-center justify-center rounded-lg border border-dashed p-2 text-center text-xs ${none ? "border-line text-muted" : "border-warn text-warn"}`}>
+                        {none ? "No picture (on purpose): “?” badge" : "No picture yet"}
+                      </div>
                     )}
-                    <PictureUpload action={uploadPictureAction} id={id} n={String(i + 1)} has={!!pic} />
-                    <MakeButtons id={id} slot={String(i + 1)} canva={canva} busy={picsBusy} />
-                    {pic && (
+                    <SlotChoices id={id} slot={String(i + 1)} query={f.imageTitle || f.headline} canva={canva} busy={picsBusy} has={!!pic} />
+                    {pic ? (
                       <ActButton action={removePictureAction} fields={{ id, n: String(i + 1) }} className="w-full" confirm="Remove this picture?">
                         Remove
+                      </ActButton>
+                    ) : (
+                      <ActButton action={noPictureAction} fields={{ id, n: String(i + 1), on: none ? "false" : "true" }} className="w-full">
+                        {none ? "Needs a picture" : "No picture"}
                       </ActButton>
                     )}
                     {pic && pictureCredit(id, i + 1) && <p className="text-[11px] leading-tight text-muted">{pictureCredit(id, i + 1)}</p>}
@@ -363,8 +377,15 @@ export default async function CuriousVideoPage({ params }: { params: Promise<{ i
                               ) : (
                                 <div className="flex aspect-square w-24 items-center justify-center rounded-lg border border-dashed border-line text-xs text-muted">None</div>
                               )}
-                              <PictureUpload action={uploadPictureAction} id={id} n={`${i + 1}b`} has={!!pic2} />
-                              {(f.image2Prompt || f.image2Title) && <MakeButtons id={id} slot={`${i + 1}b`} canva={canva} busy={picsBusy} />}
+                              <SlotChoices
+                                id={id}
+                                slot={`${i + 1}b`}
+                                query={f.image2Title || f.imageTitle || f.headline}
+                                canva={f.image2Prompt || f.image2Title ? canva : null}
+                                claude={!!(f.image2Prompt || f.image2Title)}
+                                busy={picsBusy}
+                                has={!!pic2}
+                              />
                               {pic2 && pictureCredit(id, `${i + 1}b`) && <p className="text-[11px] leading-tight text-muted">{pictureCredit(id, `${i + 1}b`)}</p>}
                               {pic2 && (
                                 <ActButton action={removePictureAction} fields={{ id, n: `${i + 1}b` }} className="w-full">
@@ -399,8 +420,16 @@ export default async function CuriousVideoPage({ params }: { params: Promise<{ i
                 ) : (
                   <div className="flex aspect-square w-32 items-center justify-center rounded-lg border border-dashed border-line p-2 text-center text-xs text-muted">No background (Settings&apos; look is used)</div>
                 )}
-                <PictureUpload action={uploadPictureAction} id={id} n="bg" has={!!videoBg} />
-                {d.bgPrompt && <MakeButtons id={id} slot="bg" canva={canva} photo={false} busy={picsBusy} />}
+                <SlotChoices
+                  id={id}
+                  slot="bg"
+                  query={d.bgTitle || d.facts[0]?.imageTitle || ""}
+                  shape={r.format === "short" ? "tall" : "wide"}
+                  canva={d.bgPrompt ? canva : null}
+                  claude={false}
+                  busy={picsBusy}
+                  has={!!videoBg}
+                />
                 {videoBg && (
                   <ActButton action={removePictureAction} fields={{ id, n: "bg" }} className="w-full">
                     Remove

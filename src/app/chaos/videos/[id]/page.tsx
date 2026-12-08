@@ -100,6 +100,7 @@ function Publish({ job }: { job: JobView }) {
         </p>
         <TopicPhoto
           id={job.id}
+          query={(job.settings.quiz_badge || job.title).toLowerCase().replace(/\b(quiz|facts?|questions?|trivia|explained|easy|medium|hard|gk|\d+)\b/gi, " ").replace(/\s+/g, " ").trim()}
           current={job.settings.thumb_image ? { name: job.settings.thumb_image, credit: imageCredit(job.settings.thumb_image) ?? null } : null}
           images={listImages()}
         />

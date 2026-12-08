@@ -1,0 +1,6698 @@
+[
+ {
+  "video": 1,
+  "title": "Make the Target #1: Most People Get Stuck at Level 4!",
+  "levels": "1-5",
+  "rage": false,
+  "hook": {
+   "text": "How far can you get? Let's find out!",
+   "voice": "How far can you get? Let's find out!"
+  },
+  "ending": "How many did you get right out of ten? Comment your score!",
+  "sub_style": 2,
+  "thumbnail": "MOST PEOPLE GET STUCK AT LEVEL 4!",
+  "rounds": [
+   {
+    "game": "target",
+    "level": 1,
+    "target": 8,
+    "options": [
+     {
+      "eq": "8 − 1 − 1",
+      "value": 6,
+      "ok": false
+     },
+     {
+      "eq": "4 − 2 + 6",
+      "value": 8,
+      "ok": true
+     },
+     {
+      "eq": "4 + 7 − 2",
+      "value": 9,
+      "ok": false
+     },
+     {
+      "eq": "3 + 6 + 2",
+      "value": 11,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 15
+   },
+   {
+    "game": "target",
+    "level": 1,
+    "target": 12,
+    "options": [
+     {
+      "eq": "2 + 1 + 8",
+      "value": 11,
+      "ok": false
+     },
+     {
+      "eq": "6 + 8 − 5",
+      "value": 9,
+      "ok": false
+     },
+     {
+      "eq": "4 − 1 + 9",
+      "value": 12,
+      "ok": true
+     },
+     {
+      "eq": "7 + 7 − 4",
+      "value": 10,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 15
+   },
+   {
+    "game": "target",
+    "level": 2,
+    "target": 34,
+    "options": [
+     {
+      "eq": "4 + 13 + 16",
+      "value": 33,
+      "ok": false
+     },
+     {
+      "eq": "10 + 19 + 5",
+      "value": 34,
+      "ok": true
+     },
+     {
+      "eq": "20 − 8 + 19",
+      "value": 31,
+      "ok": false
+     },
+     {
+      "eq": "20 + 19 − 2",
+      "value": 37,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 14
+   },
+   {
+    "game": "target",
+    "level": 2,
+    "target": 16,
+    "options": [
+     {
+      "eq": "9 + 4 + 5",
+      "value": 18,
+      "ok": false
+     },
+     {
+      "eq": "12 − 9 + 16",
+      "value": 19,
+      "ok": false
+     },
+     {
+      "eq": "18 − 12 + 10",
+      "value": 16,
+      "ok": true
+     },
+     {
+      "eq": "18 + 6 − 9",
+      "value": 15,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 14
+   },
+   {
+    "game": "target",
+    "level": 3,
+    "target": 42,
+    "options": [
+     {
+      "eq": "10 × 6 − 19",
+      "value": 41,
+      "ok": false
+     },
+     {
+      "eq": "19 + 5 × 5",
+      "value": 44,
+      "ok": false
+     },
+     {
+      "eq": "2 × 10 + 19",
+      "value": 39,
+      "ok": false
+     },
+     {
+      "eq": "5 × 11 − 13",
+      "value": 42,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 13
+   },
+   {
+    "game": "target",
+    "level": 3,
+    "target": 48,
+    "options": [
+     {
+      "eq": "9 + 8 × 5",
+      "value": 49,
+      "ok": false
+     },
+     {
+      "eq": "10 × 7 − 19",
+      "value": 51,
+      "ok": false
+     },
+     {
+      "eq": "6 × 11 − 16",
+      "value": 50,
+      "ok": false
+     },
+     {
+      "eq": "4 × 11 + 4",
+      "value": 48,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 13
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 17,
+    "options": [
+     {
+      "eq": "16 ÷ 8 × 8",
+      "value": 16,
+      "ok": false
+     },
+     {
+      "eq": "81 ÷ 9 + 8",
+      "value": 17,
+      "ok": true
+     },
+     {
+      "eq": "9 × 10 ÷ 6",
+      "value": 15,
+      "ok": false
+     },
+     {
+      "eq": "12 × 6 ÷ 4",
+      "value": 18,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 26,
+    "options": [
+     {
+      "eq": "77 ÷ 7 + 15",
+      "value": 26,
+      "ok": true
+     },
+     {
+      "eq": "36 ÷ 3 + 17",
+      "value": 29,
+      "ok": false
+     },
+     {
+      "eq": "21 ÷ 7 × 9",
+      "value": 27,
+      "ok": false
+     },
+     {
+      "eq": "5 × 10 ÷ 2",
+      "value": 25,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 122,
+    "options": [
+     {
+      "eq": "5³ − 5",
+      "value": 120,
+      "ok": false
+     },
+     {
+      "eq": "12² − 22",
+      "value": 122,
+      "ok": true
+     },
+     {
+      "eq": "10² + 23",
+      "value": 123,
+      "ok": false
+     },
+     {
+      "eq": "11² + 3",
+      "value": 124,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 149,
+    "options": [
+     {
+      "eq": "5³ + 25",
+      "value": 150,
+      "ok": false
+     },
+     {
+      "eq": "11² + 28",
+      "value": 149,
+      "ok": true
+     },
+     {
+      "eq": "5³ + 21",
+      "value": 146,
+      "ok": false
+     },
+     {
+      "eq": "11² + 27",
+      "value": 148,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 12
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 29 × 99?",
+    "voice": "Pop quiz! What is twenty-nine times ninety-nine? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "29 × 99 = 2871",
+    "steps": [
+     "= 29 × 100 − 29",
+     "= 2900 − 29",
+     "= 2871"
+    ],
+    "answer_voice": "Here's the trick! Times ninety-nine is times a hundred, minus once. Two thousand nine hundred minus twenty-nine is two thousand eight hundred and seventy-one!",
+    "tag": "POP QUIZ!",
+    "question": "29 × 99",
+    "answer": 2871
+   },
+   "7": {
+    "text": "Are you faster than a kid?",
+    "voice": "Are you faster than a kid? Comment yes, no, or i'm a kid!",
+    "chips": [
+     "YES",
+     "NO",
+     "I'M A KID"
+    ],
+    "tag": "QUICK POLL!"
+   }
+  }
+ },
+ {
+  "video": 2,
+  "title": "Make the Target #2: How Far Can You Get?",
+  "levels": "4-8",
+  "rage": true,
+  "hook": {
+   "text": "Bet a kid beats you at this!",
+   "voice": "Bet a kid beats you at this!"
+  },
+  "ending": "How many did you get right out of ten? Comment your score!",
+  "sub_style": 3,
+  "thumbnail": "HOW FAR CAN YOU GET?",
+  "rounds": [
+   {
+    "game": "target",
+    "level": 4,
+    "target": 6,
+    "options": [
+     {
+      "eq": "8 × 7 ÷ 8",
+      "value": 7,
+      "ok": false
+     },
+     {
+      "eq": "35 ÷ 5 − 2",
+      "value": 5,
+      "ok": false
+     },
+     {
+      "eq": "12 ÷ 3 × 2",
+      "value": 8,
+      "ok": false
+     },
+     {
+      "eq": "18 ÷ 9 + 4",
+      "value": 6,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 15,
+    "options": [
+     {
+      "eq": "3 + 2 × 3",
+      "value": 9,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "eq": "84 ÷ 7 + 5",
+      "value": 17,
+      "ok": false
+     },
+     {
+      "eq": "44 ÷ 4 + 4",
+      "value": 15,
+      "ok": true
+     },
+     {
+      "eq": "12 × 7 ÷ 7",
+      "value": 12,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 54,
+    "options": [
+     {
+      "eq": "8² − 10",
+      "value": 54,
+      "ok": true
+     },
+     {
+      "eq": "4³ − 12",
+      "value": 52,
+      "ok": false
+     },
+     {
+      "eq": "3³ + 28",
+      "value": 55,
+      "ok": false
+     },
+     {
+      "eq": "5² + 26",
+      "value": 51,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 71,
+    "options": [
+     {
+      "eq": "4³ + 7",
+      "value": 71,
+      "ok": true
+     },
+     {
+      "eq": "10² − 30",
+      "value": 70,
+      "ok": false
+     },
+     {
+      "eq": "8² + 9",
+      "value": 73,
+      "ok": false
+     },
+     {
+      "eq": "6² × 2",
+      "value": 72,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 6,
+    "target": 11,
+    "options": [
+     {
+      "eq": "8 × √9 − 13",
+      "value": 11,
+      "ok": true
+     },
+     {
+      "eq": "√25 + 5",
+      "value": 10,
+      "ok": false
+     },
+     {
+      "eq": "√16 × 6 − 11",
+      "value": 13,
+      "ok": false
+     },
+     {
+      "eq": "√4 × 6",
+      "value": 12,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 6,
+    "target": 99,
+    "options": [
+     {
+      "eq": "√100 × 9 + 10",
+      "value": 100,
+      "ok": false
+     },
+     {
+      "eq": "√144 × 8",
+      "value": 96,
+      "ok": false
+     },
+     {
+      "eq": "8 + 3 × 9",
+      "value": 35,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "eq": "10 × √100 − 1",
+      "value": 99,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 7,
+    "target": 145,
+    "options": [
+     {
+      "eq": "4! × 6",
+      "value": 144,
+      "ok": false
+     },
+     {
+      "eq": "5! + 22",
+      "value": 142,
+      "ok": false
+     },
+     {
+      "eq": "5! + 4! + 3",
+      "value": 147,
+      "ok": false
+     },
+     {
+      "eq": "5! + 3! + 19",
+      "value": 145,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 7,
+    "target": 93,
+    "options": [
+     {
+      "eq": "5! − 27",
+      "value": 93,
+      "ok": true
+     },
+     {
+      "eq": "5! − 25",
+      "value": 95,
+      "ok": false
+     },
+     {
+      "eq": "5! − 26",
+      "value": 94,
+      "ok": false
+     },
+     {
+      "eq": "19 + 12 × 3",
+      "value": 55,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 0,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 8,
+    "target": 48,
+    "options": [
+     {
+      "eq": "3 × 13 + 25% of 40",
+      "value": 49,
+      "ok": false
+     },
+     {
+      "eq": "10% of 100 + 38",
+      "value": 48,
+      "ok": true
+     },
+     {
+      "eq": "50% of 152 − 31",
+      "value": 45,
+      "ok": false
+     },
+     {
+      "eq": "50% of 42 + 26",
+      "value": 47,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 10
+   },
+   {
+    "game": "target",
+    "level": 8,
+    "target": 135,
+    "options": [
+     {
+      "eq": "50% of 200 + 35",
+      "value": 135,
+      "ok": true
+     },
+     {
+      "eq": "7 × 16 + 50% of 42",
+      "value": 133,
+      "ok": false
+     },
+     {
+      "eq": "7 × 7 + 50% of 166",
+      "value": 132,
+      "ok": false
+     },
+     {
+      "eq": "15 + 12 × 5",
+      "value": 75,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 0,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 32 × 25?",
+    "voice": "Pop quiz! What is thirty-two times twenty-five? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "32 × 25 = 800",
+    "steps": [
+     "= 32 ÷ 4 × 100",
+     "= 8 × 100",
+     "= 800"
+    ],
+    "answer_voice": "Here's the trick! Times twenty-five is the same as divide by four, times a hundred. Thirty-two divided by four is eight. That's eight hundred!",
+    "tag": "POP QUIZ!",
+    "question": "32 × 25",
+    "answer": 800
+   },
+   "7": {
+    "text": "Did you count on your fingers?",
+    "voice": "Did you count on your fingers? Comment yes, no, or sometimes!",
+    "chips": [
+     "YES",
+     "NO",
+     "SOMETIMES"
+    ],
+    "tag": "QUICK POLL!"
+   }
+  }
+ },
+ {
+  "video": 3,
+  "title": "Make the Target #3: No Calculator Allowed!",
+  "levels": "1-5",
+  "rage": true,
+  "hook": {
+   "text": "Kids do this faster than adults. Prove them wrong!",
+   "voice": "Kids do this faster than adults. Prove them wrong!"
+  },
+  "ending": "How many did you get right out of ten? Comment your score!",
+  "sub_style": 3,
+  "thumbnail": "NO CALCULATOR ALLOWED!",
+  "rounds": [
+   {
+    "game": "target",
+    "level": 1,
+    "target": 13,
+    "options": [
+     {
+      "eq": "9 + 8 − 2",
+      "value": 15,
+      "ok": false
+     },
+     {
+      "eq": "9 − 8 + 10",
+      "value": 11,
+      "ok": false
+     },
+     {
+      "eq": "7 + 10 − 5",
+      "value": 12,
+      "ok": false
+     },
+     {
+      "eq": "6 + 1 + 6",
+      "value": 13,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 15
+   },
+   {
+    "game": "target",
+    "level": 1,
+    "target": 11,
+    "options": [
+     {
+      "eq": "6 + 10 − 5",
+      "value": 11,
+      "ok": true
+     },
+     {
+      "eq": "1 + 3 + 6",
+      "value": 10,
+      "ok": false
+     },
+     {
+      "eq": "5 + 7 − 3",
+      "value": 9,
+      "ok": false
+     },
+     {
+      "eq": "10 − 3 + 6",
+      "value": 13,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 15
+   },
+   {
+    "game": "target",
+    "level": 2,
+    "target": 39,
+    "options": [
+     {
+      "eq": "18 + 20 + 3",
+      "value": 41,
+      "ok": false
+     },
+     {
+      "eq": "20 − 2 + 20",
+      "value": 38,
+      "ok": false
+     },
+     {
+      "eq": "11 + 19 + 10",
+      "value": 40,
+      "ok": false
+     },
+     {
+      "eq": "15 + 6 + 18",
+      "value": 39,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 14
+   },
+   {
+    "game": "target",
+    "level": 2,
+    "target": 29,
+    "options": [
+     {
+      "eq": "20 − 4 + 16",
+      "value": 32,
+      "ok": false
+     },
+     {
+      "eq": "18 − 5 + 18",
+      "value": 31,
+      "ok": false
+     },
+     {
+      "eq": "18 + 19 − 7",
+      "value": 30,
+      "ok": false
+     },
+     {
+      "eq": "14 + 5 + 10",
+      "value": 29,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 14
+   },
+   {
+    "game": "target",
+    "level": 3,
+    "target": 52,
+    "options": [
+     {
+      "eq": "5 × 8 + 13",
+      "value": 53,
+      "ok": false
+     },
+     {
+      "eq": "8 × 8 − 13",
+      "value": 51,
+      "ok": false
+     },
+     {
+      "eq": "2 + 5 × 10",
+      "value": 52,
+      "ok": true
+     },
+     {
+      "eq": "6 × 7 + 13",
+      "value": 55,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 13
+   },
+   {
+    "game": "target",
+    "level": 3,
+    "target": 22,
+    "options": [
+     {
+      "eq": "3 × 9 − 6",
+      "value": 21,
+      "ok": false
+     },
+     {
+      "eq": "7 + 4 × 2",
+      "value": 15,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "eq": "5 × 3 + 7",
+      "value": 22,
+      "ok": true
+     },
+     {
+      "eq": "14 + 3 × 3",
+      "value": 23,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 13
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 17,
+    "options": [
+     {
+      "eq": "24 ÷ 8 + 14",
+      "value": 17,
+      "ok": true
+     },
+     {
+      "eq": "16 ÷ 8 × 7",
+      "value": 14,
+      "ok": false
+     },
+     {
+      "eq": "16 ÷ 8 × 9",
+      "value": 18,
+      "ok": false
+     },
+     {
+      "eq": "12 × 10 ÷ 8",
+      "value": 15,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 24,
+    "options": [
+     {
+      "eq": "3 + 3 × 4",
+      "value": 15,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "eq": "60 ÷ 6 + 13",
+      "value": 23,
+      "ok": false
+     },
+     {
+      "eq": "63 ÷ 7 + 17",
+      "value": 26,
+      "ok": false
+     },
+     {
+      "eq": "36 ÷ 9 × 6",
+      "value": 24,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 92,
+    "options": [
+     {
+      "eq": "9² + 11",
+      "value": 92,
+      "ok": true
+     },
+     {
+      "eq": "9² + 8",
+      "value": 89,
+      "ok": false
+     },
+     {
+      "eq": "10² − 9",
+      "value": 91,
+      "ok": false
+     },
+     {
+      "eq": "4³ + 26",
+      "value": 90,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 60,
+    "options": [
+     {
+      "eq": "4³ − 2",
+      "value": 62,
+      "ok": false
+     },
+     {
+      "eq": "8² − 4",
+      "value": 60,
+      "ok": true
+     },
+     {
+      "eq": "4³ − 3",
+      "value": 61,
+      "ok": false
+     },
+     {
+      "eq": "6 + 9 × 4",
+      "value": 42,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 1,
+    "time": 12
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 102 × 102?",
+    "voice": "Pop quiz! What is one hundred and two times one hundred and two? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "102 × 102 = 10404",
+    "steps": [
+     "= (100 + 2) × (100 + 2)",
+     "= 10000 + 400 + 4",
+     "= 10404"
+    ],
+    "answer_voice": "Here's the trick! One hundred and two is a hundred plus two. So it's ten thousand, plus four hundred, plus four. That's ten thousand four hundred and four!",
+    "tag": "POP QUIZ!",
+    "question": "102 × 102",
+    "answer": 10404
+   },
+   "7": {
+    "text": "Maths: love it or hate it?",
+    "voice": "Maths: love it or hate it? Comment love it, hate it, or both!",
+    "chips": [
+     "LOVE IT",
+     "HATE IT",
+     "BOTH"
+    ],
+    "tag": "QUICK POLL!"
+   }
+  }
+ },
+ {
+  "video": 4,
+  "title": "Make the Target #4: 10 Seconds, One Target. Can You Do It?",
+  "levels": "4-8",
+  "rage": false,
+  "hook": {
+   "text": "How far can you get? Let's find out!",
+   "voice": "How far can you get? Let's find out!"
+  },
+  "ending": "How many did you get right out of ten? Comment your score!",
+  "sub_style": 0,
+  "thumbnail": "10 SECONDS. ONE TARGET. CAN YOU?",
+  "rounds": [
+   {
+    "game": "target",
+    "level": 4,
+    "target": 63,
+    "options": [
+     {
+      "eq": "12 × 11 ÷ 2",
+      "value": 66,
+      "ok": false
+     },
+     {
+      "eq": "108 ÷ 9 × 5",
+      "value": 60,
+      "ok": false
+     },
+     {
+      "eq": "63 ÷ 9 × 9",
+      "value": 63,
+      "ok": true
+     },
+     {
+      "eq": "72 ÷ 9 × 8",
+      "value": 64,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 20,
+    "options": [
+     {
+      "eq": "30 ÷ 6 × 4",
+      "value": 20,
+      "ok": true
+     },
+     {
+      "eq": "6 × 11 ÷ 3",
+      "value": 22,
+      "ok": false
+     },
+     {
+      "eq": "10 ÷ 2 + 12",
+      "value": 17,
+      "ok": false
+     },
+     {
+      "eq": "60 ÷ 5 + 7",
+      "value": 19,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 148,
+    "options": [
+     {
+      "eq": "11² + 25",
+      "value": 146,
+      "ok": false
+     },
+     {
+      "eq": "12² + 5",
+      "value": 149,
+      "ok": false
+     },
+     {
+      "eq": "5³ + 22",
+      "value": 147,
+      "ok": false
+     },
+     {
+      "eq": "11² + 27",
+      "value": 148,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 62,
+    "options": [
+     {
+      "eq": "8² − 2",
+      "value": 62,
+      "ok": true
+     },
+     {
+      "eq": "4³ − 5",
+      "value": 59,
+      "ok": false
+     },
+     {
+      "eq": "6² + 25",
+      "value": 61,
+      "ok": false
+     },
+     {
+      "eq": "4² × 4",
+      "value": 64,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 6,
+    "target": 117,
+    "options": [
+     {
+      "eq": "√144 × 10",
+      "value": 120,
+      "ok": false
+     },
+     {
+      "eq": "12 × √100 − 4",
+      "value": 116,
+      "ok": false
+     },
+     {
+      "eq": "√100 × 11 + 7",
+      "value": 117,
+      "ok": true
+     },
+     {
+      "eq": "√100 × 12 − 2",
+      "value": 118,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 6,
+    "target": 106,
+    "options": [
+     {
+      "eq": "10 × √121 − 3",
+      "value": 107,
+      "ok": false
+     },
+     {
+      "eq": "√121 × 11 − 12",
+      "value": 109,
+      "ok": false
+     },
+     {
+      "eq": "√81 × 12 − 4",
+      "value": 104,
+      "ok": false
+     },
+     {
+      "eq": "√100 × 10 + 6",
+      "value": 106,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 7,
+    "target": 33,
+    "options": [
+     {
+      "eq": "3! × 5",
+      "value": 30,
+      "ok": false
+     },
+     {
+      "eq": "4! + 3! + 1",
+      "value": 31,
+      "ok": false
+     },
+     {
+      "eq": "4! + 9",
+      "value": 33,
+      "ok": true
+     },
+     {
+      "eq": "5! ÷ 6 + 14",
+      "value": 34,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 7,
+    "target": 40,
+    "options": [
+     {
+      "eq": "3! + 4! + 12",
+      "value": 42,
+      "ok": false
+     },
+     {
+      "eq": "3! + 35",
+      "value": 41,
+      "ok": false
+     },
+     {
+      "eq": "5! ÷ 5 + 15",
+      "value": 39,
+      "ok": false
+     },
+     {
+      "eq": "3! + 4! + 10",
+      "value": 40,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 8,
+    "target": 178,
+    "options": [
+     {
+      "eq": "6 × 26 + 10% of 190",
+      "value": 175,
+      "ok": false
+     },
+     {
+      "eq": "5 × 20 + 50% of 156",
+      "value": 178,
+      "ok": true
+     },
+     {
+      "eq": "6 × 29 + 25% of 20",
+      "value": 179,
+      "ok": false
+     },
+     {
+      "eq": "4 × 37 + 25% of 112",
+      "value": 176,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 10
+   },
+   {
+    "game": "target",
+    "level": 8,
+    "target": 140,
+    "options": [
+     {
+      "eq": "8 × 16 + 25% of 56",
+      "value": 142,
+      "ok": false
+     },
+     {
+      "eq": "2 × 32 + 50% of 158",
+      "value": 143,
+      "ok": false
+     },
+     {
+      "eq": "4 × 29 + 50% of 50",
+      "value": 141,
+      "ok": false
+     },
+     {
+      "eq": "6 × 20 + 20% of 100",
+      "value": 140,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 22 × 11?",
+    "voice": "Pop quiz! What is twenty-two times eleven? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "22 × 11 = 242",
+    "steps": [
+     "2 + 2 = 4",
+     "put 4 between 2 and 2",
+     "= 242"
+    ],
+    "answer_voice": "Here's the trick! Add the digits: four. Put it in the middle. That's two hundred and forty-two!",
+    "tag": "POP QUIZ!",
+    "question": "22 × 11",
+    "answer": 242
+   },
+   "7": {
+    "text": "Who is playing with you?",
+    "voice": "Who is playing with you? Comment just me, family, or friends!",
+    "chips": [
+     "JUST ME",
+     "FAMILY",
+     "FRIENDS"
+    ],
+    "tag": "QUICK POLL!"
+   }
+  }
+ },
+ {
+  "video": 5,
+  "title": "Make the Target #5: Beat the Clock!",
+  "levels": "1-5",
+  "rage": false,
+  "hook": {
+   "text": "How far can you get? Let's find out!",
+   "voice": "How far can you get? Let's find out!"
+  },
+  "ending": "How many did you get right out of ten? Comment your score!",
+  "sub_style": 2,
+  "thumbnail": "BEAT THE CLOCK!",
+  "rounds": [
+   {
+    "game": "target",
+    "level": 1,
+    "target": 8,
+    "options": [
+     {
+      "eq": "3 − 1 + 4",
+      "value": 6,
+      "ok": false
+     },
+     {
+      "eq": "3 + 7 + 1",
+      "value": 11,
+      "ok": false
+     },
+     {
+      "eq": "10 − 1 + 1",
+      "value": 10,
+      "ok": false
+     },
+     {
+      "eq": "5 + 6 − 3",
+      "value": 8,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 15
+   },
+   {
+    "game": "target",
+    "level": 1,
+    "target": 13,
+    "options": [
+     {
+      "eq": "1 + 4 + 10",
+      "value": 15,
+      "ok": false
+     },
+     {
+      "eq": "4 + 5 + 7",
+      "value": 16,
+      "ok": false
+     },
+     {
+      "eq": "10 − 2 + 5",
+      "value": 13,
+      "ok": true
+     },
+     {
+      "eq": "10 + 6 − 6",
+      "value": 10,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 15
+   },
+   {
+    "game": "target",
+    "level": 2,
+    "target": 23,
+    "options": [
+     {
+      "eq": "10 + 8 + 5",
+      "value": 23,
+      "ok": true
+     },
+     {
+      "eq": "19 + 15 − 8",
+      "value": 26,
+      "ok": false
+     },
+     {
+      "eq": "19 − 17 + 19",
+      "value": 21,
+      "ok": false
+     },
+     {
+      "eq": "14 − 9 + 15",
+      "value": 20,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 14
+   },
+   {
+    "game": "target",
+    "level": 2,
+    "target": 44,
+    "options": [
+     {
+      "eq": "15 + 11 + 20",
+      "value": 46,
+      "ok": false
+     },
+     {
+      "eq": "15 + 19 + 11",
+      "value": 45,
+      "ok": false
+     },
+     {
+      "eq": "17 + 20 + 10",
+      "value": 47,
+      "ok": false
+     },
+     {
+      "eq": "19 + 15 + 10",
+      "value": 44,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 14
+   },
+   {
+    "game": "target",
+    "level": 3,
+    "target": 12,
+    "options": [
+     {
+      "eq": "9 × 3 − 15",
+      "value": 12,
+      "ok": true
+     },
+     {
+      "eq": "2 × 2 + 7",
+      "value": 11,
+      "ok": false
+     },
+     {
+      "eq": "8 + 3 × 2",
+      "value": 14,
+      "ok": false
+     },
+     {
+      "eq": "1 + 4 × 2",
+      "value": 9,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 13
+   },
+   {
+    "game": "target",
+    "level": 3,
+    "target": 42,
+    "options": [
+     {
+      "eq": "10 × 6 − 19",
+      "value": 41,
+      "ok": false
+     },
+     {
+      "eq": "4 × 8 + 12",
+      "value": 44,
+      "ok": false
+     },
+     {
+      "eq": "5 × 7 + 8",
+      "value": 43,
+      "ok": false
+     },
+     {
+      "eq": "6 + 12 × 3",
+      "value": 42,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 13
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 28,
+    "options": [
+     {
+      "eq": "44 ÷ 4 + 17",
+      "value": 28,
+      "ok": true
+     },
+     {
+      "eq": "12 × 5 ÷ 2",
+      "value": 30,
+      "ok": false
+     },
+     {
+      "eq": "55 ÷ 5 + 20",
+      "value": 31,
+      "ok": false
+     },
+     {
+      "eq": "9 ÷ 3 × 9",
+      "value": 27,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 26,
+    "options": [
+     {
+      "eq": "8 × 12 ÷ 4",
+      "value": 24,
+      "ok": false
+     },
+     {
+      "eq": "60 ÷ 6 + 19",
+      "value": 29,
+      "ok": false
+     },
+     {
+      "eq": "12 ÷ 4 × 9",
+      "value": 27,
+      "ok": false
+     },
+     {
+      "eq": "54 ÷ 6 + 17",
+      "value": 26,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 98,
+    "options": [
+     {
+      "eq": "9² + 15",
+      "value": 96,
+      "ok": false
+     },
+     {
+      "eq": "5³ − 28",
+      "value": 97,
+      "ok": false
+     },
+     {
+      "eq": "11² − 23",
+      "value": 98,
+      "ok": true
+     },
+     {
+      "eq": "9² + 18",
+      "value": 99,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 110,
+    "options": [
+     {
+      "eq": "11² − 8",
+      "value": 113,
+      "ok": false
+     },
+     {
+      "eq": "5³ − 16",
+      "value": 109,
+      "ok": false
+     },
+     {
+      "eq": "11² − 14",
+      "value": 107,
+      "ok": false
+     },
+     {
+      "eq": "10² + 10",
+      "value": 110,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 12
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 65 × 65?",
+    "voice": "Pop quiz! What is sixty-five times sixty-five? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "65 × 65 = 4225",
+    "steps": [
+     "6 × 7 = 42",
+     "then write 25 after it",
+     "= 4225"
+    ],
+    "answer_voice": "Here's the trick! For a number ending in five, take six times seven, that's forty-two, then put twenty-five on the end. Four thousand two hundred and twenty-five!",
+    "tag": "POP QUIZ!",
+    "question": "65 × 65",
+    "answer": 4225
+   },
+   "7": {
+    "text": "How fast were you so far?",
+    "voice": "How fast were you so far? Comment super fast, okay, or slow!",
+    "chips": [
+     "SUPER FAST",
+     "OKAY",
+     "SLOW"
+    ],
+    "tag": "QUICK POLL!"
+   }
+  }
+ },
+ {
+  "video": 6,
+  "title": "Make the Target #6: Kids vs Adults: Who Is Faster?",
+  "levels": "4-8",
+  "rage": true,
+  "hook": {
+   "text": "Most adults give up at level three. Do you?",
+   "voice": "Most adults give up at level three. Do you?"
+  },
+  "ending": "How many did you get right out of ten? Comment your score!",
+  "sub_style": 0,
+  "thumbnail": "KIDS VS ADULTS: WHO'S FASTER?",
+  "rounds": [
+   {
+    "game": "target",
+    "level": 4,
+    "target": 45,
+    "options": [
+     {
+      "eq": "40 ÷ 8 × 9",
+      "value": 45,
+      "ok": true
+     },
+     {
+      "eq": "8 × 11 ÷ 2",
+      "value": 44,
+      "ok": false
+     },
+     {
+      "eq": "12 × 12 ÷ 3",
+      "value": 48,
+      "ok": false
+     },
+     {
+      "eq": "12 × 7 ÷ 2",
+      "value": 42,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 12,
+    "options": [
+     {
+      "eq": "45 ÷ 9 + 7",
+      "value": 12,
+      "ok": true
+     },
+     {
+      "eq": "4 + 2 × 2",
+      "value": 8,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "eq": "30 ÷ 6 + 8",
+      "value": 13,
+      "ok": false
+     },
+     {
+      "eq": "36 ÷ 3 − 3",
+      "value": 9,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 112,
+    "options": [
+     {
+      "eq": "11² − 7",
+      "value": 114,
+      "ok": false
+     },
+     {
+      "eq": "10² + 15",
+      "value": 115,
+      "ok": false
+     },
+     {
+      "eq": "5³ − 13",
+      "value": 112,
+      "ok": true
+     },
+     {
+      "eq": "10² + 9",
+      "value": 109,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 79,
+    "options": [
+     {
+      "eq": "8² + 17",
+      "value": 81,
+      "ok": false
+     },
+     {
+      "eq": "9² − 2",
+      "value": 79,
+      "ok": true
+     },
+     {
+      "eq": "4³ + 13",
+      "value": 77,
+      "ok": false
+     },
+     {
+      "eq": "7² + 29",
+      "value": 78,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 6,
+    "target": 43,
+    "options": [
+     {
+      "eq": "10 × √36 − 14",
+      "value": 46,
+      "ok": false
+     },
+     {
+      "eq": "√9 × 10 + 15",
+      "value": 45,
+      "ok": false
+     },
+     {
+      "eq": "√16 × 12 − 6",
+      "value": 42,
+      "ok": false
+     },
+     {
+      "eq": "5 × √121 − 12",
+      "value": 43,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 6,
+    "target": 90,
+    "options": [
+     {
+      "eq": "11 × √81 − 11",
+      "value": 88,
+      "ok": false
+     },
+     {
+      "eq": "√49 × 11 + 13",
+      "value": 90,
+      "ok": true
+     },
+     {
+      "eq": "12 + 6 × 5",
+      "value": 42,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "eq": "√81 × 12 − 19",
+      "value": 89,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 7,
+    "target": 77,
+    "options": [
+     {
+      "eq": "5! − 43",
+      "value": 77,
+      "ok": true
+     },
+     {
+      "eq": "5! ÷ 2 + 18",
+      "value": 78,
+      "ok": false
+     },
+     {
+      "eq": "4! + 51",
+      "value": 75,
+      "ok": false
+     },
+     {
+      "eq": "5! ÷ 2 + 14",
+      "value": 74,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 7,
+    "target": 9,
+    "options": [
+     {
+      "eq": "3! ÷ 3 + 7",
+      "value": 9,
+      "ok": true
+     },
+     {
+      "eq": "4! ÷ 4 + 4",
+      "value": 10,
+      "ok": false
+     },
+     {
+      "eq": "3! + 5",
+      "value": 11,
+      "ok": false
+     },
+     {
+      "eq": "1 + 2 × 3",
+      "value": 7,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 0,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 8,
+    "target": 196,
+    "options": [
+     {
+      "eq": "3 × 40 + 50% of 148",
+      "value": 194,
+      "ok": false
+     },
+     {
+      "eq": "5 × 34 + 25% of 116",
+      "value": 199,
+      "ok": false
+     },
+     {
+      "eq": "6 × 31 + 25% of 40",
+      "value": 196,
+      "ok": true
+     },
+     {
+      "eq": "9 × 21 + 20% of 45",
+      "value": 198,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 10
+   },
+   {
+    "game": "target",
+    "level": 8,
+    "target": 27,
+    "options": [
+     {
+      "eq": "8 × 2 + 20% of 50",
+      "value": 26,
+      "ok": false
+     },
+     {
+      "eq": "6 + 3 × 3",
+      "value": 15,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "eq": "20% of 100 + 7",
+      "value": 27,
+      "ok": true
+     },
+     {
+      "eq": "25% of 56 + 10",
+      "value": 24,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 42 × 38?",
+    "voice": "Pop quiz! What is forty-two times thirty-eight? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "42 × 38 = 1596",
+    "steps": [
+     "= (40 + 2) × (40 − 2)",
+     "= 1600 − 4",
+     "= 1596"
+    ],
+    "answer_voice": "Here's the trick! It's forty plus two, times forty minus two. That's forty squared minus two squared: one thousand six hundred minus four, so one thousand five hundred and ninety-six!",
+    "tag": "POP QUIZ!",
+    "question": "42 × 38",
+    "answer": 1596
+   },
+   "7": {
+    "text": "Which sign is the hardest?",
+    "voice": "Which sign is the hardest? Comment ×, ÷, √, or !!",
+    "chips": [
+     "×",
+     "÷",
+     "√",
+     "!"
+    ],
+    "tag": "QUICK POLL!"
+   }
+  }
+ },
+ {
+  "video": 7,
+  "title": "Make the Target #7: Level 5 Is No Joke!",
+  "levels": "1-5",
+  "rage": true,
+  "hook": {
+   "text": "Kids do this faster than adults. Prove them wrong!",
+   "voice": "Kids do this faster than adults. Prove them wrong!"
+  },
+  "ending": "How many did you get right out of ten? Comment your score!",
+  "sub_style": 1,
+  "thumbnail": "LEVEL 5 IS NO JOKE!",
+  "rounds": [
+   {
+    "game": "target",
+    "level": 1,
+    "target": 8,
+    "options": [
+     {
+      "eq": "9 − 4 + 2",
+      "value": 7,
+      "ok": false
+     },
+     {
+      "eq": "5 + 5 − 2",
+      "value": 8,
+      "ok": true
+     },
+     {
+      "eq": "4 + 3 + 4",
+      "value": 11,
+      "ok": false
+     },
+     {
+      "eq": "8 + 4 − 2",
+      "value": 10,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 15
+   },
+   {
+    "game": "target",
+    "level": 1,
+    "target": 5,
+    "options": [
+     {
+      "eq": "8 − 3 + 3",
+      "value": 8,
+      "ok": false
+     },
+     {
+      "eq": "7 + 7 − 9",
+      "value": 5,
+      "ok": true
+     },
+     {
+      "eq": "3 + 1 + 2",
+      "value": 6,
+      "ok": false
+     },
+     {
+      "eq": "9 − 1 − 1",
+      "value": 7,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 15
+   },
+   {
+    "game": "target",
+    "level": 2,
+    "target": 44,
+    "options": [
+     {
+      "eq": "20 + 11 + 15",
+      "value": 46,
+      "ok": false
+     },
+     {
+      "eq": "9 + 17 + 15",
+      "value": 41,
+      "ok": false
+     },
+     {
+      "eq": "17 + 16 + 11",
+      "value": 44,
+      "ok": true
+     },
+     {
+      "eq": "20 + 16 + 11",
+      "value": 47,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 14
+   },
+   {
+    "game": "target",
+    "level": 2,
+    "target": 25,
+    "options": [
+     {
+      "eq": "20 − 6 + 8",
+      "value": 22,
+      "ok": false
+     },
+     {
+      "eq": "18 + 13 − 3",
+      "value": 28,
+      "ok": false
+     },
+     {
+      "eq": "8 + 16 + 2",
+      "value": 26,
+      "ok": false
+     },
+     {
+      "eq": "4 + 13 + 8",
+      "value": 25,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 14
+   },
+   {
+    "game": "target",
+    "level": 3,
+    "target": 39,
+    "options": [
+     {
+      "eq": "8 + 4 × 8",
+      "value": 40,
+      "ok": false
+     },
+     {
+      "eq": "11 × 2 + 20",
+      "value": 42,
+      "ok": false
+     },
+     {
+      "eq": "5 × 8 − 1",
+      "value": 39,
+      "ok": true
+     },
+     {
+      "eq": "2 × 12 + 14",
+      "value": 38,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 13
+   },
+   {
+    "game": "target",
+    "level": 3,
+    "target": 24,
+    "options": [
+     {
+      "eq": "6 + 2 × 3",
+      "value": 12,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "eq": "1 + 8 × 3",
+      "value": 25,
+      "ok": false
+     },
+     {
+      "eq": "11 × 4 − 20",
+      "value": 24,
+      "ok": true
+     },
+     {
+      "eq": "1 + 5 × 4",
+      "value": 21,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 13
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 63,
+    "options": [
+     {
+      "eq": "11 × 12 ÷ 2",
+      "value": 66,
+      "ok": false
+     },
+     {
+      "eq": "24 ÷ 2 × 5",
+      "value": 60,
+      "ok": false
+     },
+     {
+      "eq": "40 ÷ 5 × 8",
+      "value": 64,
+      "ok": false
+     },
+     {
+      "eq": "45 ÷ 5 × 7",
+      "value": 63,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 20,
+    "options": [
+     {
+      "eq": "8 + 2 × 2",
+      "value": 12,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "eq": "7 × 9 ÷ 3",
+      "value": 21,
+      "ok": false
+     },
+     {
+      "eq": "20 ÷ 2 + 10",
+      "value": 20,
+      "ok": true
+     },
+     {
+      "eq": "44 ÷ 4 × 2",
+      "value": 22,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 65,
+    "options": [
+     {
+      "eq": "8² − 1",
+      "value": 63,
+      "ok": false
+     },
+     {
+      "eq": "6² + 30",
+      "value": 66,
+      "ok": false
+     },
+     {
+      "eq": "4² × 4",
+      "value": 64,
+      "ok": false
+     },
+     {
+      "eq": "4³ + 1",
+      "value": 65,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 108,
+    "options": [
+     {
+      "eq": "5³ − 17",
+      "value": 108,
+      "ok": true
+     },
+     {
+      "eq": "13 + 5 × 6",
+      "value": 43,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "eq": "11² − 10",
+      "value": 111,
+      "ok": false
+     },
+     {
+      "eq": "11² − 14",
+      "value": 107,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 12
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 238 × 5?",
+    "voice": "Pop quiz! What is two hundred and thirty-eight times five? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "238 × 5 = 1190",
+    "steps": [
+     "= 238 × 10 ÷ 2",
+     "= 2380 ÷ 2",
+     "= 1190"
+    ],
+    "answer_voice": "Here's the trick! Times five is times ten, then half. Two thousand three hundred and eighty, halved, is one thousand one hundred and ninety!",
+    "tag": "POP QUIZ!",
+    "question": "238 × 5",
+    "answer": 1190
+   },
+   "7": {
+    "text": "Are you faster than a kid?",
+    "voice": "Are you faster than a kid? Comment yes, no, or i'm a kid!",
+    "chips": [
+     "YES",
+     "NO",
+     "I'M A KID"
+    ],
+    "tag": "QUICK POLL!"
+   }
+  }
+ },
+ {
+  "video": 8,
+  "title": "Make the Target #8: Only Sharp Minds Reach Level 8!",
+  "levels": "4-8",
+  "rage": false,
+  "hook": {
+   "text": "How far can you get? Let's find out!",
+   "voice": "How far can you get? Let's find out!"
+  },
+  "ending": "How many did you get right out of ten? Comment your score!",
+  "sub_style": 1,
+  "thumbnail": "ONLY SHARP MINDS REACH LEVEL 8!",
+  "rounds": [
+   {
+    "game": "target",
+    "level": 4,
+    "target": 14,
+    "options": [
+     {
+      "eq": "15 ÷ 3 + 6",
+      "value": 11,
+      "ok": false
+     },
+     {
+      "eq": "50 ÷ 5 + 7",
+      "value": 17,
+      "ok": false
+     },
+     {
+      "eq": "49 ÷ 7 × 2",
+      "value": 14,
+      "ok": true
+     },
+     {
+      "eq": "4 × 12 ÷ 3",
+      "value": 16,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 22,
+    "options": [
+     {
+      "eq": "12 ÷ 6 + 20",
+      "value": 22,
+      "ok": true
+     },
+     {
+      "eq": "8 × 6 ÷ 2",
+      "value": 24,
+      "ok": false
+     },
+     {
+      "eq": "21 ÷ 7 × 7",
+      "value": 21,
+      "ok": false
+     },
+     {
+      "eq": "45 ÷ 5 + 14",
+      "value": 23,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 131,
+    "options": [
+     {
+      "eq": "12² − 12",
+      "value": 132,
+      "ok": false
+     },
+     {
+      "eq": "5³ + 8",
+      "value": 133,
+      "ok": false
+     },
+     {
+      "eq": "11² + 10",
+      "value": 131,
+      "ok": true
+     },
+     {
+      "eq": "5³ + 5",
+      "value": 130,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 105,
+    "options": [
+     {
+      "eq": "11² − 19",
+      "value": 102,
+      "ok": false
+     },
+     {
+      "eq": "10² + 5",
+      "value": 105,
+      "ok": true
+     },
+     {
+      "eq": "5³ − 21",
+      "value": 104,
+      "ok": false
+     },
+     {
+      "eq": "9² + 26",
+      "value": 107,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 6,
+    "target": 82,
+    "options": [
+     {
+      "eq": "12 × √49 − 4",
+      "value": 80,
+      "ok": false
+     },
+     {
+      "eq": "√64 × 12 − 11",
+      "value": 85,
+      "ok": false
+     },
+     {
+      "eq": "√64 × 9 + 10",
+      "value": 82,
+      "ok": true
+     },
+     {
+      "eq": "√100 × 7 + 13",
+      "value": 83,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 6,
+    "target": 77,
+    "options": [
+     {
+      "eq": "√64 × 10 − 1",
+      "value": 79,
+      "ok": false
+     },
+     {
+      "eq": "12 × √49 − 9",
+      "value": 75,
+      "ok": false
+     },
+     {
+      "eq": "√49 × 10 + 7",
+      "value": 77,
+      "ok": true
+     },
+     {
+      "eq": "√100 × 8",
+      "value": 80,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 7,
+    "target": 128,
+    "options": [
+     {
+      "eq": "5! + 3! + 2",
+      "value": 128,
+      "ok": true
+     },
+     {
+      "eq": "5! + 6",
+      "value": 126,
+      "ok": false
+     },
+     {
+      "eq": "5! + 9",
+      "value": 129,
+      "ok": false
+     },
+     {
+      "eq": "5! + 3! + 5",
+      "value": 131,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 7,
+    "target": 72,
+    "options": [
+     {
+      "eq": "5! ÷ 2 + 11",
+      "value": 71,
+      "ok": false
+     },
+     {
+      "eq": "5! − 47",
+      "value": 73,
+      "ok": false
+     },
+     {
+      "eq": "4! + 50",
+      "value": 74,
+      "ok": false
+     },
+     {
+      "eq": "4! + 48",
+      "value": 72,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 8,
+    "target": 21,
+    "options": [
+     {
+      "eq": "6 × 1 + 25% of 48",
+      "value": 18,
+      "ok": false
+     },
+     {
+      "eq": "50% of 54 − 3",
+      "value": 24,
+      "ok": false
+     },
+     {
+      "eq": "10% of 40 + 17",
+      "value": 21,
+      "ok": true
+     },
+     {
+      "eq": "7 × 1 + 10% of 130",
+      "value": 20,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 10
+   },
+   {
+    "game": "target",
+    "level": 8,
+    "target": 18,
+    "options": [
+     {
+      "eq": "10% of 150 + 3",
+      "value": 18,
+      "ok": true
+     },
+     {
+      "eq": "10% of 90 + 6",
+      "value": 15,
+      "ok": false
+     },
+     {
+      "eq": "25% of 80 − 1",
+      "value": 19,
+      "ok": false
+     },
+     {
+      "eq": "4 × 2 + 50% of 18",
+      "value": 17,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 59 × 99?",
+    "voice": "Pop quiz! What is fifty-nine times ninety-nine? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "59 × 99 = 5841",
+    "steps": [
+     "= 59 × 100 − 59",
+     "= 5900 − 59",
+     "= 5841"
+    ],
+    "answer_voice": "Here's the trick! Times ninety-nine is times a hundred, minus once. Five thousand nine hundred minus fifty-nine is five thousand eight hundred and forty-one!",
+    "tag": "POP QUIZ!",
+    "question": "59 × 99",
+    "answer": 5841
+   },
+   "7": {
+    "text": "Did you count on your fingers?",
+    "voice": "Did you count on your fingers? Comment yes, no, or sometimes!",
+    "chips": [
+     "YES",
+     "NO",
+     "SOMETIMES"
+    ],
+    "tag": "QUICK POLL!"
+   }
+  }
+ },
+ {
+  "video": 9,
+  "title": "Make the Target #9: Think You're Good at Maths?",
+  "levels": "1-5",
+  "rage": false,
+  "hook": {
+   "text": "How far can you get? Let's find out!",
+   "voice": "How far can you get? Let's find out!"
+  },
+  "ending": "How many did you get right out of ten? Comment your score!",
+  "sub_style": 2,
+  "thumbnail": "THINK YOU'RE GOOD AT MATHS?",
+  "rounds": [
+   {
+    "game": "target",
+    "level": 1,
+    "target": 20,
+    "options": [
+     {
+      "eq": "10 + 9 − 1",
+      "value": 18,
+      "ok": false
+     },
+     {
+      "eq": "9 − 2 + 10",
+      "value": 17,
+      "ok": false
+     },
+     {
+      "eq": "8 + 3 + 9",
+      "value": 20,
+      "ok": true
+     },
+     {
+      "eq": "6 + 7 + 6",
+      "value": 19,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 15
+   },
+   {
+    "game": "target",
+    "level": 1,
+    "target": 17,
+    "options": [
+     {
+      "eq": "8 − 2 + 10",
+      "value": 16,
+      "ok": false
+     },
+     {
+      "eq": "5 + 6 + 6",
+      "value": 17,
+      "ok": true
+     },
+     {
+      "eq": "10 + 10 − 1",
+      "value": 19,
+      "ok": false
+     },
+     {
+      "eq": "7 + 5 + 8",
+      "value": 20,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 15
+   },
+   {
+    "game": "target",
+    "level": 2,
+    "target": 36,
+    "options": [
+     {
+      "eq": "16 − 2 + 19",
+      "value": 33,
+      "ok": false
+     },
+     {
+      "eq": "20 + 20 − 6",
+      "value": 34,
+      "ok": false
+     },
+     {
+      "eq": "16 + 11 + 11",
+      "value": 38,
+      "ok": false
+     },
+     {
+      "eq": "6 + 15 + 15",
+      "value": 36,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 14
+   },
+   {
+    "game": "target",
+    "level": 2,
+    "target": 13,
+    "options": [
+     {
+      "eq": "20 − 2 − 2",
+      "value": 16,
+      "ok": false
+     },
+     {
+      "eq": "6 + 3 + 3",
+      "value": 12,
+      "ok": false
+     },
+     {
+      "eq": "20 + 3 − 10",
+      "value": 13,
+      "ok": true
+     },
+     {
+      "eq": "12 − 2 + 4",
+      "value": 14,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 14
+   },
+   {
+    "game": "target",
+    "level": 3,
+    "target": 53,
+    "options": [
+     {
+      "eq": "4 × 10 + 11",
+      "value": 51,
+      "ok": false
+     },
+     {
+      "eq": "5 + 9 × 5",
+      "value": 50,
+      "ok": false
+     },
+     {
+      "eq": "9 × 6 − 1",
+      "value": 53,
+      "ok": true
+     },
+     {
+      "eq": "5 + 10 × 5",
+      "value": 55,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 13
+   },
+   {
+    "game": "target",
+    "level": 3,
+    "target": 23,
+    "options": [
+     {
+      "eq": "3 + 4 × 5",
+      "value": 23,
+      "ok": true
+     },
+     {
+      "eq": "3 × 11 − 13",
+      "value": 20,
+      "ok": false
+     },
+     {
+      "eq": "2 × 6 + 9",
+      "value": 21,
+      "ok": false
+     },
+     {
+      "eq": "4 × 9 − 14",
+      "value": 22,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 13
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 19,
+    "options": [
+     {
+      "eq": "11 × 6 ÷ 3",
+      "value": 22,
+      "ok": false
+     },
+     {
+      "eq": "48 ÷ 8 + 13",
+      "value": 19,
+      "ok": true
+     },
+     {
+      "eq": "63 ÷ 7 + 8",
+      "value": 17,
+      "ok": false
+     },
+     {
+      "eq": "72 ÷ 9 × 2",
+      "value": 16,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 18,
+    "options": [
+     {
+      "eq": "9 ÷ 3 × 5",
+      "value": 15,
+      "ok": false
+     },
+     {
+      "eq": "12 ÷ 4 + 15",
+      "value": 18,
+      "ok": true
+     },
+     {
+      "eq": "12 × 4 ÷ 3",
+      "value": 16,
+      "ok": false
+     },
+     {
+      "eq": "12 × 5 ÷ 3",
+      "value": 20,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 12,
+    "options": [
+     {
+      "eq": "5² − 13",
+      "value": 12,
+      "ok": true
+     },
+     {
+      "eq": "3³ − 16",
+      "value": 11,
+      "ok": false
+     },
+     {
+      "eq": "2² + 10",
+      "value": 14,
+      "ok": false
+     },
+     {
+      "eq": "2³ + 7",
+      "value": 15,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 144,
+    "options": [
+     {
+      "eq": "12² + 2",
+      "value": 146,
+      "ok": false
+     },
+     {
+      "eq": "12² + 3",
+      "value": 147,
+      "ok": false
+     },
+     {
+      "eq": "12² − 3",
+      "value": 141,
+      "ok": false
+     },
+     {
+      "eq": "5³ + 19",
+      "value": 144,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 12
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 88 × 25?",
+    "voice": "Pop quiz! What is eighty-eight times twenty-five? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "88 × 25 = 2200",
+    "steps": [
+     "= 88 ÷ 4 × 100",
+     "= 22 × 100",
+     "= 2200"
+    ],
+    "answer_voice": "Here's the trick! Times twenty-five is the same as divide by four, times a hundred. Eighty-eight divided by four is twenty-two. That's two thousand two hundred!",
+    "tag": "POP QUIZ!",
+    "question": "88 × 25",
+    "answer": 2200
+   },
+   "7": {
+    "text": "Maths: love it or hate it?",
+    "voice": "Maths: love it or hate it? Comment love it, hate it, or both!",
+    "chips": [
+     "LOVE IT",
+     "HATE IT",
+     "BOTH"
+    ],
+    "tag": "QUICK POLL!"
+   }
+  }
+ },
+ {
+  "video": 10,
+  "title": "Make the Target #10: Can You Beat Level 8?",
+  "levels": "4-8",
+  "rage": true,
+  "hook": {
+   "text": "Adults, you have ten seconds. Go!",
+   "voice": "Adults, you have ten seconds. Go!"
+  },
+  "ending": "How many did you get right out of ten? Comment your score!",
+  "sub_style": 2,
+  "thumbnail": "CAN YOU BEAT LEVEL 8?",
+  "rounds": [
+   {
+    "game": "target",
+    "level": 4,
+    "target": 15,
+    "options": [
+     {
+      "eq": "30 ÷ 6 + 10",
+      "value": 15,
+      "ok": true
+     },
+     {
+      "eq": "7 × 12 ÷ 6",
+      "value": 14,
+      "ok": false
+     },
+     {
+      "eq": "12 ÷ 6 × 6",
+      "value": 12,
+      "ok": false
+     },
+     {
+      "eq": "6 × 12 ÷ 4",
+      "value": 18,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 45,
+    "options": [
+     {
+      "eq": "54 ÷ 6 × 5",
+      "value": 45,
+      "ok": true
+     },
+     {
+      "eq": "21 ÷ 3 × 6",
+      "value": 42,
+      "ok": false
+     },
+     {
+      "eq": "66 ÷ 6 × 4",
+      "value": 44,
+      "ok": false
+     },
+     {
+      "eq": "11 + 4 × 3",
+      "value": 23,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 0,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 80,
+    "options": [
+     {
+      "eq": "8² + 16",
+      "value": 80,
+      "ok": true
+     },
+     {
+      "eq": "10² − 21",
+      "value": 79,
+      "ok": false
+     },
+     {
+      "eq": "8² + 14",
+      "value": 78,
+      "ok": false
+     },
+     {
+      "eq": "4³ + 13",
+      "value": 77,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 127,
+    "options": [
+     {
+      "eq": "5³ + 1",
+      "value": 126,
+      "ok": false
+     },
+     {
+      "eq": "12² − 17",
+      "value": 127,
+      "ok": true
+     },
+     {
+      "eq": "11² + 3",
+      "value": 124,
+      "ok": false
+     },
+     {
+      "eq": "12² − 19",
+      "value": 125,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 6,
+    "target": 66,
+    "options": [
+     {
+      "eq": "√144 × 4 + 19",
+      "value": 67,
+      "ok": false
+     },
+     {
+      "eq": "√144 × 7 − 16",
+      "value": 68,
+      "ok": false
+     },
+     {
+      "eq": "√25 × 9 + 18",
+      "value": 63,
+      "ok": false
+     },
+     {
+      "eq": "7 × √100 − 4",
+      "value": 66,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 6,
+    "target": 50,
+    "options": [
+     {
+      "eq": "√25 × 10",
+      "value": 50,
+      "ok": true
+     },
+     {
+      "eq": "√64 × 6 + 3",
+      "value": 51,
+      "ok": false
+     },
+     {
+      "eq": "9 × √49 − 14",
+      "value": 49,
+      "ok": false
+     },
+     {
+      "eq": "4 + 6 × 5",
+      "value": 34,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 0,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 7,
+    "target": 109,
+    "options": [
+     {
+      "eq": "5! − 12",
+      "value": 108,
+      "ok": false
+     },
+     {
+      "eq": "5! − 11",
+      "value": 109,
+      "ok": true
+     },
+     {
+      "eq": "5! − 10",
+      "value": 110,
+      "ok": false
+     },
+     {
+      "eq": "5! − 14",
+      "value": 106,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 7,
+    "target": 14,
+    "options": [
+     {
+      "eq": "4! − 7",
+      "value": 17,
+      "ok": false
+     },
+     {
+      "eq": "2 + 5 × 2",
+      "value": 12,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "eq": "3! + 10",
+      "value": 16,
+      "ok": false
+     },
+     {
+      "eq": "3! + 3! + 2",
+      "value": 14,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 8,
+    "target": 56,
+    "options": [
+     {
+      "eq": "2 × 24 + 10% of 60",
+      "value": 54,
+      "ok": false
+     },
+     {
+      "eq": "50% of 128 − 8",
+      "value": 56,
+      "ok": true
+     },
+     {
+      "eq": "7 × 6 + 10% of 110",
+      "value": 53,
+      "ok": false
+     },
+     {
+      "eq": "20% of 115 + 36",
+      "value": 59,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 10
+   },
+   {
+    "game": "target",
+    "level": 8,
+    "target": 191,
+    "options": [
+     {
+      "eq": "5 × 36 + 25% of 32",
+      "value": 188,
+      "ok": false
+     },
+     {
+      "eq": "5 × 30 + 50% of 78",
+      "value": 189,
+      "ok": false
+     },
+     {
+      "eq": "6 × 23 + 50% of 106",
+      "value": 191,
+      "ok": true
+     },
+     {
+      "eq": "4 × 26 + 50% of 178",
+      "value": 193,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 99 × 99?",
+    "voice": "Pop quiz! What is ninety-nine times ninety-nine? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "99 × 99 = 9801",
+    "steps": [
+     "= (100 − 1) × (100 − 1)",
+     "= 10000 − 200 + 1",
+     "= 9801"
+    ],
+    "answer_voice": "Here's the trick! Ninety-nine is a hundred minus one. So it's ten thousand, minus two hundred, plus one. That's nine thousand eight hundred and one!",
+    "tag": "POP QUIZ!",
+    "question": "99 × 99",
+    "answer": 9801
+   },
+   "7": {
+    "text": "Who is playing with you?",
+    "voice": "Who is playing with you? Comment just me, family, or friends!",
+    "chips": [
+     "JUST ME",
+     "FAMILY",
+     "FRIENDS"
+    ],
+    "tag": "QUICK POLL!"
+   }
+  }
+ },
+ {
+  "video": 11,
+  "title": "Make the Target #11: Most People Get Stuck at Level 4!",
+  "levels": "1-5",
+  "rage": true,
+  "hook": {
+   "text": "Kids do this faster than adults. Prove them wrong!",
+   "voice": "Kids do this faster than adults. Prove them wrong!"
+  },
+  "ending": "How many did you get right out of ten? Comment your score!",
+  "sub_style": 3,
+  "thumbnail": "MOST PEOPLE GET STUCK AT LEVEL 4!",
+  "rounds": [
+   {
+    "game": "target",
+    "level": 1,
+    "target": 17,
+    "options": [
+     {
+      "eq": "7 + 2 + 8",
+      "value": 17,
+      "ok": true
+     },
+     {
+      "eq": "4 + 8 + 7",
+      "value": 19,
+      "ok": false
+     },
+     {
+      "eq": "10 + 10 − 2",
+      "value": 18,
+      "ok": false
+     },
+     {
+      "eq": "8 − 1 + 9",
+      "value": 16,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 15
+   },
+   {
+    "game": "target",
+    "level": 1,
+    "target": 13,
+    "options": [
+     {
+      "eq": "10 + 5 − 1",
+      "value": 14,
+      "ok": false
+     },
+     {
+      "eq": "10 + 6 − 4",
+      "value": 12,
+      "ok": false
+     },
+     {
+      "eq": "7 + 5 + 1",
+      "value": 13,
+      "ok": true
+     },
+     {
+      "eq": "3 − 2 + 10",
+      "value": 11,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 15
+   },
+   {
+    "game": "target",
+    "level": 2,
+    "target": 22,
+    "options": [
+     {
+      "eq": "8 + 8 + 8",
+      "value": 24,
+      "ok": false
+     },
+     {
+      "eq": "10 + 16 − 7",
+      "value": 19,
+      "ok": false
+     },
+     {
+      "eq": "12 − 7 + 17",
+      "value": 22,
+      "ok": true
+     },
+     {
+      "eq": "4 + 18 − 2",
+      "value": 20,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 14
+   },
+   {
+    "game": "target",
+    "level": 2,
+    "target": 21,
+    "options": [
+     {
+      "eq": "11 + 13 − 3",
+      "value": 21,
+      "ok": true
+     },
+     {
+      "eq": "9 − 2 + 16",
+      "value": 23,
+      "ok": false
+     },
+     {
+      "eq": "2 + 12 + 4",
+      "value": 18,
+      "ok": false
+     },
+     {
+      "eq": "4 + 8 + 12",
+      "value": 24,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 14
+   },
+   {
+    "game": "target",
+    "level": 3,
+    "target": 49,
+    "options": [
+     {
+      "eq": "8 × 5 + 10",
+      "value": 50,
+      "ok": false
+     },
+     {
+      "eq": "7 × 9 − 16",
+      "value": 47,
+      "ok": false
+     },
+     {
+      "eq": "19 + 3 × 10",
+      "value": 49,
+      "ok": true
+     },
+     {
+      "eq": "4 + 12 × 4",
+      "value": 52,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 13
+   },
+   {
+    "game": "target",
+    "level": 3,
+    "target": 44,
+    "options": [
+     {
+      "eq": "12 × 4 − 1",
+      "value": 47,
+      "ok": false
+     },
+     {
+      "eq": "12 + 4 × 8",
+      "value": 44,
+      "ok": true
+     },
+     {
+      "eq": "9 × 4 + 10",
+      "value": 46,
+      "ok": false
+     },
+     {
+      "eq": "9 + 2 × 4",
+      "value": 17,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 1,
+    "time": 13
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 9,
+    "options": [
+     {
+      "eq": "40 ÷ 4 − 1",
+      "value": 9,
+      "ok": true
+     },
+     {
+      "eq": "21 ÷ 7 + 3",
+      "value": 6,
+      "ok": false
+     },
+     {
+      "eq": "7 × 9 ÷ 9",
+      "value": 7,
+      "ok": false
+     },
+     {
+      "eq": "6 ÷ 3 × 5",
+      "value": 10,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 18,
+    "options": [
+     {
+      "eq": "3 + 3 × 3",
+      "value": 12,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "eq": "80 ÷ 8 + 9",
+      "value": 19,
+      "ok": false
+     },
+     {
+      "eq": "21 ÷ 3 + 11",
+      "value": 18,
+      "ok": true
+     },
+     {
+      "eq": "25 ÷ 5 × 4",
+      "value": 20,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 73,
+    "options": [
+     {
+      "eq": "7² + 21",
+      "value": 70,
+      "ok": false
+     },
+     {
+      "eq": "8² + 12",
+      "value": 76,
+      "ok": false
+     },
+     {
+      "eq": "4³ + 10",
+      "value": 74,
+      "ok": false
+     },
+     {
+      "eq": "9² − 8",
+      "value": 73,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 145,
+    "options": [
+     {
+      "eq": "12² − 2",
+      "value": 142,
+      "ok": false
+     },
+     {
+      "eq": "5³ + 20",
+      "value": 145,
+      "ok": true
+     },
+     {
+      "eq": "19 + 10 × 5",
+      "value": 69,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "eq": "12² − 1",
+      "value": 143,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 12
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 98 × 11?",
+    "voice": "Pop quiz! What is ninety-eight times eleven? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "98 × 11 = 1078",
+    "steps": [
+     "9 + 8 = 17",
+     "9 + 1 = 10, then 7, then 8",
+     "= 1078"
+    ],
+    "answer_voice": "Here's the trick! Add the digits: nine plus eight is seventeen. Put the seven in the middle and carry the one. That's one thousand and seventy-eight!",
+    "tag": "POP QUIZ!",
+    "question": "98 × 11",
+    "answer": 1078
+   },
+   "7": {
+    "text": "How fast were you so far?",
+    "voice": "How fast were you so far? Comment super fast, okay, or slow!",
+    "chips": [
+     "SUPER FAST",
+     "OKAY",
+     "SLOW"
+    ],
+    "tag": "QUICK POLL!"
+   }
+  }
+ },
+ {
+  "video": 12,
+  "title": "Make the Target #12: How Far Can You Get?",
+  "levels": "4-8",
+  "rage": false,
+  "hook": {
+   "text": "Ten rounds. One target each. Ready?",
+   "voice": "Ten rounds. One target each. Ready?"
+  },
+  "ending": "How many did you get right out of ten? Comment your score!",
+  "sub_style": 0,
+  "thumbnail": "HOW FAR CAN YOU GET?",
+  "rounds": [
+   {
+    "game": "target",
+    "level": 4,
+    "target": 63,
+    "options": [
+     {
+      "eq": "11 × 12 ÷ 2",
+      "value": 66,
+      "ok": false
+     },
+     {
+      "eq": "35 ÷ 5 × 9",
+      "value": 63,
+      "ok": true
+     },
+     {
+      "eq": "48 ÷ 4 × 5",
+      "value": 60,
+      "ok": false
+     },
+     {
+      "eq": "48 ÷ 6 × 8",
+      "value": 64,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 33,
+    "options": [
+     {
+      "eq": "11 × 9 ÷ 3",
+      "value": 33,
+      "ok": true
+     },
+     {
+      "eq": "36 ÷ 3 + 19",
+      "value": 31,
+      "ok": false
+     },
+     {
+      "eq": "81 ÷ 9 × 4",
+      "value": 36,
+      "ok": false
+     },
+     {
+      "eq": "45 ÷ 9 × 7",
+      "value": 35,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 58,
+    "options": [
+     {
+      "eq": "7² + 8",
+      "value": 57,
+      "ok": false
+     },
+     {
+      "eq": "3³ + 28",
+      "value": 55,
+      "ok": false
+     },
+     {
+      "eq": "8² − 6",
+      "value": 58,
+      "ok": true
+     },
+     {
+      "eq": "4³ − 3",
+      "value": 61,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 97,
+    "options": [
+     {
+      "eq": "5² × 4",
+      "value": 100,
+      "ok": false
+     },
+     {
+      "eq": "9² + 14",
+      "value": 95,
+      "ok": false
+     },
+     {
+      "eq": "10² − 4",
+      "value": 96,
+      "ok": false
+     },
+     {
+      "eq": "5³ − 28",
+      "value": 97,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 6,
+    "target": 80,
+    "options": [
+     {
+      "eq": "√81 × 9 − 1",
+      "value": 80,
+      "ok": true
+     },
+     {
+      "eq": "√100 × 8 + 1",
+      "value": 81,
+      "ok": false
+     },
+     {
+      "eq": "√121 × 8 − 5",
+      "value": 83,
+      "ok": false
+     },
+     {
+      "eq": "9 × √100 − 8",
+      "value": 82,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 6,
+    "target": 57,
+    "options": [
+     {
+      "eq": "√36 × 7 + 16",
+      "value": 58,
+      "ok": false
+     },
+     {
+      "eq": "√100 × 5 + 6",
+      "value": 56,
+      "ok": false
+     },
+     {
+      "eq": "7 × √121 − 20",
+      "value": 57,
+      "ok": true
+     },
+     {
+      "eq": "√64 × 8 − 4",
+      "value": 60,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 7,
+    "target": 55,
+    "options": [
+     {
+      "eq": "5! ÷ 3 + 14",
+      "value": 54,
+      "ok": false
+     },
+     {
+      "eq": "4! + 4! + 4",
+      "value": 52,
+      "ok": false
+     },
+     {
+      "eq": "3! + 49",
+      "value": 55,
+      "ok": true
+     },
+     {
+      "eq": "3! + 50",
+      "value": 56,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 7,
+    "target": 87,
+    "options": [
+     {
+      "eq": "5! − 34",
+      "value": 86,
+      "ok": false
+     },
+     {
+      "eq": "5! − 30",
+      "value": 90,
+      "ok": false
+     },
+     {
+      "eq": "5! − 33",
+      "value": 87,
+      "ok": true
+     },
+     {
+      "eq": "5! − 35",
+      "value": 85,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 8,
+    "target": 175,
+    "options": [
+     {
+      "eq": "6 × 27 + 25% of 52",
+      "value": 175,
+      "ok": true
+     },
+     {
+      "eq": "7 × 23 + 10% of 130",
+      "value": 174,
+      "ok": false
+     },
+     {
+      "eq": "8 × 21 + 20% of 25",
+      "value": 173,
+      "ok": false
+     },
+     {
+      "eq": "4 × 40 + 10% of 120",
+      "value": 172,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 10
+   },
+   {
+    "game": "target",
+    "level": 8,
+    "target": 178,
+    "options": [
+     {
+      "eq": "4 × 33 + 50% of 90",
+      "value": 177,
+      "ok": false
+     },
+     {
+      "eq": "4 × 40 + 25% of 64",
+      "value": 176,
+      "ok": false
+     },
+     {
+      "eq": "7 × 24 + 10% of 100",
+      "value": 178,
+      "ok": true
+     },
+     {
+      "eq": "4 × 40 + 25% of 80",
+      "value": 180,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 35 × 35?",
+    "voice": "Pop quiz! What is thirty-five times thirty-five? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "35 × 35 = 1225",
+    "steps": [
+     "3 × 4 = 12",
+     "then write 25 after it",
+     "= 1225"
+    ],
+    "answer_voice": "Here's the trick! For a number ending in five, take three times four, that's twelve, then put twenty-five on the end. One thousand two hundred and twenty-five!",
+    "tag": "POP QUIZ!",
+    "question": "35 × 35",
+    "answer": 1225
+   },
+   "7": {
+    "text": "Which sign is the hardest?",
+    "voice": "Which sign is the hardest? Comment ×, ÷, √, or !!",
+    "chips": [
+     "×",
+     "÷",
+     "√",
+     "!"
+    ],
+    "tag": "QUICK POLL!"
+   }
+  }
+ },
+ {
+  "video": 13,
+  "title": "Make the Target #13: No Calculator Allowed!",
+  "levels": "1-5",
+  "rage": false,
+  "hook": {
+   "text": "Can you make the target before time runs out?",
+   "voice": "Can you make the target before time runs out?"
+  },
+  "ending": "How many did you get right out of ten? Comment your score!",
+  "sub_style": 2,
+  "thumbnail": "NO CALCULATOR ALLOWED!",
+  "rounds": [
+   {
+    "game": "target",
+    "level": 1,
+    "target": 15,
+    "options": [
+     {
+      "eq": "8 + 5 + 3",
+      "value": 16,
+      "ok": false
+     },
+     {
+      "eq": "1 + 7 + 7",
+      "value": 15,
+      "ok": true
+     },
+     {
+      "eq": "7 + 10 − 4",
+      "value": 13,
+      "ok": false
+     },
+     {
+      "eq": "7 − 4 + 9",
+      "value": 12,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 15
+   },
+   {
+    "game": "target",
+    "level": 1,
+    "target": 6,
+    "options": [
+     {
+      "eq": "9 − 1 − 1",
+      "value": 7,
+      "ok": false
+     },
+     {
+      "eq": "2 + 4 + 2",
+      "value": 8,
+      "ok": false
+     },
+     {
+      "eq": "9 + 2 − 6",
+      "value": 5,
+      "ok": false
+     },
+     {
+      "eq": "9 − 5 + 2",
+      "value": 6,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 15
+   },
+   {
+    "game": "target",
+    "level": 2,
+    "target": 34,
+    "options": [
+     {
+      "eq": "20 − 4 + 17",
+      "value": 33,
+      "ok": false
+     },
+     {
+      "eq": "19 + 17 − 4",
+      "value": 32,
+      "ok": false
+     },
+     {
+      "eq": "11 + 14 + 9",
+      "value": 34,
+      "ok": true
+     },
+     {
+      "eq": "3 + 15 + 17",
+      "value": 35,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 14
+   },
+   {
+    "game": "target",
+    "level": 2,
+    "target": 44,
+    "options": [
+     {
+      "eq": "20 + 12 + 9",
+      "value": 41,
+      "ok": false
+     },
+     {
+      "eq": "14 + 12 + 20",
+      "value": 46,
+      "ok": false
+     },
+     {
+      "eq": "14 + 15 + 14",
+      "value": 43,
+      "ok": false
+     },
+     {
+      "eq": "16 + 20 + 8",
+      "value": 44,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 14
+   },
+   {
+    "game": "target",
+    "level": 3,
+    "target": 50,
+    "options": [
+     {
+      "eq": "6 × 11 − 18",
+      "value": 48,
+      "ok": false
+     },
+     {
+      "eq": "4 × 11 + 8",
+      "value": 52,
+      "ok": false
+     },
+     {
+      "eq": "4 × 11 + 5",
+      "value": 49,
+      "ok": false
+     },
+     {
+      "eq": "14 + 4 × 9",
+      "value": 50,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 13
+   },
+   {
+    "game": "target",
+    "level": 3,
+    "target": 28,
+    "options": [
+     {
+      "eq": "12 × 2 + 5",
+      "value": 29,
+      "ok": false
+     },
+     {
+      "eq": "15 + 3 × 5",
+      "value": 30,
+      "ok": false
+     },
+     {
+      "eq": "5 + 4 × 5",
+      "value": 25,
+      "ok": false
+     },
+     {
+      "eq": "4 × 11 − 16",
+      "value": 28,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 13
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 27,
+    "options": [
+     {
+      "eq": "45 ÷ 5 + 17",
+      "value": 26,
+      "ok": false
+     },
+     {
+      "eq": "24 ÷ 4 × 5",
+      "value": 30,
+      "ok": false
+     },
+     {
+      "eq": "90 ÷ 9 + 19",
+      "value": 29,
+      "ok": false
+     },
+     {
+      "eq": "32 ÷ 4 + 19",
+      "value": 27,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 22,
+    "options": [
+     {
+      "eq": "12 ÷ 3 × 6",
+      "value": 24,
+      "ok": false
+     },
+     {
+      "eq": "42 ÷ 6 + 12",
+      "value": 19,
+      "ok": false
+     },
+     {
+      "eq": "12 ÷ 3 + 19",
+      "value": 23,
+      "ok": false
+     },
+     {
+      "eq": "24 ÷ 8 + 19",
+      "value": 22,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 126,
+    "options": [
+     {
+      "eq": "11² + 5",
+      "value": 126,
+      "ok": true
+     },
+     {
+      "eq": "12² − 17",
+      "value": 127,
+      "ok": false
+     },
+     {
+      "eq": "12² − 19",
+      "value": 125,
+      "ok": false
+     },
+     {
+      "eq": "5³ − 2",
+      "value": 123,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 105,
+    "options": [
+     {
+      "eq": "9² + 27",
+      "value": 108,
+      "ok": false
+     },
+     {
+      "eq": "5³ − 21",
+      "value": 104,
+      "ok": false
+     },
+     {
+      "eq": "11² − 15",
+      "value": 106,
+      "ok": false
+     },
+     {
+      "eq": "11² − 16",
+      "value": 105,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 12
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 74 × 66?",
+    "voice": "Pop quiz! What is seventy-four times sixty-six? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "74 × 66 = 4884",
+    "steps": [
+     "= (70 + 4) × (70 − 4)",
+     "= 4900 − 16",
+     "= 4884"
+    ],
+    "answer_voice": "Here's the trick! It's seventy plus four, times seventy minus four. That's seventy squared minus four squared: four thousand nine hundred minus sixteen, so four thousand eight hundred and eighty-four!",
+    "tag": "POP QUIZ!",
+    "question": "74 × 66",
+    "answer": 4884
+   },
+   "7": {
+    "text": "Are you faster than a kid?",
+    "voice": "Are you faster than a kid? Comment yes, no, or i'm a kid!",
+    "chips": [
+     "YES",
+     "NO",
+     "I'M A KID"
+    ],
+    "tag": "QUICK POLL!"
+   }
+  }
+ },
+ {
+  "video": 14,
+  "title": "Make the Target #14: 10 Seconds, One Target. Can You Do It?",
+  "levels": "4-8",
+  "rage": true,
+  "hook": {
+   "text": "Kids do this faster than adults. Prove them wrong!",
+   "voice": "Kids do this faster than adults. Prove them wrong!"
+  },
+  "ending": "How many did you get right out of ten? Comment your score!",
+  "sub_style": 2,
+  "thumbnail": "10 SECONDS. ONE TARGET. CAN YOU?",
+  "rounds": [
+   {
+    "game": "target",
+    "level": 4,
+    "target": 27,
+    "options": [
+     {
+      "eq": "55 ÷ 5 + 18",
+      "value": 29,
+      "ok": false
+     },
+     {
+      "eq": "10 × 5 ÷ 2",
+      "value": 25,
+      "ok": false
+     },
+     {
+      "eq": "24 ÷ 2 × 2",
+      "value": 24,
+      "ok": false
+     },
+     {
+      "eq": "48 ÷ 4 + 15",
+      "value": 27,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 15,
+    "options": [
+     {
+      "eq": "3 + 2 × 3",
+      "value": 9,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "eq": "8 × 9 ÷ 6",
+      "value": 12,
+      "ok": false
+     },
+     {
+      "eq": "8 ÷ 4 + 11",
+      "value": 13,
+      "ok": false
+     },
+     {
+      "eq": "18 ÷ 6 + 12",
+      "value": 15,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 77,
+    "options": [
+     {
+      "eq": "4³ + 13",
+      "value": 77,
+      "ok": true
+     },
+     {
+      "eq": "9² − 2",
+      "value": 79,
+      "ok": false
+     },
+     {
+      "eq": "5² × 3",
+      "value": 75,
+      "ok": false
+     },
+     {
+      "eq": "8² + 14",
+      "value": 78,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 32,
+    "options": [
+     {
+      "eq": "1 + 3 × 8",
+      "value": 25,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "eq": "4³ − 29",
+      "value": 35,
+      "ok": false
+     },
+     {
+      "eq": "3² + 23",
+      "value": 32,
+      "ok": true
+     },
+     {
+      "eq": "2³ + 21",
+      "value": 29,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 6,
+    "target": 17,
+    "options": [
+     {
+      "eq": "√49 × 2",
+      "value": 14,
+      "ok": false
+     },
+     {
+      "eq": "√4 × 2 + 12",
+      "value": 16,
+      "ok": false
+     },
+     {
+      "eq": "4 × √64 − 15",
+      "value": 17,
+      "ok": true
+     },
+     {
+      "eq": "√100 + 5",
+      "value": 15,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 6,
+    "target": 93,
+    "options": [
+     {
+      "eq": "19 + 12 × 3",
+      "value": 55,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "eq": "√81 × 12 − 16",
+      "value": 92,
+      "ok": false
+     },
+     {
+      "eq": "√144 × 8 − 5",
+      "value": 91,
+      "ok": false
+     },
+     {
+      "eq": "9 × √144 − 15",
+      "value": 93,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 7,
+    "target": 130,
+    "options": [
+     {
+      "eq": "5! + 12",
+      "value": 132,
+      "ok": false
+     },
+     {
+      "eq": "5! + 10",
+      "value": 130,
+      "ok": true
+     },
+     {
+      "eq": "5! + 3! + 7",
+      "value": 133,
+      "ok": false
+     },
+     {
+      "eq": "5! + 3! + 5",
+      "value": 131,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 7,
+    "target": 55,
+    "options": [
+     {
+      "eq": "3! + 49",
+      "value": 55,
+      "ok": true
+     },
+     {
+      "eq": "4! + 4! + 5",
+      "value": 53,
+      "ok": false
+     },
+     {
+      "eq": "2 + 9 × 5",
+      "value": 47,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "eq": "4! + 32",
+      "value": 56,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 8,
+    "target": 191,
+    "options": [
+     {
+      "eq": "8 × 20 + 25% of 112",
+      "value": 188,
+      "ok": false
+     },
+     {
+      "eq": "5 × 35 + 10% of 190",
+      "value": 194,
+      "ok": false
+     },
+     {
+      "eq": "7 × 24 + 25% of 92",
+      "value": 191,
+      "ok": true
+     },
+     {
+      "eq": "6 × 21 + 50% of 128",
+      "value": 190,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 10
+   },
+   {
+    "game": "target",
+    "level": 8,
+    "target": 111,
+    "options": [
+     {
+      "eq": "9 × 12 + 10% of 30",
+      "value": 111,
+      "ok": true
+     },
+     {
+      "eq": "50% of 162 + 31",
+      "value": 112,
+      "ok": false
+     },
+     {
+      "eq": "50% of 162 + 28",
+      "value": 109,
+      "ok": false
+     },
+     {
+      "eq": "6 × 17 + 20% of 55",
+      "value": 113,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 736 × 5?",
+    "voice": "Pop quiz! What is seven hundred and thirty-six times five? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "736 × 5 = 3680",
+    "steps": [
+     "= 736 × 10 ÷ 2",
+     "= 7360 ÷ 2",
+     "= 3680"
+    ],
+    "answer_voice": "Here's the trick! Times five is times ten, then half. Seven thousand three hundred and sixty, halved, is three thousand six hundred and eighty!",
+    "tag": "POP QUIZ!",
+    "question": "736 × 5",
+    "answer": 3680
+   },
+   "7": {
+    "text": "Did you count on your fingers?",
+    "voice": "Did you count on your fingers? Comment yes, no, or sometimes!",
+    "chips": [
+     "YES",
+     "NO",
+     "SOMETIMES"
+    ],
+    "tag": "QUICK POLL!"
+   }
+  }
+ },
+ {
+  "video": 15,
+  "title": "Make the Target #15: Beat the Clock!",
+  "levels": "1-5",
+  "rage": true,
+  "hook": {
+   "text": "Kids do this faster than adults. Prove them wrong!",
+   "voice": "Kids do this faster than adults. Prove them wrong!"
+  },
+  "ending": "How many did you get right out of ten? Comment your score!",
+  "sub_style": 3,
+  "thumbnail": "BEAT THE CLOCK!",
+  "rounds": [
+   {
+    "game": "target",
+    "level": 1,
+    "target": 18,
+    "options": [
+     {
+      "eq": "10 + 10 − 1",
+      "value": 19,
+      "ok": false
+     },
+     {
+      "eq": "10 − 1 + 8",
+      "value": 17,
+      "ok": false
+     },
+     {
+      "eq": "8 + 10 + 2",
+      "value": 20,
+      "ok": false
+     },
+     {
+      "eq": "4 + 8 + 6",
+      "value": 18,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 15
+   },
+   {
+    "game": "target",
+    "level": 1,
+    "target": 17,
+    "options": [
+     {
+      "eq": "5 + 6 + 9",
+      "value": 20,
+      "ok": false
+     },
+     {
+      "eq": "10 + 10 − 2",
+      "value": 18,
+      "ok": false
+     },
+     {
+      "eq": "7 + 3 + 7",
+      "value": 17,
+      "ok": true
+     },
+     {
+      "eq": "7 − 1 + 10",
+      "value": 16,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 15
+   },
+   {
+    "game": "target",
+    "level": 2,
+    "target": 26,
+    "options": [
+     {
+      "eq": "7 + 9 + 13",
+      "value": 29,
+      "ok": false
+     },
+     {
+      "eq": "17 − 3 + 9",
+      "value": 23,
+      "ok": false
+     },
+     {
+      "eq": "15 + 14 − 5",
+      "value": 24,
+      "ok": false
+     },
+     {
+      "eq": "3 + 20 + 3",
+      "value": 26,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 14
+   },
+   {
+    "game": "target",
+    "level": 2,
+    "target": 48,
+    "options": [
+     {
+      "eq": "19 + 15 + 15",
+      "value": 49,
+      "ok": false
+     },
+     {
+      "eq": "13 + 18 + 17",
+      "value": 48,
+      "ok": true
+     },
+     {
+      "eq": "15 + 15 + 15",
+      "value": 45,
+      "ok": false
+     },
+     {
+      "eq": "18 + 17 + 11",
+      "value": 46,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 14
+   },
+   {
+    "game": "target",
+    "level": 3,
+    "target": 47,
+    "options": [
+     {
+      "eq": "7 × 5 + 13",
+      "value": 48,
+      "ok": false
+     },
+     {
+      "eq": "9 × 7 − 17",
+      "value": 46,
+      "ok": false
+     },
+     {
+      "eq": "5 × 11 − 5",
+      "value": 50,
+      "ok": false
+     },
+     {
+      "eq": "11 + 3 × 12",
+      "value": 47,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 13
+   },
+   {
+    "game": "target",
+    "level": 3,
+    "target": 52,
+    "options": [
+     {
+      "eq": "2 + 11 × 4",
+      "value": 46,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "eq": "9 × 8 − 20",
+      "value": 52,
+      "ok": true
+     },
+     {
+      "eq": "6 × 7 + 9",
+      "value": 51,
+      "ok": false
+     },
+     {
+      "eq": "4 × 9 + 19",
+      "value": 55,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 13
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 12,
+    "options": [
+     {
+      "eq": "45 ÷ 9 × 3",
+      "value": 15,
+      "ok": false
+     },
+     {
+      "eq": "9 × 10 ÷ 9",
+      "value": 10,
+      "ok": false
+     },
+     {
+      "eq": "45 ÷ 9 + 7",
+      "value": 12,
+      "ok": true
+     },
+     {
+      "eq": "77 ÷ 7 − 2",
+      "value": 9,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 42,
+    "options": [
+     {
+      "eq": "1 + 6 × 6",
+      "value": 37,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "eq": "40 ÷ 5 × 5",
+      "value": 40,
+      "ok": false
+     },
+     {
+      "eq": "55 ÷ 5 × 4",
+      "value": 44,
+      "ok": false
+     },
+     {
+      "eq": "35 ÷ 5 × 6",
+      "value": 42,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 114,
+    "options": [
+     {
+      "eq": "12² − 28",
+      "value": 116,
+      "ok": false
+     },
+     {
+      "eq": "12² − 30",
+      "value": 114,
+      "ok": true
+     },
+     {
+      "eq": "5³ − 14",
+      "value": 111,
+      "ok": false
+     },
+     {
+      "eq": "10² + 15",
+      "value": 115,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 14,
+    "options": [
+     {
+      "eq": "1 + 6 × 2",
+      "value": 13,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "eq": "2³ + 9",
+      "value": 17,
+      "ok": false
+     },
+     {
+      "eq": "3³ − 13",
+      "value": 14,
+      "ok": true
+     },
+     {
+      "eq": "3² + 3",
+      "value": 12,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 12
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 79 × 99?",
+    "voice": "Pop quiz! What is seventy-nine times ninety-nine? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "79 × 99 = 7821",
+    "steps": [
+     "= 79 × 100 − 79",
+     "= 7900 − 79",
+     "= 7821"
+    ],
+    "answer_voice": "Here's the trick! Times ninety-nine is times a hundred, minus once. Seven thousand nine hundred minus seventy-nine is seven thousand eight hundred and twenty-one!",
+    "tag": "POP QUIZ!",
+    "question": "79 × 99",
+    "answer": 7821
+   },
+   "7": {
+    "text": "Maths: love it or hate it?",
+    "voice": "Maths: love it or hate it? Comment love it, hate it, or both!",
+    "chips": [
+     "LOVE IT",
+     "HATE IT",
+     "BOTH"
+    ],
+    "tag": "QUICK POLL!"
+   }
+  }
+ },
+ {
+  "video": 16,
+  "title": "Make the Target #16: Kids vs Adults: Who Is Faster?",
+  "levels": "4-8",
+  "rage": false,
+  "hook": {
+   "text": "Can you make the target before time runs out?",
+   "voice": "Can you make the target before time runs out?"
+  },
+  "ending": "How many did you get right out of ten? Comment your score!",
+  "sub_style": 3,
+  "thumbnail": "KIDS VS ADULTS: WHO'S FASTER?",
+  "rounds": [
+   {
+    "game": "target",
+    "level": 4,
+    "target": 31,
+    "options": [
+     {
+      "eq": "12 × 11 ÷ 4",
+      "value": 33,
+      "ok": false
+     },
+     {
+      "eq": "8 × 12 ÷ 3",
+      "value": 32,
+      "ok": false
+     },
+     {
+      "eq": "36 ÷ 6 × 5",
+      "value": 30,
+      "ok": false
+     },
+     {
+      "eq": "96 ÷ 8 + 19",
+      "value": 31,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 27,
+    "options": [
+     {
+      "eq": "90 ÷ 9 + 17",
+      "value": 27,
+      "ok": true
+     },
+     {
+      "eq": "12 ÷ 2 × 5",
+      "value": 30,
+      "ok": false
+     },
+     {
+      "eq": "12 × 7 ÷ 3",
+      "value": 28,
+      "ok": false
+     },
+     {
+      "eq": "36 ÷ 4 + 20",
+      "value": 29,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 61,
+    "options": [
+     {
+      "eq": "6² + 26",
+      "value": 62,
+      "ok": false
+     },
+     {
+      "eq": "9² − 18",
+      "value": 63,
+      "ok": false
+     },
+     {
+      "eq": "4³ − 3",
+      "value": 61,
+      "ok": true
+     },
+     {
+      "eq": "4² × 4",
+      "value": 64,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 69,
+    "options": [
+     {
+      "eq": "9² − 13",
+      "value": 68,
+      "ok": false
+     },
+     {
+      "eq": "7² + 20",
+      "value": 69,
+      "ok": true
+     },
+     {
+      "eq": "4³ + 3",
+      "value": 67,
+      "ok": false
+     },
+     {
+      "eq": "9² − 15",
+      "value": 66,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 6,
+    "target": 130,
+    "options": [
+     {
+      "eq": "√121 × 10 + 18",
+      "value": 128,
+      "ok": false
+     },
+     {
+      "eq": "√144 × 12 − 13",
+      "value": 131,
+      "ok": false
+     },
+     {
+      "eq": "12 × √144 − 14",
+      "value": 130,
+      "ok": true
+     },
+     {
+      "eq": "√121 × 12",
+      "value": 132,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 6,
+    "target": 28,
+    "options": [
+     {
+      "eq": "√121 × 2 + 4",
+      "value": 26,
+      "ok": false
+     },
+     {
+      "eq": "√64 + 20",
+      "value": 28,
+      "ok": true
+     },
+     {
+      "eq": "√121 × 3 − 3",
+      "value": 30,
+      "ok": false
+     },
+     {
+      "eq": "6 × √49 − 11",
+      "value": 31,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 7,
+    "target": 23,
+    "options": [
+     {
+      "eq": "5! ÷ 6 + 3",
+      "value": 23,
+      "ok": true
+     },
+     {
+      "eq": "4! − 4",
+      "value": 20,
+      "ok": false
+     },
+     {
+      "eq": "3! + 18",
+      "value": 24,
+      "ok": false
+     },
+     {
+      "eq": "3! + 3! + 9",
+      "value": 21,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 7,
+    "target": 142,
+    "options": [
+     {
+      "eq": "4! × 6",
+      "value": 144,
+      "ok": false
+     },
+     {
+      "eq": "5! + 20",
+      "value": 140,
+      "ok": false
+     },
+     {
+      "eq": "5! + 25",
+      "value": 145,
+      "ok": false
+     },
+     {
+      "eq": "5! + 3! + 16",
+      "value": 142,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 8,
+    "target": 88,
+    "options": [
+     {
+      "eq": "8 × 10 + 10% of 100",
+      "value": 90,
+      "ok": false
+     },
+     {
+      "eq": "50% of 186 − 5",
+      "value": 88,
+      "ok": true
+     },
+     {
+      "eq": "50% of 128 + 22",
+      "value": 86,
+      "ok": false
+     },
+     {
+      "eq": "50% of 146 + 18",
+      "value": 91,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 10
+   },
+   {
+    "game": "target",
+    "level": 8,
+    "target": 52,
+    "options": [
+     {
+      "eq": "50% of 172 − 36",
+      "value": 50,
+      "ok": false
+     },
+     {
+      "eq": "4 × 11 + 10% of 90",
+      "value": 53,
+      "ok": false
+     },
+     {
+      "eq": "10% of 190 + 33",
+      "value": 52,
+      "ok": true
+     },
+     {
+      "eq": "50% of 144 − 17",
+      "value": 55,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 48 × 25?",
+    "voice": "Pop quiz! What is forty-eight times twenty-five? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "48 × 25 = 1200",
+    "steps": [
+     "= 48 ÷ 4 × 100",
+     "= 12 × 100",
+     "= 1200"
+    ],
+    "answer_voice": "Here's the trick! Times twenty-five is the same as divide by four, times a hundred. Forty-eight divided by four is twelve. That's one thousand two hundred!",
+    "tag": "POP QUIZ!",
+    "question": "48 × 25",
+    "answer": 1200
+   },
+   "7": {
+    "text": "Who is playing with you?",
+    "voice": "Who is playing with you? Comment just me, family, or friends!",
+    "chips": [
+     "JUST ME",
+     "FAMILY",
+     "FRIENDS"
+    ],
+    "tag": "QUICK POLL!"
+   }
+  }
+ },
+ {
+  "video": 17,
+  "title": "Make the Target #17: Level 5 Is No Joke!",
+  "levels": "1-5",
+  "rage": false,
+  "hook": {
+   "text": "Ten rounds. One target each. Ready?",
+   "voice": "Ten rounds. One target each. Ready?"
+  },
+  "ending": "How many did you get right out of ten? Comment your score!",
+  "sub_style": 3,
+  "thumbnail": "LEVEL 5 IS NO JOKE!",
+  "rounds": [
+   {
+    "game": "target",
+    "level": 1,
+    "target": 19,
+    "options": [
+     {
+      "eq": "5 + 4 + 10",
+      "value": 19,
+      "ok": true
+     },
+     {
+      "eq": "10 + 9 − 1",
+      "value": 18,
+      "ok": false
+     },
+     {
+      "eq": "9 − 1 + 8",
+      "value": 16,
+      "ok": false
+     },
+     {
+      "eq": "9 − 1 + 9",
+      "value": 17,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 15
+   },
+   {
+    "game": "target",
+    "level": 1,
+    "target": 7,
+    "options": [
+     {
+      "eq": "10 − 3 − 1",
+      "value": 6,
+      "ok": false
+     },
+     {
+      "eq": "3 − 2 + 8",
+      "value": 9,
+      "ok": false
+     },
+     {
+      "eq": "2 + 2 + 1",
+      "value": 5,
+      "ok": false
+     },
+     {
+      "eq": "8 + 6 − 7",
+      "value": 7,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 15
+   },
+   {
+    "game": "target",
+    "level": 2,
+    "target": 43,
+    "options": [
+     {
+      "eq": "16 + 11 + 19",
+      "value": 46,
+      "ok": false
+     },
+     {
+      "eq": "11 + 20 + 10",
+      "value": 41,
+      "ok": false
+     },
+     {
+      "eq": "14 + 12 + 19",
+      "value": 45,
+      "ok": false
+     },
+     {
+      "eq": "15 + 16 + 12",
+      "value": 43,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 14
+   },
+   {
+    "game": "target",
+    "level": 2,
+    "target": 34,
+    "options": [
+     {
+      "eq": "5 + 12 + 17",
+      "value": 34,
+      "ok": true
+     },
+     {
+      "eq": "18 − 3 + 18",
+      "value": 33,
+      "ok": false
+     },
+     {
+      "eq": "20 + 19 − 3",
+      "value": 36,
+      "ok": false
+     },
+     {
+      "eq": "20 + 6 + 9",
+      "value": 35,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 14
+   },
+   {
+    "game": "target",
+    "level": 3,
+    "target": 10,
+    "options": [
+     {
+      "eq": "2 + 2 × 3",
+      "value": 8,
+      "ok": false
+     },
+     {
+      "eq": "5 × 2 + 3",
+      "value": 13,
+      "ok": false
+     },
+     {
+      "eq": "9 × 2 − 7",
+      "value": 11,
+      "ok": false
+     },
+     {
+      "eq": "2 × 12 − 14",
+      "value": 10,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 13
+   },
+   {
+    "game": "target",
+    "level": 3,
+    "target": 53,
+    "options": [
+     {
+      "eq": "12 × 3 + 17",
+      "value": 53,
+      "ok": true
+     },
+     {
+      "eq": "16 + 10 × 4",
+      "value": 56,
+      "ok": false
+     },
+     {
+      "eq": "8 × 7 − 5",
+      "value": 51,
+      "ok": false
+     },
+     {
+      "eq": "5 × 7 + 20",
+      "value": 55,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 13
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 8,
+    "options": [
+     {
+      "eq": "63 ÷ 7 − 1",
+      "value": 8,
+      "ok": true
+     },
+     {
+      "eq": "9 × 5 ÷ 9",
+      "value": 5,
+      "ok": false
+     },
+     {
+      "eq": "15 ÷ 3 + 4",
+      "value": 9,
+      "ok": false
+     },
+     {
+      "eq": "20 ÷ 4 + 6",
+      "value": 11,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 63,
+    "options": [
+     {
+      "eq": "12 × 11 ÷ 2",
+      "value": 66,
+      "ok": false
+     },
+     {
+      "eq": "60 ÷ 6 × 6",
+      "value": 60,
+      "ok": false
+     },
+     {
+      "eq": "24 ÷ 3 × 8",
+      "value": 64,
+      "ok": false
+     },
+     {
+      "eq": "27 ÷ 3 × 7",
+      "value": 63,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 135,
+    "options": [
+     {
+      "eq": "5³ + 7",
+      "value": 132,
+      "ok": false
+     },
+     {
+      "eq": "11² + 15",
+      "value": 136,
+      "ok": false
+     },
+     {
+      "eq": "12² − 9",
+      "value": 135,
+      "ok": true
+     },
+     {
+      "eq": "5³ + 13",
+      "value": 138,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 117,
+    "options": [
+     {
+      "eq": "10² + 19",
+      "value": 119,
+      "ok": false
+     },
+     {
+      "eq": "12² − 24",
+      "value": 120,
+      "ok": false
+     },
+     {
+      "eq": "5³ − 8",
+      "value": 117,
+      "ok": true
+     },
+     {
+      "eq": "10² + 18",
+      "value": 118,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 12
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 97 × 97?",
+    "voice": "Pop quiz! What is ninety-seven times ninety-seven? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "97 × 97 = 9409",
+    "steps": [
+     "= (100 − 3) × (100 − 3)",
+     "= 10000 − 600 + 9",
+     "= 9409"
+    ],
+    "answer_voice": "Here's the trick! Ninety-seven is a hundred minus three. So it's ten thousand, minus six hundred, plus nine. That's nine thousand four hundred and nine!",
+    "tag": "POP QUIZ!",
+    "question": "97 × 97",
+    "answer": 9409
+   },
+   "7": {
+    "text": "How fast were you so far?",
+    "voice": "How fast were you so far? Comment super fast, okay, or slow!",
+    "chips": [
+     "SUPER FAST",
+     "OKAY",
+     "SLOW"
+    ],
+    "tag": "QUICK POLL!"
+   }
+  }
+ },
+ {
+  "video": 18,
+  "title": "Make the Target #18: Only Sharp Minds Reach Level 8!",
+  "levels": "4-8",
+  "rage": true,
+  "hook": {
+   "text": "Bet a kid beats you at this!",
+   "voice": "Bet a kid beats you at this!"
+  },
+  "ending": "How many did you get right out of ten? Comment your score!",
+  "sub_style": 1,
+  "thumbnail": "ONLY SHARP MINDS REACH LEVEL 8!",
+  "rounds": [
+   {
+    "game": "target",
+    "level": 4,
+    "target": 14,
+    "options": [
+     {
+      "eq": "8 ÷ 4 × 8",
+      "value": 16,
+      "ok": false
+     },
+     {
+      "eq": "72 ÷ 6 − 1",
+      "value": 11,
+      "ok": false
+     },
+     {
+      "eq": "12 ÷ 2 + 7",
+      "value": 13,
+      "ok": false
+     },
+     {
+      "eq": "18 ÷ 9 + 12",
+      "value": 14,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 32,
+    "options": [
+     {
+      "eq": "56 ÷ 7 × 4",
+      "value": 32,
+      "ok": true
+     },
+     {
+      "eq": "10 + 6 × 2",
+      "value": 22,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "eq": "6 × 10 ÷ 2",
+      "value": 30,
+      "ok": false
+     },
+     {
+      "eq": "12 × 11 ÷ 4",
+      "value": 33,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 146,
+    "options": [
+     {
+      "eq": "12² + 5",
+      "value": 149,
+      "ok": false
+     },
+     {
+      "eq": "11² + 25",
+      "value": 146,
+      "ok": true
+     },
+     {
+      "eq": "12² + 4",
+      "value": 148,
+      "ok": false
+     },
+     {
+      "eq": "5³ + 18",
+      "value": 143,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 113,
+    "options": [
+     {
+      "eq": "9² + 29",
+      "value": 110,
+      "ok": false
+     },
+     {
+      "eq": "11² − 6",
+      "value": 115,
+      "ok": false
+     },
+     {
+      "eq": "5³ − 12",
+      "value": 113,
+      "ok": true
+     },
+     {
+      "eq": "11² − 7",
+      "value": 114,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 6,
+    "target": 52,
+    "options": [
+     {
+      "eq": "√64 × 7 − 7",
+      "value": 49,
+      "ok": false
+     },
+     {
+      "eq": "6 × √144 − 20",
+      "value": 52,
+      "ok": true
+     },
+     {
+      "eq": "√25 × 6 + 20",
+      "value": 50,
+      "ok": false
+     },
+     {
+      "eq": "√121 × 5",
+      "value": 55,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 6,
+    "target": 82,
+    "options": [
+     {
+      "eq": "√144 × 8 − 12",
+      "value": 84,
+      "ok": false
+     },
+     {
+      "eq": "9 × √100 − 9",
+      "value": 81,
+      "ok": false
+     },
+     {
+      "eq": "√64 × 9 + 7",
+      "value": 79,
+      "ok": false
+     },
+     {
+      "eq": "√64 × 9 + 10",
+      "value": 82,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 7,
+    "target": 55,
+    "options": [
+     {
+      "eq": "5! ÷ 3 + 16",
+      "value": 56,
+      "ok": false
+     },
+     {
+      "eq": "4! + 34",
+      "value": 58,
+      "ok": false
+     },
+     {
+      "eq": "3! + 49",
+      "value": 55,
+      "ok": true
+     },
+     {
+      "eq": "4! + 4! + 4",
+      "value": 52,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 7,
+    "target": 63,
+    "options": [
+     {
+      "eq": "4 + 3 × 9",
+      "value": 31,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "eq": "5! ÷ 2 + 6",
+      "value": 66,
+      "ok": false
+     },
+     {
+      "eq": "4! + 4! + 17",
+      "value": 65,
+      "ok": false
+     },
+     {
+      "eq": "5! − 57",
+      "value": 63,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 8,
+    "target": 105,
+    "options": [
+     {
+      "eq": "6 × 17 + 25% of 16",
+      "value": 106,
+      "ok": false
+     },
+     {
+      "eq": "5 × 13 + 50% of 86",
+      "value": 108,
+      "ok": false
+     },
+     {
+      "eq": "4 × 24 + 50% of 16",
+      "value": 104,
+      "ok": false
+     },
+     {
+      "eq": "50% of 150 + 30",
+      "value": 105,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 10
+   },
+   {
+    "game": "target",
+    "level": 8,
+    "target": 34,
+    "options": [
+     {
+      "eq": "10% of 60 + 25",
+      "value": 31,
+      "ok": false
+     },
+     {
+      "eq": "20% of 90 + 16",
+      "value": 34,
+      "ok": true
+     },
+     {
+      "eq": "15 + 2 × 2",
+      "value": 19,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "eq": "50% of 94 − 15",
+      "value": 32,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 67 × 11?",
+    "voice": "Pop quiz! What is sixty-seven times eleven? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "67 × 11 = 737",
+    "steps": [
+     "6 + 7 = 13",
+     "6 + 1 = 7, then 3, then 7",
+     "= 737"
+    ],
+    "answer_voice": "Here's the trick! Add the digits: six plus seven is thirteen. Put the three in the middle and carry the one. That's seven hundred and thirty-seven!",
+    "tag": "POP QUIZ!",
+    "question": "67 × 11",
+    "answer": 737
+   },
+   "7": {
+    "text": "Which sign is the hardest?",
+    "voice": "Which sign is the hardest? Comment ×, ÷, √, or !!",
+    "chips": [
+     "×",
+     "÷",
+     "√",
+     "!"
+    ],
+    "tag": "QUICK POLL!"
+   }
+  }
+ },
+ {
+  "video": 19,
+  "title": "Make the Target #19: Think You're Good at Maths?",
+  "levels": "1-5",
+  "rage": true,
+  "hook": {
+   "text": "Adults, you have ten seconds. Go!",
+   "voice": "Adults, you have ten seconds. Go!"
+  },
+  "ending": "How many did you get right out of ten? Comment your score!",
+  "sub_style": 0,
+  "thumbnail": "THINK YOU'RE GOOD AT MATHS?",
+  "rounds": [
+   {
+    "game": "target",
+    "level": 1,
+    "target": 6,
+    "options": [
+     {
+      "eq": "4 + 7 − 5",
+      "value": 6,
+      "ok": true
+     },
+     {
+      "eq": "4 − 1 + 6",
+      "value": 9,
+      "ok": false
+     },
+     {
+      "eq": "10 − 1 − 1",
+      "value": 8,
+      "ok": false
+     },
+     {
+      "eq": "4 + 1 + 2",
+      "value": 7,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 15
+   },
+   {
+    "game": "target",
+    "level": 1,
+    "target": 10,
+    "options": [
+     {
+      "eq": "10 − 1 − 1",
+      "value": 8,
+      "ok": false
+     },
+     {
+      "eq": "3 + 5 + 1",
+      "value": 9,
+      "ok": false
+     },
+     {
+      "eq": "7 − 2 + 6",
+      "value": 11,
+      "ok": false
+     },
+     {
+      "eq": "8 + 8 − 6",
+      "value": 10,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 15
+   },
+   {
+    "game": "target",
+    "level": 2,
+    "target": 15,
+    "options": [
+     {
+      "eq": "6 + 8 + 3",
+      "value": 17,
+      "ok": false
+     },
+     {
+      "eq": "3 + 5 + 4",
+      "value": 12,
+      "ok": false
+     },
+     {
+      "eq": "10 − 2 + 7",
+      "value": 15,
+      "ok": true
+     },
+     {
+      "eq": "11 + 6 − 4",
+      "value": 13,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 14
+   },
+   {
+    "game": "target",
+    "level": 2,
+    "target": 35,
+    "options": [
+     {
+      "eq": "20 − 4 + 16",
+      "value": 32,
+      "ok": false
+     },
+     {
+      "eq": "16 + 13 + 9",
+      "value": 38,
+      "ok": false
+     },
+     {
+      "eq": "15 + 20 − 2",
+      "value": 33,
+      "ok": false
+     },
+     {
+      "eq": "6 + 10 + 19",
+      "value": 35,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 14
+   },
+   {
+    "game": "target",
+    "level": 3,
+    "target": 33,
+    "options": [
+     {
+      "eq": "10 + 5 × 5",
+      "value": 35,
+      "ok": false
+     },
+     {
+      "eq": "20 + 2 × 5",
+      "value": 30,
+      "ok": false
+     },
+     {
+      "eq": "7 × 6 − 9",
+      "value": 33,
+      "ok": true
+     },
+     {
+      "eq": "3 × 5 + 19",
+      "value": 34,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 13
+   },
+   {
+    "game": "target",
+    "level": 3,
+    "target": 52,
+    "options": [
+     {
+      "eq": "6 × 7 + 10",
+      "value": 52,
+      "ok": true
+     },
+     {
+      "eq": "2 + 11 × 4",
+      "value": 46,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "eq": "5 + 6 × 8",
+      "value": 53,
+      "ok": false
+     },
+     {
+      "eq": "5 × 6 + 20",
+      "value": 50,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 13
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 23,
+    "options": [
+     {
+      "eq": "11 × 4 ÷ 2",
+      "value": 22,
+      "ok": false
+     },
+     {
+      "eq": "40 ÷ 5 + 15",
+      "value": 23,
+      "ok": true
+     },
+     {
+      "eq": "30 ÷ 3 × 2",
+      "value": 20,
+      "ok": false
+     },
+     {
+      "eq": "72 ÷ 8 + 16",
+      "value": 25,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 45,
+    "options": [
+     {
+      "eq": "54 ÷ 9 × 7",
+      "value": 42,
+      "ok": false
+     },
+     {
+      "eq": "10 ÷ 2 × 9",
+      "value": 45,
+      "ok": true
+     },
+     {
+      "eq": "96 ÷ 8 × 4",
+      "value": 48,
+      "ok": false
+     },
+     {
+      "eq": "4 + 11 × 3",
+      "value": 37,
+      "ok": false,
+      "trap": true
+     }
+    ],
+    "answer": 1,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 63,
+    "options": [
+     {
+      "eq": "6² + 24",
+      "value": 60,
+      "ok": false
+     },
+     {
+      "eq": "4³ − 2",
+      "value": 62,
+      "ok": false
+     },
+     {
+      "eq": "4² × 4",
+      "value": 64,
+      "ok": false
+     },
+     {
+      "eq": "9² − 18",
+      "value": 63,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 22,
+    "options": [
+     {
+      "eq": "3³ − 8",
+      "value": 19,
+      "ok": false
+     },
+     {
+      "eq": "5² − 3",
+      "value": 22,
+      "ok": true
+     },
+     {
+      "eq": "2 + 9 × 2",
+      "value": 20,
+      "ok": false,
+      "trap": true
+     },
+     {
+      "eq": "2³ + 16",
+      "value": 24,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 12
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 55 × 55?",
+    "voice": "Pop quiz! What is fifty-five times fifty-five? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "55 × 55 = 3025",
+    "steps": [
+     "5 × 6 = 30",
+     "then write 25 after it",
+     "= 3025"
+    ],
+    "answer_voice": "Here's the trick! For a number ending in five, take five times six, that's thirty, then put twenty-five on the end. Three thousand and twenty-five!",
+    "tag": "POP QUIZ!",
+    "question": "55 × 55",
+    "answer": 3025
+   },
+   "7": {
+    "text": "Are you faster than a kid?",
+    "voice": "Are you faster than a kid? Comment yes, no, or i'm a kid!",
+    "chips": [
+     "YES",
+     "NO",
+     "I'M A KID"
+    ],
+    "tag": "QUICK POLL!"
+   }
+  }
+ },
+ {
+  "video": 20,
+  "title": "Make the Target #20: Can You Beat Level 8?",
+  "levels": "4-8",
+  "rage": false,
+  "hook": {
+   "text": "Can you make the target before time runs out?",
+   "voice": "Can you make the target before time runs out?"
+  },
+  "ending": "How many did you get right out of ten? Comment your score!",
+  "sub_style": 2,
+  "thumbnail": "CAN YOU BEAT LEVEL 8?",
+  "rounds": [
+   {
+    "game": "target",
+    "level": 4,
+    "target": 22,
+    "options": [
+     {
+      "eq": "9 ÷ 3 + 20",
+      "value": 23,
+      "ok": false
+     },
+     {
+      "eq": "6 ÷ 2 + 19",
+      "value": 22,
+      "ok": true
+     },
+     {
+      "eq": "15 ÷ 3 × 5",
+      "value": 25,
+      "ok": false
+     },
+     {
+      "eq": "9 × 8 ÷ 3",
+      "value": 24,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 4,
+    "target": 23,
+    "options": [
+     {
+      "eq": "14 ÷ 2 + 16",
+      "value": 23,
+      "ok": true
+     },
+     {
+      "eq": "18 ÷ 2 + 12",
+      "value": 21,
+      "ok": false
+     },
+     {
+      "eq": "4 × 10 ÷ 2",
+      "value": 20,
+      "ok": false
+     },
+     {
+      "eq": "66 ÷ 6 × 2",
+      "value": 22,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 73,
+    "options": [
+     {
+      "eq": "4³ + 6",
+      "value": 70,
+      "ok": false
+     },
+     {
+      "eq": "9² − 10",
+      "value": 71,
+      "ok": false
+     },
+     {
+      "eq": "5² × 3",
+      "value": 75,
+      "ok": false
+     },
+     {
+      "eq": "8² + 9",
+      "value": 73,
+      "ok": true
+     }
+    ],
+    "answer": 3,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 5,
+    "target": 86,
+    "options": [
+     {
+      "eq": "9² + 5",
+      "value": 86,
+      "ok": true
+     },
+     {
+      "eq": "4³ + 19",
+      "value": 83,
+      "ok": false
+     },
+     {
+      "eq": "10² − 16",
+      "value": 84,
+      "ok": false
+     },
+     {
+      "eq": "4³ + 25",
+      "value": 89,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 12
+   },
+   {
+    "game": "target",
+    "level": 6,
+    "target": 100,
+    "options": [
+     {
+      "eq": "√81 × 11",
+      "value": 99,
+      "ok": false
+     },
+     {
+      "eq": "√121 × 8 + 14",
+      "value": 102,
+      "ok": false
+     },
+     {
+      "eq": "10 × √121 − 10",
+      "value": 100,
+      "ok": true
+     },
+     {
+      "eq": "√121 × 9 − 1",
+      "value": 98,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 6,
+    "target": 59,
+    "options": [
+     {
+      "eq": "10 × √49 − 11",
+      "value": 59,
+      "ok": true
+     },
+     {
+      "eq": "√36 × 11 − 9",
+      "value": 57,
+      "ok": false
+     },
+     {
+      "eq": "√100 × 4 + 20",
+      "value": 60,
+      "ok": false
+     },
+     {
+      "eq": "√81 × 8 − 10",
+      "value": 62,
+      "ok": false
+     }
+    ],
+    "answer": 0,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 7,
+    "target": 106,
+    "options": [
+     {
+      "eq": "5! − 11",
+      "value": 109,
+      "ok": false
+     },
+     {
+      "eq": "5! − 17",
+      "value": 103,
+      "ok": false
+     },
+     {
+      "eq": "5! − 14",
+      "value": 106,
+      "ok": true
+     },
+     {
+      "eq": "5! − 16",
+      "value": 104,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 7,
+    "target": 76,
+    "options": [
+     {
+      "eq": "5! − 47",
+      "value": 73,
+      "ok": false
+     },
+     {
+      "eq": "5! ÷ 2 + 14",
+      "value": 74,
+      "ok": false
+     },
+     {
+      "eq": "5! ÷ 2 + 16",
+      "value": 76,
+      "ok": true
+     },
+     {
+      "eq": "4! + 55",
+      "value": 79,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 11
+   },
+   {
+    "game": "target",
+    "level": 8,
+    "target": 128,
+    "options": [
+     {
+      "eq": "7 × 18 + 50% of 10",
+      "value": 131,
+      "ok": false
+     },
+     {
+      "eq": "6 × 20 + 20% of 30",
+      "value": 126,
+      "ok": false
+     },
+     {
+      "eq": "6 × 18 + 20% of 100",
+      "value": 128,
+      "ok": true
+     },
+     {
+      "eq": "50% of 190 + 35",
+      "value": 130,
+      "ok": false
+     }
+    ],
+    "answer": 2,
+    "time": 10
+   },
+   {
+    "game": "target",
+    "level": 8,
+    "target": 52,
+    "options": [
+     {
+      "eq": "8 × 4 + 50% of 42",
+      "value": 53,
+      "ok": false
+     },
+     {
+      "eq": "10% of 190 + 33",
+      "value": 52,
+      "ok": true
+     },
+     {
+      "eq": "50% of 128 − 10",
+      "value": 54,
+      "ok": false
+     },
+     {
+      "eq": "50% of 100 − 1",
+      "value": 49,
+      "ok": false
+     }
+    ],
+    "answer": 1,
+    "time": 10
+   }
+  ],
+  "small": {
+   "3": {
+    "text": "Pop quiz! What is 23 × 17?",
+    "voice": "Pop quiz! What is twenty-three times seventeen? You have five seconds!",
+    "countdown": true,
+    "seconds": 5,
+    "answer_text": "23 × 17 = 391",
+    "steps": [
+     "= (20 + 3) × (20 − 3)",
+     "= 400 − 9",
+     "= 391"
+    ],
+    "answer_voice": "Here's the trick! It's twenty plus three, times twenty minus three. That's twenty squared minus three squared: four hundred minus nine, so three hundred and ninety-one!",
+    "tag": "POP QUIZ!",
+    "question": "23 × 17",
+    "answer": 391
+   },
+   "7": {
+    "text": "Did you count on your fingers?",
+    "voice": "Did you count on your fingers? Comment yes, no, or sometimes!",
+    "chips": [
+     "YES",
+     "NO",
+     "SOMETIMES"
+    ],
+    "tag": "QUICK POLL!"
+   }
+  }
+ }
+]

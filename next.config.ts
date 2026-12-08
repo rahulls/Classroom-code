@@ -6,7 +6,9 @@ const isProd = process.env.NODE_ENV === "production";
 // is set in src/middleware.ts.
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "Referrer-Policy", value: "no-referrer" },
+  // "same-origin", not "no-referrer" (8 Dec 2026): with no-referrer a form sent before the page's script has loaded
+  // carries `Origin: null`, which Next.js's server-action check can't parse (500). Other sites still get no referrer.
+  { key: "Referrer-Policy", value: "same-origin" },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
   { key: "X-DNS-Prefetch-Control", value: "off" },

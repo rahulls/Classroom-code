@@ -7,6 +7,7 @@ import { decrypt, encrypt } from "@/core/crypto";
 import { DEFAULT_CATEGORY } from "./csv";
 import { flagsYoutubeDefaults } from "./flags";
 import { CHAOS_HOME, getJob, getYoutubeMeta, imageCredit, jobDir, jobFacts, jobQuestions, musicCheck, setMark, thumbPath, videoPath, type JobView, type YoutubeMeta } from "./jobs";
+import { photoCreditLines } from "./photo-credits";
 
 // Publishing Chaos Creators videos to YouTube (YouTube Data API v3).
 // Rahul's own Google Cloud project supplies the OAuth client; he signs in on Google's page and
@@ -741,6 +742,9 @@ export function videoMeta(job: JobView): YoutubeMeta & { fromCsvOrSaved: boolean
   // The thumbnail's topic photo (Creative Commons photos must be credited too)
   const photo = imageCredit(job.settings.thumb_image);
   if (photo && !description.includes(photo)) description += `${credits.length ? "\n" : "\n\n"}${photo}`;
+  // Wikimedia photos picked for the pictures (8 Dec 2026): never dropped, like the music credits
+  const photos = photoCreditLines(job.id).filter((c) => !description.includes(c) && c !== photo);
+  if (photos.length) description += `\n\nPhoto credits:\n${photos.join("\n")}`;
   return {
     title,
     description: description.slice(0, 5000),

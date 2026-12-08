@@ -288,8 +288,24 @@ export function savePicture(id: string, which: PictureSlot | number, fileName: s
   if (!(PICTURE_EXTS as readonly string[]).includes(ext)) throw new Error("Bad picture type");
   const base = slotBase(id, String(which));
   removePicture(id, which);
+  fs.rmSync(base + NONE_EXT, { force: true }); // a picture after all
   fs.mkdirSync(path.dirname(base), { recursive: true });
   fs.writeFileSync(base + (ext === ".jpeg" ? ".jpg" : ext), bytes);
+}
+
+/**
+ * "No picture" (the last choice after Wikimedia, upload and Canva; Rahul, 8 Dec 2026): fact n is made
+ * without one on purpose, so it no longer counts as missing. The video shows its "?" badge.
+ */
+const NONE_EXT = ".none";
+export const noPicture = (id: string, n: number) => fs.existsSync(slotBase(id, String(n)) + NONE_EXT);
+export function setNoPicture(id: string, n: number, on: boolean) {
+  const base = slotBase(id, String(n));
+  if (on) {
+    removePicture(id, n);
+    fs.mkdirSync(path.dirname(base), { recursive: true });
+    fs.writeFileSync(base + NONE_EXT, "", "utf8");
+  } else fs.rmSync(base + NONE_EXT, { force: true });
 }
 
 export function removePicture(id: string, which: PictureSlot | number) {
@@ -313,10 +329,10 @@ export function pictureCredit(id: string, which: PictureSlot | number): string {
 export function saveCredit(id: string, which: PictureSlot | number, credit: string) {
   fs.writeFileSync(slotBase(id, String(which)) + CREDIT_EXT, credit.trim(), "utf8");
 }
-/** Every credit line of a video's pictures (facts 1..n, first then second picture), for the YouTube description. */
+/** Every credit line of a video's pictures (facts 1..n, first then second picture, then the background), for the YouTube description. */
 export function pictureCredits(id: string, n: number): string[] {
   const out: string[] = [];
-  for (let k = 1; k <= n; k++) for (const slot of [`${k}`, `${k}b`]) {
+  for (const slot of [...Array.from({ length: n }, (_, i) => [`${i + 1}`, `${i + 1}b`]).flat(), "bg"]) {
     const c = pictureCredit(id, slot);
     if (c && !out.includes(c)) out.push(c);
   }

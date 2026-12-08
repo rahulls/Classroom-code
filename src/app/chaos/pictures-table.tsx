@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useTransition } from "react";
+import { WikimediaPicker, type CommonsPhoto } from "@/components/wikimedia-picker";
 import { picturePromptsAction } from "@/modules/chaos/actions";
 
 type Row = { name: string; label: string; prompt: string; canva: boolean };
@@ -45,20 +46,22 @@ export function PicturesTable({ kind, csv, count, badge, title, vertical }: { ki
       setUps({});
     });
 
-  const send = async (name: string, file: File | null) => {
+  // file = his own picture, photo = one picked on Wikimedia Commons (8 Dec 2026), neither = take it off
+  const send = async (name: string, file: File | null, photo?: CommonsPhoto) => {
     if (file && file.size > 10 * 1024 * 1024) return setUps((u) => ({ ...u, [name]: { state: "error", error: "Under 10 MB, please." } }));
-    setUps((u) => ({ ...u, [name]: { state: "uploading", preview: file ? URL.createObjectURL(file) : undefined } }));
+    setUps((u) => ({ ...u, [name]: { state: "uploading", preview: file ? URL.createObjectURL(file) : photo?.preview } }));
     const fd = new FormData();
     fd.set("token", token);
     fd.set("name", name);
     if (file) fd.set("file", file);
+    if (photo) for (const k of ["url", "title", "artist", "license"] as const) fd.set(k, photo[k]);
     try {
       const r = await fetch("/chaos/pictures", { method: "POST", body: fd });
       const j = (await r.json().catch(() => ({}))) as { error?: string };
       if (!r.ok) throw new Error(j.error || "Couldn't upload it.");
       setUps((u) => {
         const next = { ...u };
-        if (file) next[name] = { state: "done", preview: u[name]?.preview };
+        if (file || photo) next[name] = { state: "done", preview: u[name]?.preview };
         else delete next[name];
         return next;
       });
@@ -74,10 +77,11 @@ export function PicturesTable({ kind, csv, count, badge, title, vertical }: { ki
   return (
     <div className="mt-3 rounded-lg border border-line bg-white/60 p-3">
       <input type="hidden" name="picturesToken" value={token} />
-      <p className="text-sm font-medium">🖼️ Your own pictures (optional)</p>
+      <p className="text-sm font-medium">🖼️ Your pictures (optional)</p>
       <p className="mt-1 text-xs text-muted">
-        Get a prompt for every picture, make it in any image maker (or use a picture you may use), and upload it here: Canva is then not asked for that one, which saves
-        credits. Rows you leave empty are made by Canva, or share a neighbouring picture where marked. Skip this and the video is made fully automatically.
+        For every picture, in this order: <b>1.</b> pick a free-licence photo on Wikimedia Commons (its credit goes into the YouTube description by itself), <b>2.</b> upload your
+        own (Claude writes a prompt for each), <b>3.</b> leave it to Canva, or <b>4.</b> no picture of its own: rows marked &quot;shares a picture&quot; use a neighbouring one. Anything you
+        add here means Canva isn&apos;t asked for it, which saves credits. Skip this and the video is made fully automatically.
       </p>
       {!rows.length ? (
         <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -131,6 +135,18 @@ export function PicturesTable({ kind, csv, count, badge, title, vertical }: { ki
                           </div>
                         ) : (
                           <>
+                            <div className="mb-1">
+                              <WikimediaPicker
+                                query={r.label.includes(": ") ? r.label.slice(r.label.indexOf(": ") + 2) : r.label}
+                                shape={sticker ? "square" : vertical ? "tall" : "wide"}
+                                label="1. 🔎 Wikimedia"
+                                onPick={async (p) => {
+                                  await send(r.name, null, p);
+                                  return null; // errors show in the row
+                                }}
+                              />
+                            </div>
+                            <span className="block text-[11px] text-muted">2. or your own:</span>
                             <input
                               type="file"
                               accept=".jpg,.jpeg,.png,.webp"

@@ -48,5 +48,8 @@ __pycache__/
 # Flag Flash series state (video ids, schedule)
 /src/Chaos creators/flags/series.json
 /src/Chaos creators/flags/series.lock
+/src/Chaos creators/games/queue.json
+/src/Chaos creators/games/queue.lock
 /src/Chaos creators/flags/stickers/*.png
 /src/Chaos creators/flags/thumbs/*.png
+/src/Chaos creators/games/slow/pictures/
