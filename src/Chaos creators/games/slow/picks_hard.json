@@ -764,5 +764,269 @@
     "gmax": 22
    }
   ]
+ },
+ "H25": {
+  "file": "image-MAHdIwJnbCg.png",
+  "place": "call centre",
+  "picks": [
+   {
+    "name": "man's yellow shirt",
+    "seed": [
+     1280,
+     780
+    ],
+    "r": 110,
+    "hue": 200,
+    "hint": 55
+   },
+   {
+    "name": "man's green shirt",
+    "seed": [
+     150,
+     720
+    ],
+    "r": 90,
+    "hue": 200,
+    "hint": 120
+   }
+  ]
+ },
+ "H26": {
+  "file": "image-MAHdIxoxz1U.png",
+  "place": "colourful world map",
+  "picks": [
+   {
+    "name": "Australia",
+    "seed": [
+     1560,
+     660
+    ],
+    "r": 140,
+    "hue": 150,
+    "hint": 15
+   },
+   {
+    "name": "Europe",
+    "seed": [
+     850,
+     200
+    ],
+    "r": 130,
+    "hue": 150,
+    "hint": 280
+   },
+   {
+    "name": "Africa",
+    "seed": [
+     850,
+     500
+    ],
+    "r": 180,
+    "hue": 150,
+    "hint": 30
+   }
+  ]
+ },
+ "H27": {
+  "file": "image-MAHdIyaFPVc.png",
+  "place": "mall shops",
+  "picks": [
+   {
+    "name": "red 'BIG SALE' sign",
+    "seed": [
+     660,
+     140
+    ],
+    "r": 80,
+    "hue": 150,
+    "hint": 0
+   },
+   {
+    "name": "girl's pink top",
+    "seed": [
+     350,
+     740
+    ],
+    "r": 70,
+    "hue": 150,
+    "hint": 330
+   },
+   {
+    "name": "kid's orange top",
+    "seed": [
+     800,
+     530
+    ],
+    "r": 40,
+    "hue": 150,
+    "hint": 25
+   }
+  ]
+ },
+ "H28": {
+  "file": "image-MAHdIyay8W4.png",
+  "place": "airport gate",
+  "picks": [
+   {
+    "name": "woman's green hoodie",
+    "seed": [
+     580,
+     460
+    ],
+    "r": 140,
+    "hue": 150,
+    "hint": 120
+   },
+   {
+    "name": "blue neck pillow",
+    "seed": [
+     900,
+     630
+    ],
+    "r": 90,
+    "hue": 150,
+    "hint": 220
+   },
+   {
+    "name": "man's red shirt",
+    "seed": [
+     140,
+     400
+    ],
+    "r": 60,
+    "hue": 150,
+    "hint": 0
+   }
+  ]
+ },
+ "H29": {
+  "file": "image-MAHdIyzXzaA.png",
+  "place": "space fleet",
+  "picks": [
+   {
+    "name": "red emblem on the big ship",
+    "seed": [
+     400,
+     300
+    ],
+    "r": 60,
+    "hue": 150,
+    "hint": 0
+   }
+  ]
+ },
+ "H30": {
+  "file": "image-MAHdIz1vLQI.png",
+  "place": "throwing events",
+  "picks": [
+   {
+    "name": "shot putter's yellow vest",
+    "seed": [
+     740,
+     640
+    ],
+    "r": 60,
+    "hue": 150,
+    "hint": 60
+   },
+   {
+    "name": "blue 'Throw Further' sign",
+    "seed": [
+     280,
+     760
+    ],
+    "r": 90,
+    "hue": 150,
+    "hint": 220
+   },
+   {
+    "name": "discus thrower's red vest",
+    "seed": [
+     1460,
+     420
+    ],
+    "r": 50,
+    "hue": 150,
+    "hint": 0
+   }
+  ]
+ },
+ "H31": {
+  "file": "image-MAHdIzHZ00Q.png",
+  "place": "sailing regatta",
+  "picks": [
+   {
+    "name": "red sail",
+    "seed": [
+     1000,
+     380
+    ],
+    "r": 100,
+    "hue": 150,
+    "hint": 0
+   },
+   {
+    "name": "yellow sail",
+    "seed": [
+     860,
+     360
+    ],
+    "r": 90,
+    "hue": 180,
+    "hint": 50
+   },
+   {
+    "name": "green sail",
+    "seed": [
+     760,
+     340
+    ],
+    "r": 80,
+    "hue": 150,
+    "hint": 120
+   }
+  ]
+ },
+ "H32": {
+  "file": "image-MAHdIzIYYOE.png",
+  "place": "cricket nets",
+  "picks": [
+   {
+    "name": "red ball crate",
+    "seed": [
+     790,
+     810
+    ],
+    "r": 60,
+    "hue": 150,
+    "hint": 0
+   }
+  ]
+ },
+ "H33": {
+  "file": "image-MAHdIzNDakw.png",
+  "place": "rowing race",
+  "picks": [
+   {
+    "name": "'R' rower's red top",
+    "seed": [
+     1420,
+     720
+    ],
+    "r": 60,
+    "hue": 150,
+    "hint": 0
+   },
+   {
+    "name": "yellow crew's tops",
+    "seed": [
+     790,
+     420
+    ],
+    "r": 80,
+    "hue": 150,
+    "hint": 50
+   }
+  ]
  }
 }

@@ -86,8 +86,10 @@ export function planSchedule(items: readonly PlanInput[], s: PlanSettings, now: 
   }
   // the games take turns: the 1st waiting video of each game (in game order), then the 2nd of each, ...
   const rank = new Map<string, number>();
+  // a game's turn counts ALL its videos, those already on YouTube too (9 Dec: counting only the waiting ones let
+  // one game jump the queue again after each upload)
   for (const g of GAME_ORDER) {
-    items.filter((x) => x.game === g && !out.has(key(x))).sort((a, b) => a.video - b.video).forEach((x, i) => rank.set(key(x), i));
+    items.filter((x) => x.game === g).sort((a, b) => a.video - b.video).forEach((x, i) => rank.set(key(x), i));
   }
   const rest = items.filter((x) => !out.has(key(x))).sort((a, b) => rank.get(key(a))! - rank.get(key(b))! || GAME_ORDER.indexOf(a.game) - GAME_ORDER.indexOf(b.game));
   const near = (t: number) => taken.some((u) => Math.abs(u - t) < (s.gapHours * HOUR) / 2);

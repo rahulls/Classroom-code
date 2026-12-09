@@ -1514,7 +1514,7 @@ def draw_levelup(img, e, tt):
         pop_words(img, "NOW THE LEVEL GOES UP…", 72, S["HI"], W / 2, 840, e["start"] + 1.6, tt, W - 300)
         return
     k = clamp01((tt - e["t1"]) / 0.4)
-    if S["GAME"] != "slow":            # no spinning rays in The Slow Change (Rahul, 8 Dec)
+    if False:                          # no spinning rays on the level-up screen in any game (Rahul, 9 Dec)
         rays = Image.new("RGBA", img.size, (0, 0, 0, 0))
         rd_ = ImageDraw.Draw(rays)
         for i in range(18):

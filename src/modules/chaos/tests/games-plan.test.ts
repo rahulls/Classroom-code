@@ -62,3 +62,19 @@ describe("planSchedule (2 a day, the games take turns)", () => {
     expect(p.get("target#1")).toBe(pin + 12 * H);
   });
 });
+
+describe("planSchedule after uploads", () => {
+  it("lets the other games have their turn once one game's first videos are on YouTube", () => {
+    const H = 3_600_000;
+    const now = Date.parse("2026-12-09T02:00:00Z");
+    const s = { gapHours: 12, firstHour: 9, leadHours: 6 };
+    const on = (v: number, t: string) => ({ game: "target" as const, video: v, onYoutube: true, publishAt: Date.parse(t) });
+    const items = [on(1, "2026-12-09T03:30:00Z"), on(2, "2026-12-09T15:30:00Z"), on(3, "2026-12-10T03:30:00Z"),
+      { game: "target" as const, video: 4 }, { game: "speed" as const, video: 1 }, { game: "memory" as const, video: 1 }];
+    const p = planSchedule(items, s, now);
+    const next = [...p.entries()].filter(([k]) => !["target#1", "target#2", "target#3"].includes(k)).sort((a, b) => a[1] - b[1]).map(([k]) => k);
+    expect(next).toEqual(["speed#1", "memory#1", "target#4"]);
+    expect(p.get("speed#1")).toBe(Date.parse("2026-12-10T15:30:00Z"));
+    void H;
+  });
+});
