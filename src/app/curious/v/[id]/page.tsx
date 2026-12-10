@@ -299,7 +299,7 @@ export default async function CuriousVideoPage({ params }: { params: Promise<{ i
           <p className="mb-3 text-sm text-muted">
             For each picture, in this order: <b>1. Wikimedia</b>: search Wikimedia Commons and pick a free-licence photo yourself, or let Claude pick one (credits go into the YouTube description by
             themselves). <b>2. Upload</b> one you made from its prompt (square, at least 1024 × 1024, no text; JPG, PNG or WebP, or copy it and press Paste). <b>3. Canva</b> draws it from the prompt
-            {canva.connected ? ` (1 Canva AI action each, ${leftText(canva.left)})` : " (connect Canva in Chaos Creators first)"}. <b>4. No picture</b>: the fact shows a &quot;?&quot; badge instead. Each
+            {canva.connected ? ` (1 Canva AI action each, ${leftText(canva.left)})` : " (connect Canva in Chaos Creators first)"}. <b>4. No picture</b>: the fact is shown without a sticker. Each
             picture is shown with the fact and, blurred, behind it. A second picture (optional) appears as a second sticker next to the first.
           </p>
           {picJobShown && (
@@ -338,7 +338,7 @@ export default async function CuriousVideoPage({ params }: { params: Promise<{ i
                       <img src={file("pic", `&n=${i + 1}&t=${mtime(pic)}`)} alt={f.imageTitle} className="aspect-square w-32 rounded-lg object-cover" />
                     ) : (
                       <div className={`flex aspect-square w-32 items-center justify-center rounded-lg border border-dashed p-2 text-center text-xs ${none ? "border-line text-muted" : "border-warn text-warn"}`}>
-                        {none ? "No picture (on purpose): “?” badge" : "No picture yet"}
+                        {none ? "No picture (on purpose)" : "No picture yet"}
                       </div>
                     )}
                     <SlotChoices id={id} slot={String(i + 1)} query={f.imageTitle || f.headline} canva={canva} busy={picsBusy} has={!!pic} />
@@ -479,7 +479,7 @@ export default async function CuriousVideoPage({ params }: { params: Promise<{ i
                 🎬 Make the video
               </ActButton>
               {missing.length > 0 && (
-                <ActButton action={makeVideoAction} fields={{ id, anyway: "on" }} confirm={`Fact ${missing.join(", ")} will show a "?" badge instead of a picture. Make it anyway?`}>
+                <ActButton action={makeVideoAction} fields={{ id, anyway: "on" }} confirm={`Fact ${missing.join(", ")} will have no picture (no sticker, plain background). Make it anyway?`}>
                   Make it without them
                 </ActButton>
               )}

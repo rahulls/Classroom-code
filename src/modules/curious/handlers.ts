@@ -337,7 +337,7 @@ export const noPictureAction = defineAction({
     mustBe(id, ["facts", "pictures", "review", "failed"], "change a picture");
     setNoPicture(id, Number(n), on);
     revalidatePath(`/curious/v/${id}`);
-    return done(on ? `Fact ${n} has no picture: the video shows a "?" badge there.` : `Fact ${n} needs a picture again.`);
+    return done(on ? `Fact ${n} has no picture: the video shows it without a sticker.` : `Fact ${n} needs a picture again.`);
   },
 });
 

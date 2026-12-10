@@ -1,0 +1,47 @@
+{
+ "title": "Deriving Trigonometric Sum Identities via Euler's Formula",
+ "voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "id": "problem",
+   "say": "Here is our problem. Prove that cos of A plus B equals cos A cos B, minus sin A sin B. And that sin of A plus B equals sin A cos B, plus cos A sin B. We won't memorise anything. We'll derive both, using Euler's formula."
+  },
+  {
+   "id": "euler",
+   "say": "Step one. Euler's formula: e to the i theta equals cos theta, plus i sin theta. On the diagram, e to the i theta is a point on a circle of radius one. Its horizontal shadow, in red, is cos theta. Its vertical shadow, in purple, is sin theta."
+  },
+  {
+   "id": "two",
+   "say": "Step two. Write it for two angles. e to the i A is cos A plus i sin A. That's the blue arrow. And e to the i B is cos B plus i sin B. That's the orange arrow."
+  },
+  {
+   "id": "multiply",
+   "say": "Step three. Multiply them. Powers with the same base add, so e to the i A, times e to the i B, is e to the i, A plus B. On the circle, multiplying by e to the i B turns the blue arrow by another angle B. So it lands at angle A plus B. That's the green arrow."
+  },
+  {
+   "id": "target",
+   "say": "Step four. Euler's formula for the angle A plus B says the green point is cos of A plus B, plus i sin of A plus B. Its two shadows are exactly what we want to find. This is equation one."
+  },
+  {
+   "id": "expand",
+   "say": "Step five. Now multiply the same two numbers the long way. Each term times each term. cos A times cos B. cos A times i sin B. i sin A times cos B. And i sin A times i sin B. Four pieces."
+  },
+  {
+   "id": "isquared",
+   "say": "Step six. Remember, i squared is minus one. So the last piece becomes minus sin A sin B."
+  },
+  {
+   "id": "group",
+   "say": "Step seven. Group the pieces. The ones without i, in red, are the real part. The ones with i, in purple, are the imaginary part. This is equation two."
+  },
+  {
+   "id": "compare",
+   "say": "Step eight. Equations one and two are the same number, so their real parts match, and their imaginary parts match. The real parts give: cos of A plus B equals cos A cos B, minus sin A sin B. The imaginary parts give: sin of A plus B equals sin A cos B, plus cos A sin B."
+  },
+  {
+   "id": "recap",
+   "say": "And that proves both identities. A point on the circle. Multiplying means rotating. Then match the real and imaginary parts. No memorising needed."
+  }
+ ]
+}

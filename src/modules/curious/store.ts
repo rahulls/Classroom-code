@@ -295,7 +295,7 @@ export function savePicture(id: string, which: PictureSlot | number, fileName: s
 
 /**
  * "No picture" (the last choice after Wikimedia, upload and Canva; Rahul, 8 Dec 2026): fact n is made
- * without one on purpose, so it no longer counts as missing. The video shows its "?" badge.
+ * without one on purpose, so it no longer counts as missing. The video shows it without a sticker.
  */
 const NONE_EXT = ".none";
 export const noPicture = (id: string, n: number) => fs.existsSync(slotBase(id, String(n)) + NONE_EXT);
