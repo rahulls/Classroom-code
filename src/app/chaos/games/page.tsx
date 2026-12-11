@@ -27,6 +27,7 @@ export default function GamesPage() {
   const csvs = gameSeriesCsvs();
   const pending = pendingApprovals();
   const left = v.items.filter((i) => i.status === "waiting").length;
+  const failed = v.plan.filter((i) => i.status === "failed");
 
   return (
     <div className="max-w-5xl space-y-5">
@@ -56,6 +57,30 @@ export default function GamesPage() {
           <SubmitButton className="text-xs">{s.paused ? "Resume" : "Pause"}</SubmitButton>
         </ActionForm>
       </section>
+
+      {/* failed videos are not made again until Rahul says so (a restart cut-off is retried on its own first), so they stand out here (11 Dec) */}
+      {failed.length > 0 && (
+        <section className="card space-y-2 border-bad/60 bg-bad/5">
+          <h2 className="font-semibold text-bad">
+            {failed.length === 1 ? "1 video failed" : `${failed.length} videos failed`}: press Try again to put it back in the queue
+          </h2>
+          {failed.map((it) => (
+            <div key={`${it.game}-${it.video}`} className="flex flex-wrap items-center gap-2 rounded-lg border border-line bg-white p-2 text-sm">
+              <div className="min-w-0 flex-1">
+                <b>{it.title}</b>
+                <span className="ml-2 text-xs text-muted">was due {ist(it.publishAt)}</span>
+                {it.error && <div className="text-xs text-bad">{it.error}</div>}
+              </div>
+              <ActionForm action={retryGameVideoAction} className="flex items-center gap-2">
+                <input type="hidden" name="game" value={it.game} />
+                <input type="hidden" name="video" value={it.video} />
+                <SubmitButton className="text-xs">Try again</SubmitButton>
+                <FormMessage />
+              </ActionForm>
+            </div>
+          ))}
+        </section>
+      )}
 
       <section className="card overflow-x-auto">
         <table className="w-full text-sm">

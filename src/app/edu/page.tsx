@@ -3,7 +3,10 @@ import { Badge, Empty, PageHeader } from "@/components/ui";
 import { canvaConnection } from "@/modules/chaos/canva";
 import { claudeKeyStatus } from "@/modules/chaos/generate";
 import { youtubeConnection } from "@/modules/chaos/youtube";
-import { dismissAlertsAction, pauseScheduleAction, startScheduleAction, writeNowAction } from "@/modules/edu/actions";
+import { dismissAlertsAction, moveExplainAction, pauseScheduleAction, startScheduleAction, writeNowAction } from "@/modules/edu/actions";
+import { EXPLAIN_STATUS, lineup, listTopics, type ExplainStatus } from "@/modules/edu/explain";
+import { listExplainVideos } from "@/modules/edu/explain-video";
+import { eduPlan, type PlanKind } from "@/modules/edu/plan";
 import { engineProblem, makeProgress } from "@/modules/edu/making";
 import { getEduUpload } from "@/modules/edu/publish";
 import { timeline } from "@/modules/edu/scheduler";
@@ -14,6 +17,12 @@ import { TONE } from "./tone";
 
 export const metadata = { title: "Dashboard" };
 export const dynamic = "force-dynamic";
+
+const KIND: Record<PlanKind, { name: string; cls: string }> = {
+  topic: { name: "Topic video", cls: "bg-[#e0f2fe] text-[#075985]" },
+  explanation: { name: "Explanation", cls: "bg-[#ede9fe] text-[#5b21b6]" },
+  equation: { name: "Equation", cls: "bg-[#fef3c7] text-[#92400e]" },
+};
 
 const when = (t: number | string | null | undefined) =>
   t == null ? "—" : new Date(t).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
@@ -76,6 +85,18 @@ export default async function EduDashboard() {
   const uploadingRow = rows.find((r) => r.status === "uploading");
   const approvedWaiting = count("approved");
   const slots = Array.from({ length: 5 }, (_, k) => tl.nextPublish + k * s.intervalHours * 3600_000);
+  // explanation videos (whiteboard): tracked and lined up here too (Rahul, 11 Dec 2026)
+  const xTopics = listTopics();
+  const xLine = lineup();
+  const xCount = (st: ExplainStatus) => xTopics.filter((t) => t.status === st).length;
+  const xNeeds = xTopics.filter((t) => t.status === "failed"); // written texts no longer wait for you: their videos are queued
+  const xToReview = xCount("review");
+  // finished explanation videos to watch, and ones that failed (Rahul, 11 Dec 2026)
+  // everything coming up, with times: topic videos, explanation texts and videos, equation videos (Rahul, 11 Dec 2026)
+  const plan = eduPlan();
+  const nextFor = new Map<string, (typeof plan.tasks)[number]>();
+  for (const t of plan.tasks) if (!nextFor.has(t.href)) nextFor.set(t.href, t);
+  const xVideos = listExplainVideos().filter((v) => (v.state.stage === "done" && v.hasVideo && !v.state.decision) || v.state.stage === "failed");
 
   return (
     <>
@@ -206,7 +227,7 @@ export default async function EduDashboard() {
       {/* needs you */}
       <section className="mb-5">
         <h2 className="mb-2 font-semibold">Waiting for you</h2>
-        {needs.length ? (
+        {needs.length || xNeeds.length || xToReview || xVideos.length ? (
           <div className="grid gap-2 md:grid-cols-2">
             {needs.map((r) => (
               <Link key={r.id} href={`/edu/item/${r.id}`} className="card flex items-center gap-3 hover:border-accent">
@@ -220,10 +241,102 @@ export default async function EduDashboard() {
                 <Badge tone={TONE[r.status]}>{STATUS_LABEL[r.status]}</Badge>
               </Link>
             ))}
+            {xVideos.map((v) => (
+              <Link key={`v-${v.id}`} href={`/edu/explain/${v.id}`} className="card flex items-center gap-3 hover:border-accent">
+                <span className="text-2xl">{v.state.stage === "done" ? "🎬" : "⚠️"}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-medium">{v.title}</span>
+                  <span className="text-xs text-muted">{v.state.stage === "done" ? "Watch and approve the explanation video" : `Video failed: ${v.state.error?.slice(0, 90) ?? "see the page"}`}</span>
+                </span>
+                <Badge tone={v.state.stage === "done" ? "warn" : "bad"}>Explanation video</Badge>
+              </Link>
+            ))}
+            {xToReview > 0 && (
+              <Link href="/edu/explain" className="card flex items-center gap-3 hover:border-accent">
+                <span className="text-2xl">🗂️</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-medium">
+                    {xToReview} explanation topic{xToReview === 1 ? "" : "s"} to approve or reject
+                  </span>
+                  <span className="text-xs text-muted">Explanation videos · topics list</span>
+                </span>
+                <Badge tone="warn">Explanations</Badge>
+              </Link>
+            )}
+            {xNeeds.map((t) => (
+              <Link key={t.id} href={t.status === "written" ? `/edu/explain/${t.id}` : "/edu/explain"} className="card flex items-center gap-3 hover:border-accent">
+                <span className="text-2xl">{t.status === "written" ? "🧑‍🏫" : "⚠️"}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-medium">{t.topic}</span>
+                  <span className="text-xs text-muted">{t.status === "written" ? "Read, edit or improve the explanation, then approve it" : `Failed: ${t.error?.slice(0, 90)}`} · {t.chapter}</span>
+                </span>
+                <Badge tone={t.status === "written" ? "warn" : "bad"}>Explanation</Badge>
+              </Link>
+            ))}
           </div>
         ) : (
           <Empty>Nothing to review right now.</Empty>
         )}
+      </section>
+
+      {/* everything coming up, in time order */}
+      <section className="mb-5">
+        <div className="mb-2 flex flex-wrap items-center gap-2">
+          <h2 className="font-semibold">Line-up: everything coming up</h2>
+          <Link href="/edu/schedule" className="text-sm text-accent underline">
+            schedule details
+          </Link>
+        </div>
+        <div className="mb-3 grid gap-3 sm:grid-cols-3">
+          <div className="card text-xs">
+            <div className="mb-1"><span className={`rounded-full px-2 py-0.5 font-medium ${KIND.topic.cls}`}>Topic videos</span></div>
+            <div>One upload every {plan.schedules.topic.everyHours} h from {plan.schedules.topic.firstSlot}</div>
+            <div className="text-muted">Next upload slot {when(plan.schedules.topic.nextUpload)}{plan.schedules.topic.paused ? " · PAUSED" : ""}</div>
+          </div>
+          <div className="card text-xs">
+            <div className="mb-1"><span className={`rounded-full px-2 py-0.5 font-medium ${KIND.explanation.cls}`}>Explanation texts</span></div>
+            <div>Claude writes one every {plan.schedules.text.everyMinutes} min</div>
+            <div className="text-muted">{plan.schedules.text.waiting ? `Next ${when(plan.schedules.text.next)} · ${plan.schedules.text.waiting} approved to write` : "Nothing approved to write"}</div>
+          </div>
+          <div className="card text-xs">
+            <div className="mb-1">
+              <span className={`rounded-full px-2 py-0.5 font-medium ${KIND.explanation.cls}`}>Explanation</span>{" "}
+              <span className={`rounded-full px-2 py-0.5 font-medium ${KIND.equation.cls}`}>Equation</span> videos
+            </div>
+            <div>One made every {plan.schedules.video.makeEveryHours} h · one uploaded every {plan.schedules.video.uploadEveryHours} h</div>
+            <div className="text-muted">
+              Next made {when(plan.schedules.video.nextMake)} · next upload {when(plan.schedules.video.nextUpload)}
+              {plan.schedules.video.connected ? "" : <span className="text-warn"> · YouTube not connected</span>}
+            </div>
+          </div>
+        </div>
+        {plan.tasks.length ? (
+          <div className="card max-h-[32rem] overflow-auto p-0">
+            <table className="table">
+              <tbody>
+                {plan.tasks.slice(0, 120).map((t, k) => (
+                  <tr key={k} className={t.paused ? "opacity-60" : ""}>
+                    <td className="w-44 whitespace-nowrap text-sm font-medium">{t.waitsForYou && t.at <= Date.now() + 60_000 ? "Now" : when(t.at)}</td>
+                    <td className="w-28"><span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${KIND[t.kind].cls}`}>{KIND[t.kind].name}</span></td>
+                    <td className="text-sm">
+                      <span className={t.waitsForYou && t.step.startsWith("Your review") ? "font-medium text-warn" : "text-muted"}>{t.step}</span>
+                      {" · "}
+                      <Link href={t.href} className="hover:underline">
+                        {t.title}
+                      </Link>
+                      {t.paused && <span className="text-xs text-muted"> (schedule paused)</span>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <Empty>Nothing coming up: nothing is approved or queued.</Empty>
+        )}
+        <p className="mt-1 text-xs text-muted">
+          India time, estimated. Your reviews are assumed to be done straight away; a later review moves that item (and the ones after it) later. {plan.tasks.length > 120 ? `First 120 of ${plan.tasks.length} steps.` : ""}
+        </p>
       </section>
 
       {/* counts */}
@@ -244,6 +357,94 @@ export default async function EduDashboard() {
         ))}
       </div>
 
+      {/* explanation videos: counts and the line-up */}
+      <section className="mb-5">
+        <div className="mb-2 flex flex-wrap items-center gap-2">
+          <h2 className="font-semibold">Explanation videos (whiteboard)</h2>
+          <Link href="/edu/explain" className="text-sm text-accent underline">
+            open the topics
+          </Link>
+        </div>
+        {xTopics.length ? (
+          <>
+            <div className="mb-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+              {(
+                [
+                  ["Topics to review", xToReview],
+                  ["Approved, not written", xCount("approved") + xCount("failed")],
+                  ["Being written", xCount("writing")],
+                  ["Explanations to review", xCount("written")],
+                  ["Ready for video", xCount("text_ok")],
+                  ["Rejected", xCount("rejected")],
+                ] as const
+              ).map(([l, v]) => (
+                <div key={l} className="card">
+                  <div className="text-2xl font-semibold">{v}</div>
+                  <div className="text-xs text-muted">{l}</div>
+                </div>
+              ))}
+            </div>
+            <h3 className="mb-1 text-sm font-semibold">Line-up</h3>
+            <p className="mb-2 text-xs text-muted">The approved topics in the order their videos will be made. Move them with ↑ ↓.</p>
+            {xLine.length ? (
+              <div className="card max-h-[28rem] overflow-auto p-0">
+                <table className="table">
+                  <tbody>
+                    {xLine.map((t, k) => (
+                      <tr key={t.id}>
+                        <td className="w-8 text-xs text-muted">{k + 1}</td>
+                        <td className="w-44 whitespace-nowrap text-xs">
+                          {(() => {
+                            const n = nextFor.get(`/edu/explain/${t.id}`);
+                            return n ? (
+                              <>
+                                <span className="font-medium">{n.waitsForYou && n.at <= Date.now() + 60_000 ? "Now" : when(n.at)}</span>
+                                <span className="block text-muted">{n.step}</span>
+                              </>
+                            ) : (
+                              <span className="text-muted">—</span>
+                            );
+                          })()}
+                        </td>
+                        <td>
+                          <Link href={`/edu/explain/${t.id}`} className="font-medium hover:underline">
+                            {t.topic}
+                          </Link>
+                          <div className="text-xs text-muted">
+                            Chapter {t.chapterNo}: {t.chapter}
+                          </div>
+                        </td>
+                        <td className="text-right">
+                          <Badge tone={t.status === "text_ok" ? "ok" : t.status === "failed" ? "bad" : t.status === "written" ? "warn" : "accent"}>{EXPLAIN_STATUS[t.status]}</Badge>
+                        </td>
+                        <td className="w-24 whitespace-nowrap text-right">
+                          {k > 0 && (
+                            <ActButton action={moveExplainAction} fields={{ id: t.id, dir: "up" }}>
+                              ↑
+                            </ActButton>
+                          )}
+                          {k < xLine.length - 1 && (
+                            <ActButton action={moveExplainAction} fields={{ id: t.id, dir: "down" }}>
+                              ↓
+                            </ActButton>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <Empty>No approved topics yet: approve some on the topics page.</Empty>
+            )}
+          </>
+        ) : (
+          <Empty>
+            No explanation topics yet. <Link href="/edu/explain" className="text-accent underline">Add the topics CSV</Link>.
+          </Empty>
+        )}
+      </section>
+
       <div className="mb-5 grid gap-5 lg:grid-cols-2">
         {/* pipeline */}
         <section>
@@ -254,6 +455,17 @@ export default async function EduDashboard() {
                 <tbody>
                   {active.map((r) => (
                     <tr key={r.id}>
+                      <td className="w-40 whitespace-nowrap text-xs">
+                        {(() => {
+                          const n = nextFor.get(`/edu/item/${r.id}`);
+                          return n ? (
+                            <>
+                              <span className="font-medium">{n.waitsForYou && n.at <= Date.now() + 60_000 ? "Now" : when(n.at)}</span>
+                              <span className="block text-muted">{n.step}</span>
+                            </>
+                          ) : null;
+                        })()}
+                      </td>
                       <td>
                         <Link href={`/edu/item/${r.id}`} className="font-medium hover:underline">
                           {r.title || r.topic}

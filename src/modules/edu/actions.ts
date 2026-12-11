@@ -110,3 +110,43 @@ export async function regenerateScriptAction(prev: ActionState, fd: FormData): P
 export async function resetInstructionsAction(prev: ActionState, fd: FormData): Promise<ActionState> {
   return h.resetInstructionsAction(prev, fd);
 }
+
+export async function importExplainCsvAction(prev: ActionState, fd: FormData): Promise<ActionState> {
+  return h.importExplainCsvAction(prev, fd);
+}
+
+export async function decideExplainAction(prev: ActionState, fd: FormData): Promise<ActionState> {
+  return h.decideExplainAction(prev, fd);
+}
+
+export async function writeExplainAction(prev: ActionState, fd: FormData): Promise<ActionState> {
+  return h.writeExplainAction(prev, fd);
+}
+
+export async function saveExplainAction(prev: ActionState, fd: FormData): Promise<ActionState> {
+  return h.saveExplainAction(prev, fd);
+}
+
+export async function improveExplainAction(prev: ActionState, fd: FormData): Promise<ActionState> {
+  return h.improveExplainAction(prev, fd);
+}
+
+export async function undoExplainAction(prev: ActionState, fd: FormData): Promise<ActionState> {
+  return h.undoExplainAction(prev, fd);
+}
+
+export async function approveExplainTextAction(prev: ActionState, fd: FormData): Promise<ActionState> {
+  return h.approveExplainTextAction(prev, fd);
+}
+
+export async function decideExplainVideoAction(prev: ActionState, fd: FormData): Promise<ActionState> {
+  return h.decideExplainVideoAction(prev, fd);
+}
+
+export async function remakeExplainVideoAction(prev: ActionState, fd: FormData): Promise<ActionState> {
+  return h.remakeExplainVideoAction(prev, fd);
+}
+
+export async function moveExplainAction(prev: ActionState, fd: FormData): Promise<ActionState> {
+  return h.moveExplainAction(prev, fd);
+}

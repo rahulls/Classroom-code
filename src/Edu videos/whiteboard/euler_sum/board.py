@@ -29,10 +29,10 @@ config.background_color = "#2d3035"
 X_NUM, X_TEXT = -6.62, -6.25         # step number circles, then the step's maths
 X_RIGHT_EDGE = 1.32                  # end of the derivation column (equation tags end here)
 X_DIVIDE = 1.58                      # the line between the two halves of the board
-Y_TOP = 1.86                         # first step's baseline
+Y_TOP = 2.0                         # first step's baseline
 FS = 22                              # maths size in the derivation
-LH = 0.43                            # line height
-GAP = 0.07                           # extra space between steps
+LH = 0.41                            # line height
+GAP = 0.05                           # extra space between steps
 
 C = np.array([4.38, 0.62, 0])        # unit circle centre
 R = 1.3                              # its radius
@@ -69,14 +69,16 @@ class Euler(Timed):
         # ---------------------------------------------------------- 0. the problem
         title = Text("Deriving the Trig Sum Identities with Euler's Formula", 30, INK, "head")
         title.place(-title.width_units / 2, 3.38)
-        prove = Text("Prove:", 21, SOFT)
-        prove.place(-6.6, 2.72)
-        id1 = Math("cos(A + B) = cos A cos B − sin A sin B", 21)
-        id1.place(-5.55, 2.72)
-        amp = Text("and", 21, SOFT)
-        amp.place(-0.38, 2.72)
-        id2 = Math("sin(A + B) = sin A cos B + cos A sin B", 21)
-        id2.place(0.45, 2.72)
+        prove = Text("Prove:", 19, SOFT)
+        id1 = Math("cos(A + B) = cos A cos B − sin A sin B", 19)
+        amp = Text("and", 19, SOFT)
+        id2 = Math("sin(A + B) = sin A cos B + cos A sin B", 19)
+        gap, tickw = 0.22, 0.32                     # room for the ✓ after each identity
+        total = prove.width_units + gap + id1.width_units + tickw + gap + amp.width_units + gap + id2.width_units + tickw
+        x = -total / 2
+        for m, extra in ((prove, gap), (id1, tickw + gap), (amp, gap), (id2, tickw)):
+            m.place(x, 2.74)
+            x += m.width_units + extra
         rule = MLine(np.array([-6.75, 2.42, 0]), np.array([6.75, 2.42, 0]), color="#d1d5db", stroke_width=2)
         divide = MLine(np.array([X_DIVIDE, 2.3, 0]), np.array([X_DIVIDE, -3.75, 0]), color="#d1d5db", stroke_width=2)
 
@@ -91,12 +93,12 @@ class Euler(Timed):
         x_axis = Arrow(C + LEFT * 1.75, C + RIGHT * 1.85, buff=0, color=SOFT, stroke_width=2.5, max_tip_length_to_length_ratio=0.04)
         y_axis = Arrow(C + DOWN * 1.55, C + UP * 1.62, buff=0, color=SOFT, stroke_width=2.5, max_tip_length_to_length_ratio=0.04)
         re_l = Text("Re", 16, SOFT)
-        re_l.place(C[0] + 1.62, C[1] + 0.12)
+        re_l.place(C[0] + 1.55, C[1] - 0.3)
         im_l = Text("Im", 16, SOFT)
         im_l.place(C[0] + 0.1, C[1] + 1.48)
         circle = Circle(radius=R, color=INK, stroke_width=3).move_to(C)
         one = Math("1", 15, SOFT)
-        one.place(C[0] + R + 0.05, C[1] - 0.25)
+        one.place(C[0] + R - 0.16, C[1] - 0.27)
         self.go(self.cue("problem", "Euler's"), Create(x_axis), Create(y_axis), FadeIn(re_l), FadeIn(im_l), rt=1.2)
 
         # ---------------------------------------------------------- the derivation lines
@@ -148,9 +150,9 @@ class Euler(Timed):
         live.clear_updaters()
         self.go(self.beat(b) + 0.1, FadeOut(live), rt=0.8)
         blue = arrow(A_DEG, BLUE)
-        arc_a = Arc(radius=0.48, start_angle=0, angle=A_DEG * DEGREES, arc_center=C, color=BLUE, stroke_width=3)
-        lab_a = Math("A", 16, BLUE).place(*(C + np.array([0.55, 0.04, 0]))[:2])
-        tip_a = Math("e^{iA}", 18, BLUE).place(*(pt(A_DEG, R + 0.14)[:2] + np.array([0.0, -0.1])))
+        arc_a = Arc(radius=0.3, start_angle=0, angle=A_DEG * DEGREES, arc_center=C, color=BLUE, stroke_width=3)
+        lab_a = Math("A", 15, BLUE).place(*(pt(A_DEG / 2, 0.36)[:2] + np.array([0.02, 0.04])))
+        tip_a = Math("e^{iA}", 18, BLUE).place(*(pt(A_DEG, R + 0.12)[:2] + np.array([0.0, 0.06])))
         orange = arrow(B_DEG, ORANGE)
         arc_b0 = Arc(radius=0.78, start_angle=0, angle=B_DEG * DEGREES, arc_center=C, color=ORANGE, stroke_width=3)
         lab_b0 = Math("B", 16, ORANGE).place(*(pt(B_DEG / 2, 0.86)[:2] + np.array([0.02, 0.0])))
@@ -166,8 +168,8 @@ class Euler(Timed):
         s3, l3 = step(3, "[blue]e^{iA}[/] · [orange]e^{iB}[/] = [ab:green]e^{i(A + B)}[/]")
         self.go(self.cue(b, "Multiply"), Write(s3), rt=2.2)
         green = blue.copy()
-        arc_b = Arc(radius=0.78, start_angle=A_DEG * DEGREES, angle=B_DEG * DEGREES, arc_center=C, color=ORANGE, stroke_width=4)
-        lab_b = Math("B", 16, ORANGE).place(*(pt(A_DEG + B_DEG / 2, 0.88)[:2]))
+        arc_b = Arc(radius=0.46, start_angle=A_DEG * DEGREES, angle=B_DEG * DEGREES, arc_center=C, color=ORANGE, stroke_width=4)
+        lab_b = Math("B", 15, ORANGE).place(*(pt(A_DEG + B_DEG / 2, 0.58)[:2] + np.array([-0.06, -0.04])))
         ab = A_DEG + B_DEG
         tip_ab = Math("e^{i(A + B)}", 18, GREEN).place(*(pt(ab, R + 0.14)[:2] + np.array([-0.2, 0.06])))
         self.go(self.cue(b, "turns"),
@@ -181,8 +183,13 @@ class Euler(Timed):
         b = "target"
         s4, l4 = step(4, "[green]e^{i(A + B)}[/] = [c:red]cos(A + B)[/] + i [s:violet]sin(A + B)[/]", tag="(1)")
         self.go(self.cue(b, "Euler's"), Write(s4), rt=2.4)
-        sh = shadows(ab, "cos(A + B) = ?", "sin(A + B) = ?")
-        self.go(self.cue(b, "shadows"), Create(sh[0]), Create(sh[1]), Create(sh[2]), FadeIn(sh[3]), FadeIn(sh[4]), rt=1.6)
+        sh = shadows(ab, "", "")
+        lx, ly = X_DIVIDE + 0.22, C[1] + 1.42
+        key_c = MLine([lx, ly + 0.08, 0], [lx + 0.26, ly + 0.08, 0], color=RED, stroke_width=7)
+        key_s = MLine([lx + 0.13, ly - 0.52, 0], [lx + 0.13, ly - 0.24, 0], color=VIOLET, stroke_width=7)
+        sh.submobjects[3] = Math("cos(A + B) = ?", 15, RED).place(lx + 0.36, ly)
+        sh.submobjects[4] = Math("sin(A + B) = ?", 15, VIOLET).place(lx + 0.36, ly - 0.44)
+        self.go(self.cue(b, "shadows"), Create(sh[0]), Create(sh[1]), Create(sh[2]), Create(key_c), Create(key_s), FadeIn(sh[3]), FadeIn(sh[4]), rt=1.6)
         self.go(self.cue(b, "equation"), Indicate(s4[-1], color=INK), rt=1.0)
         self.snap("4-target")
 
@@ -193,8 +200,8 @@ class Euler(Timed):
         s5c, l5c = step(5, "+ i sin A cos B + [i2:]i^{2} sin A sin B[/]", first=False, indent=0.35)
         self.go(self.cue(b, "Now"), Write(s5a), rt=2.4)
 
-        gx0, gy0 = 1.92, -1.18                    # the grid's top-left corner
-        cw0, cw, rh = 1.02, 1.98, 0.62            # label column width, term column width, row height
+        gx0, gy0 = 1.82, -1.18                    # the grid's top-left corner
+        cw0, cw, rh = 0.95, 1.92, 0.62            # label column width, term column width, row height
         cols = [gx0, gx0 + cw0, gx0 + cw0 + cw, gx0 + cw0 + 2 * cw]
         rows = [gy0, gy0 - rh, gy0 - 2 * rh, gy0 - 3 * rh]
         grid = VGroup(*[MLine([x, rows[0], 0], [x, rows[-1], 0], color="#d1d5db", stroke_width=2) for x in cols],
@@ -244,26 +251,25 @@ class Euler(Timed):
         b = "compare"
         s8a, l8a = step(8, "[red]cos(A + B)[/] = cos A cos B − sin A sin B")
         s8b, l8b = step(8, "[violet]sin(A + B)[/] = sin A cos B + cos A sin B", first=False)
-        box_a = SurroundingRectangle(l8a, color=GREEN, buff=0.09, stroke_width=3, corner_radius=0.06)
-        box_b = SurroundingRectangle(l8b, color=GREEN, buff=0.09, stroke_width=3, corner_radius=0.06)
+        box = SurroundingRectangle(VGroup(l8a, l8b), color=GREEN, buff=0.1, stroke_width=3, corner_radius=0.06)
         self.go(self.cue(b, "real"), Indicate(l4.parts["c"], color=RED), Indicate(l7a.parts["re"], color=RED), Indicate(sh[1], color=RED), rt=1.4)
         self.go(self.cue(b, "imaginary"), Indicate(l4.parts["s"], color=VIOLET), Indicate(l7b.parts["im"], color=VIOLET), Indicate(sh[2], color=VIOLET), rt=1.4)
-        cos_done = Math("cos(A + B) ✓", 16, RED).place(sh[3]._x0, sh[3]._y0)
-        sin_done = Math("sin(A + B) ✓", 16, VIOLET).place(sh[4]._x0, sh[4]._y0)
+        cos_done = Math("cos(A + B) = ✓", 15, RED).place(sh[3]._x0, sh[3]._y0)
+        sin_done = Math("sin(A + B) = ✓", 15, VIOLET).place(sh[4]._x0, sh[4]._y0)
         self.go(self.cue(b, "real", 2), Write(s8a), rt=2.4)
-        self.go(self.clock, Create(box_a), Transform(sh[3], cos_done), rt=1.0)
+        self.go(self.clock, Transform(sh[3], cos_done), rt=1.0)
         self.go(self.cue(b, "imaginary", 2), Write(s8b), rt=2.4)
-        self.go(self.clock, Create(box_b), Transform(sh[4], sin_done), rt=1.0)
+        self.go(self.clock, Create(box), Transform(sh[4], sin_done), rt=1.0)
         self.snap("8-compare")
 
         # ---------------------------------------------------------- 9. recap
         b = "recap"
-        tick1 = Math("✓", 24, GREEN).place(id1.get_right()[0] + 0.12, 2.72)
-        tick2 = Math("✓", 24, GREEN).place(id2.get_right()[0] + 0.12, 2.72)
+        tick1 = Math("✓", 22, GREEN).place(id1.get_right()[0] + 0.08, 2.74)
+        tick2 = Math("✓", 22, GREEN).place(id2.get_right()[0] + 0.08, 2.74)
         self.go(self.cue(b, "proves"), FadeIn(tick1, scale=1.6), FadeIn(tick2, scale=1.6), rt=1.0)
         self.go(self.cue(b, "point"), Indicate(circle, color=INK, scale_factor=1.05), rt=1.2)
         self.go(self.cue(b, "rotating"), Indicate(arc_b, color=ORANGE), Indicate(green, color=GREEN), rt=1.2)
-        self.go(self.cue(b, "match"), Indicate(box_a, color=GREEN), Indicate(box_b, color=GREEN), rt=1.4)
+        self.go(self.cue(b, "match"), Indicate(box, color=GREEN, scale_factor=1.03), rt=1.4)
         self.snap("9-recap")
         self.finish()
 

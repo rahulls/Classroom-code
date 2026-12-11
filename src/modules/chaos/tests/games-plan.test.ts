@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HOUR, firstSlot, makeDue, nextSlot, pickGame, planSchedule } from "../games-plan";
+import { HOUR, firstSlot, joinRound, makeDue, nextSlot, pickGame, planSchedule, type Game, type PlanInput } from "../games-plan";
 
 const ist = (iso: string) => Date.parse(iso + "+05:30");
 
@@ -76,5 +76,31 @@ describe("planSchedule after uploads", () => {
     expect(next).toEqual(["speed#1", "memory#1", "target#4"]);
     expect(p.get("speed#1")).toBe(Date.parse("2026-12-10T15:30:00Z"));
     void H;
+  });
+});
+
+describe("a game approved late (The Slow Change, 11 Dec)", () => {
+  it("joins the round the others are on instead of jumping ahead with its video 1", () => {
+    const now = Date.parse("2026-12-11T03:00:00Z");
+    const s = { gapHours: 12, firstHour: 9, leadHours: 6 };
+    const yt = (game: Game, video: number, iso: string): PlanInput => ({ game, video, onYoutube: true, publishAt: Date.parse(iso) });
+    const items: PlanInput[] = [
+      ...Array.from({ length: 8 }, (_, i) => yt("target", i + 1, `2026-12-${String(9 + Math.floor(i / 2)).padStart(2, "0")}T${i % 2 ? "15" : "03"}:30:00Z`)),
+      yt("speed", 1, "2026-12-13T03:30:00Z"), yt("memory", 1, "2026-12-13T15:30:00Z"), yt("country", 1, "2026-12-14T03:30:00Z"),
+      yt("speed", 2, "2026-12-14T15:30:00Z"), yt("memory", 2, "2026-12-15T03:30:00Z"), yt("country", 2, "2026-12-15T15:30:00Z"),
+      ...[9, 10].map((video) => ({ game: "target" as Game, video })),
+      ...(["speed", "memory", "country"] as Game[]).flatMap((game) => [3, 4].map((video) => ({ game, video }))),
+    ];
+    const join = joinRound(items, "slow");
+    expect(join).toBe(2);
+    const all = [...items, ...[1, 2].map((video) => ({ game: "slow" as Game, video }))];
+    const p = planSchedule(all, { ...s, joinRank: { slow: join } }, now);
+    const waiting = [...p.entries()].filter(([k]) => !items.some((x) => x.onYoutube && `${x.game}#${x.video}` === k)).sort((a, b) => a[1] - b[1]).map(([k]) => k);
+    expect(waiting.slice(0, 8)).toEqual(["speed#3", "memory#3", "country#3", "slow#1", "speed#4", "memory#4", "country#4", "slow#2"]);
+    expect(p.get("speed#3")).toBe(Date.parse("2026-12-16T03:30:00Z"));
+    expect(p.get("slow#1")).toBe(Date.parse("2026-12-17T15:30:00Z"));
+    // without joinRank the new game would jump the queue
+    const old = planSchedule(all, s, now);
+    expect(old.get("slow#1")!).toBeLessThan(old.get("speed#3")!);
   });
 });

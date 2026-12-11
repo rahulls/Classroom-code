@@ -26,6 +26,15 @@ export default async function EduLayout({ children }: { children: React.ReactNod
             <Link href="/edu/topics" className="rounded px-3 py-1.5 hover:bg-white/10">
               Topics
             </Link>
+            <Link href="/edu/explain" className="rounded px-3 py-1.5 hover:bg-white/10">
+              Explanations
+            </Link>
+            <Link href="/edu/schedule" className="rounded px-3 py-1.5 hover:bg-white/10">
+              Schedule
+            </Link>
+            <Link href="/edu/equations" className="rounded px-3 py-1.5 hover:bg-white/10">
+              Equations
+            </Link>
             <Link href="/edu/settings" className="rounded px-3 py-1.5 hover:bg-white/10">
               Settings
             </Link>

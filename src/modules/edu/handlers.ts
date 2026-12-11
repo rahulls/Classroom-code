@@ -29,6 +29,8 @@ import {
   type RowStatus,
 } from "./store";
 import { VISUAL_MODES } from "./visuals";
+import { decideExplainVideo, remakeExplainVideo } from "./explain-video";
+import { ExplanationSchema, MAX_EXPLAIN_CSV, decide, moveInLineup, getExplanation, getTopic, importTopicsCsv, improveExplanation, saveExplanation, startWriting, undoExplanation, updateTopic } from "./explain";
 import { MAX_INSTRUCTIONS, MAX_MESSAGE, SCENE_TYPES, addVisuals, getDraft, normaliseScenes, saveDraft, saveInstructions } from "./writer";
 
 // Edu videos (owner only, like Chaos Creators: nothing to do with the classroom).
@@ -449,5 +451,128 @@ export const resetInstructionsAction = defineAction({
     saveInstructions(null);
     logEvent("info", "Script instructions reset to the built-in default.");
     return done("Default instructions reset to the built-in ones.");
+  },
+});
+
+// ------------------------------------ explanation videos (11 Dec 2026) ------------------------------------
+// Whiteboard explanations of syllabus formulas: topics CSV → Rahul's review → Claude's explanation text →
+// his edits / "improve it" → approved text → (next) the video. See ./explain.ts.
+
+const xid = z.string().regex(/^[A-Za-z0-9-]{3,40}$/);
+const xdone = (message: string, id?: string) => {
+  revalidatePath("/edu/explain");
+  if (id) revalidatePath(`/edu/explain/${id}`);
+  return { ok: true as const, message };
+};
+
+export const importExplainCsvAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({ csv: z.string().min(1, "Choose a CSV file first").max(MAX_EXPLAIN_CSV, "The file is too big"), fileName: opt(200) }),
+  run: async ({ csv, fileName }) => {
+    const { added, decided } = importTopicsCsv(csv);
+    logEvent("info", `Explanations: ${added} topic${added === 1 ? "" : "s"} added from ${fileName || "a CSV"}`);
+    return xdone(`Added ${added} topic${added === 1 ? "" : "s"}${decided ? `, ${decided} approve/reject change${decided === 1 ? "" : "s"} applied` : ""}.`);
+  },
+});
+
+export const decideExplainAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({ ids: z.array(xid).min(1, "Tick at least one topic").max(500), ok: bool }),
+  run: async ({ ids, ok }) => {
+    const n = decide(ids, ok);
+    return xdone(`${n} topic${n === 1 ? "" : "s"} ${ok ? "approved" : "rejected"}.`);
+  },
+});
+
+export const writeExplainAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({ ids: z.array(xid).min(1, "Tick at least one approved topic").max(200) }),
+  run: async ({ ids }) => {
+    const n = startWriting(ids);
+    return xdone(`Claude is writing ${n} explanation${n === 1 ? "" : "s"}, one at a time (about a minute each). This page updates by itself.`);
+  },
+});
+
+export const saveExplainAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({ id: xid, json: z.string().min(2).max(60_000) }),
+  run: async ({ id, json }) => {
+    const t = getTopic(id);
+    if (!t || !["written", "text_ok"].includes(t.status)) throw new UserError("This explanation can't be edited now.");
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(json);
+    } catch {
+      throw new UserError("Couldn't read the edited explanation.");
+    }
+    const got = ExplanationSchema.safeParse(parsed);
+    if (!got.success) throw new UserError(`Please check the explanation: ${got.error.issues[0]?.path.join(" → ")}: ${got.error.issues[0]?.message}`);
+    const cur = getExplanation(id);
+    saveExplanation(id, { ...got.data, writtenAt: cur?.writtenAt, editedAt: new Date().toISOString() });
+    if (t.status === "text_ok") updateTopic(id, { status: "written" });
+    return xdone("Saved.", id);
+  },
+});
+
+export const improveExplainAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({ id: xid, request: z.string().trim().min(5, "Say what to improve").max(2000) }),
+  run: async ({ id, request }, { user }) => {
+    const t = getTopic(id);
+    if (!t || !["written", "text_ok"].includes(t.status)) throw new UserError("Write the explanation first.");
+    await improveExplanation(id, request);
+    await audit({ action: "edu.explain.improve", actor: user, entity: "edu-explain", entityId: id, after: { request } });
+    return xdone("Claude rewrote it with your request. Check it below (Undo brings the previous version back).", id);
+  },
+});
+
+export const undoExplainAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({ id: xid }),
+  run: async ({ id }) => {
+    undoExplanation(id);
+    const t = getTopic(id);
+    if (t?.status === "text_ok") updateTopic(id, { status: "written" });
+    return xdone("The previous version is back.", id);
+  },
+});
+
+export const approveExplainTextAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({ id: xid, ok: bool }),
+  run: async ({ id, ok }) => {
+    const t = getTopic(id);
+    if (!t || !["written", "text_ok"].includes(t.status) || !getExplanation(id)) throw new UserError("There is no explanation to approve.");
+    updateTopic(id, { status: ok ? "text_ok" : "written" });
+    return xdone(ok ? "Explanation approved: it is ready for its video." : "Approval taken back.", id);
+  },
+});
+
+// Explanation videos (explain-video.ts): Rahul reviews the finished video, or sends it back to the video queue
+export const decideExplainVideoAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({ id: xid, ok: bool }),
+  run: async ({ id, ok }) => {
+    decideExplainVideo(id, ok ? "approved" : "rejected");
+    return xdone(ok ? "Video approved: it goes to YouTube (private) at a coming upload slot." : "Video rejected. Make it again when you like.", id);
+  },
+});
+
+export const remakeExplainVideoAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({ id: xid }),
+  run: async ({ id }) => {
+    remakeExplainVideo(id);
+    return xdone("Back in the video queue: it is made again at the next video slot.", id);
+  },
+});
+
+export const moveExplainAction = defineAction({
+  permission: PERMISSION,
+  schema: z.object({ id: xid, dir: z.enum(["up", "down"]) }),
+  run: async ({ id, dir }) => {
+    if (!moveInLineup(id, dir === "up" ? -1 : 1)) throw new UserError("It can't move further.");
+    revalidatePath("/edu");
+    return xdone("Moved.");
   },
 });

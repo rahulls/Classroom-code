@@ -1,136 +1,136 @@
 ﻿picture_id,file,group,place,object_no,object,change,colour_before,colour_after,size_percent_of_picture,mask,video,round
-E1,image-MAHdI2YDEZk.png,easy,world map on a desk,1,Australia,slowly changes colour,yellow,blue,0.55,masks/E1_1.png,,
-E1,image-MAHdI2YDEZk.png,easy,world map on a desk,2,Africa,slowly changes colour,yellow,blue,2.49,masks/E1_2.png,,
+E1,image-MAHdI2YDEZk.png,easy,world map on a desk,1,Australia,slowly changes colour,yellow,red,1.09,masks/E1_1.png,9,3
+E1,image-MAHdI2YDEZk.png,easy,world map on a desk,2,Africa,slowly changes colour,yellow,purple,2.7,masks/E1_2.png,3,4
 E1,image-MAHdI2YDEZk.png,easy,world map on a desk,3,compass rose,slowly changes colour,yellow,blue,0.36,masks/E1_3.png,,
-E2,image-MAHdI3eJfxU.png,easy,kitchen,1,woman's purple top,slowly changes colour,purple,green,0.88,masks/E2_1.png,,
-E2,image-MAHdI3eJfxU.png,easy,kitchen,2,blue cooking pot,slowly changes colour,blue,orange,0.67,masks/E2_2.png,,
+E2,image-MAHdI3eJfxU.png,easy,kitchen,1,woman's purple top,slowly changes colour,purple,green,0.88,masks/E2_1.png,4,4
+E2,image-MAHdI3eJfxU.png,easy,kitchen,2,blue cooking pot,slowly changes colour,blue,orange,0.67,masks/E2_2.png,6,3
 E2,image-MAHdI3eJfxU.png,easy,kitchen,3,red apple,slowly changes colour,red,green,0.21,masks/E2_3.png,,
-E3,image-MAHdI3O30og.png,easy,space,1,Saturn,slowly changes colour,yellow,blue,8.28,masks/E3_1.png,,
+E3,image-MAHdI3O30og.png,easy,space,1,Saturn,slowly changes colour,yellow,blue,8.28,masks/E3_1.png,1,1
 E3,image-MAHdI3O30og.png,easy,space,2,rocket's red nose,slowly changes colour,red,green,0.33,masks/E3_2.png,,
-E3,image-MAHdI3O30og.png,easy,space,3,Earth,slowly changes colour,teal,pink,1.03,masks/E3_3.png,,
-E4,image-MAHdI3UQyB8.png,easy,kitchen baking,1,yellow note on the fridge,slowly changes colour,yellow,blue,0.39,masks/E4_1.png,,
-E4,image-MAHdI3UQyB8.png,easy,kitchen baking,2,blue blender,slowly changes colour,blue,yellow,0.88,masks/E4_2.png,,
+E3,image-MAHdI3O30og.png,easy,space,3,Earth,slowly changes colour,teal,pink,1.03,masks/E3_3.png,8,2
+E4,image-MAHdI3UQyB8.png,easy,kitchen baking,1,yellow note on the fridge,slowly changes colour,yellow,blue,0.95,masks/E4_1.png,9,4
+E4,image-MAHdI3UQyB8.png,easy,kitchen baking,2,blue blender,slowly changes colour,blue,yellow,0.88,masks/E4_2.png,1,4
 E4,image-MAHdI3UQyB8.png,easy,kitchen baking,3,pink cupcake picture,slowly changes colour,red,green,0.15,masks/E4_3.png,,
-E5,image-MAHdI58FCY8.png,easy,office,1,woman's purple top,slowly changes colour,purple,green,1.77,masks/E5_1.png,,
-E5,image-MAHdI58FCY8.png,easy,office,2,man's green shirt,slowly changes colour,green,pink,0.98,masks/E5_2.png,,
+E5,image-MAHdI58FCY8.png,easy,office,1,woman's purple top,slowly changes colour,purple,green,1.77,masks/E5_1.png,5,3
+E5,image-MAHdI58FCY8.png,easy,office,2,man's green shirt,slowly changes colour,green,pink,0.98,masks/E5_2.png,4,3
 E5,image-MAHdI58FCY8.png,easy,office,3,woman's yellow top,slowly changes colour,yellow,teal,0.26,masks/E5_3.png,,
-E6,image-MAHdI5ddQIg.png,easy,living room,1,yellow cushion,slowly changes colour,yellow,teal,0.75,masks/E6_1.png,,
-E6,image-MAHdI5ddQIg.png,easy,living room,2,red cushion,slowly changes colour,red,blue,0.96,masks/E6_2.png,,
-E6,image-MAHdI5ddQIg.png,easy,living room,3,green armchair,slowly changes colour,green,pink,7.54,masks/E6_3.png,,
+E6,image-MAHdI5ddQIg.png,easy,living room,1,yellow cushion,slowly changes colour,yellow,teal,0.75,masks/E6_1.png,10,1
+E6,image-MAHdI5ddQIg.png,easy,living room,2,red cushion,slowly changes colour,red,blue,0.96,masks/E6_2.png,9,2
+E6,image-MAHdI5ddQIg.png,easy,living room,3,green armchair,slowly changes colour,green,pink,7.54,masks/E6_3.png,1,2
 E7,image-MAHdI8tX8Ck.png,easy,student's desk,1,red alarm clock,slowly changes colour,red,green,0.33,masks/E7_1.png,,
-E7,image-MAHdI8tX8Ck.png,easy,student's desk,2,pink sticky note,slowly changes colour,pink,green,0.68,masks/E7_2.png,,
-E7,image-MAHdI8tX8Ck.png,easy,student's desk,3,boy's red jumper,slowly changes colour,red,blue,5.26,masks/E7_3.png,,
-E8,image-MAHdI9NbhaI.png,easy,solar system,1,Jupiter,slowly changes colour,orange,blue,3.47,masks/E8_1.png,,
-E8,image-MAHdI9NbhaI.png,easy,solar system,2,Saturn,slowly changes colour,yellow,teal,2.97,masks/E8_2.png,,
+E7,image-MAHdI8tX8Ck.png,easy,student's desk,2,pink sticky note,slowly changes colour,pink,green,0.68,masks/E7_2.png,8,3
+E7,image-MAHdI8tX8Ck.png,easy,student's desk,3,boy's red jumper,slowly changes colour,red,blue,5.26,masks/E7_3.png,1,3
+E8,image-MAHdI9NbhaI.png,easy,solar system,1,Jupiter,slowly changes colour,orange,blue,3.47,masks/E8_1.png,3,3
+E8,image-MAHdI9NbhaI.png,easy,solar system,2,Saturn,slowly changes colour,yellow,teal,2.97,masks/E8_2.png,7,1
 E8,image-MAHdI9NbhaI.png,easy,solar system,3,blue Neptune,slowly changes colour,blue,red,0.81,masks/E8_3.png,,
-E9,image-MAHdI9rJF1o.png,easy,meeting room,1,red bar on the chart,slowly changes colour,red,green,0.34,masks/E9_1.png,,
-E9,image-MAHdI9rJF1o.png,easy,meeting room,2,green bar on the chart,slowly changes colour,green,blue,0.19,masks/E9_2.png,,
-E9,image-MAHdI9rJF1o.png,easy,meeting room,3,woman's purple suit,slowly changes colour,purple,yellow,1.15,masks/E9_3.png,,
-E10,image-MAHdI_OnifU.png,easy,explorers' room,1,blue globe,slowly changes colour,teal,pink,4.86,masks/E10_1.png,,
+E9,image-MAHdI9rJF1o.png,easy,meeting room,1,red bar on the chart,slowly changes colour,red,green,0.34,masks/E9_1.png,7,4
+E9,image-MAHdI9rJF1o.png,easy,meeting room,2,green bar on the chart,slowly changes colour,green,blue,0.2,masks/E9_2.png,10,3
+E9,image-MAHdI9rJF1o.png,easy,meeting room,3,woman's purple suit,slowly changes colour,purple,yellow,1.15,masks/E9_3.png,4,2
+E10,image-MAHdI_OnifU.png,easy,explorers' room,1,blue globe,slowly changes colour,teal,pink,4.86,masks/E10_1.png,4,1
 E10,image-MAHdI_OnifU.png,easy,explorers' room,2,boy's red shirt,slowly changes colour,red,teal,0.96,masks/E10_2.png,,
-E10,image-MAHdI_OnifU.png,easy,explorers' room,3,girl's purple top,slowly changes colour,blue,orange,1.01,masks/E10_3.png,,
-E11,image-MAHdIhjbr9A.png,easy,Thai floating market,1,girl's blue blouse,slowly changes colour,blue,green,2.91,masks/E11_1.png,,
-E11,image-MAHdIhjbr9A.png,easy,Thai floating market,2,mangoes,slowly changes colour,yellow,orange,8.93,masks/E11_2.png,,
+E10,image-MAHdI_OnifU.png,easy,explorers' room,3,girl's purple top,slowly changes colour,blue,orange,1.01,masks/E10_3.png,7,3
+E11,image-MAHdIhjbr9A.png,easy,Thai floating market,1,girl's blue blouse,slowly changes colour,blue,green,2.91,masks/E11_1.png,8,1
+E11,image-MAHdIhjbr9A.png,easy,Thai floating market,2,mangoes,slowly changes colour,yellow,orange,8.93,masks/E11_2.png,2,2
 E11,image-MAHdIhjbr9A.png,easy,Thai floating market,3,green coconuts,slowly changes colour,yellow,red,3.07,masks/E11_3.png,,
 E12,image-MAHdIjztkTA.png,easy,Mexican market,1,green paper flag,slowly changes colour,green,blue,1.75,masks/E12_1.png,,
-E12,image-MAHdIjztkTA.png,easy,Mexican market,2,purple paper flag,slowly changes colour,pink,yellow,2.21,masks/E12_2.png,,
-E12,image-MAHdIjztkTA.png,easy,Mexican market,3,red chillies,slowly changes colour,dark red,green,12.57,masks/E12_3.png,,
-E13,image-MAHdIkAd9Pc.png,easy,Japanese fish market,1,red lantern,slowly changes colour,red,blue,2.09,masks/E13_1.png,,
+E12,image-MAHdIjztkTA.png,easy,Mexican market,2,purple paper flag,slowly changes colour,pink,yellow,2.21,masks/E12_2.png,6,1
+E12,image-MAHdIjztkTA.png,easy,Mexican market,3,red chillies,slowly changes colour,dark red,green,12.57,masks/E12_3.png,2,1
+E13,image-MAHdIkAd9Pc.png,easy,Japanese fish market,1,red lantern,slowly changes colour,red,blue,2.09,masks/E13_1.png,9,1
 E13,image-MAHdIkAd9Pc.png,easy,Japanese fish market,2,blue crate,slowly changes colour,blue,pink,1.42,masks/E13_2.png,,
-E13,image-MAHdIkAd9Pc.png,easy,Japanese fish market,3,crabs,slowly changes colour,orange,green,5.33,masks/E13_3.png,,
-E14,image-MAHdIkZvI8g.png,easy,Indian flower market,1,small brass pot,slowly changes colour,orange,teal,1.87,masks/E14_1.png,,
+E13,image-MAHdIkAd9Pc.png,easy,Japanese fish market,3,crabs,slowly changes colour,orange,green,5.33,masks/E13_3.png,3,1
+E14,image-MAHdIkZvI8g.png,easy,Indian flower market,1,small brass pot,slowly changes colour,orange,teal,1.87,masks/E14_1.png,2,3
 E14,image-MAHdIkZvI8g.png,easy,Indian flower market,2,woman's pink sari,slowly changes colour,red,green,0.37,masks/E14_2.png,,
-E14,image-MAHdIkZvI8g.png,easy,Indian flower market,3,white flowers,slowly changes colour,orange,pink,0.54,masks/E14_3.png,,
-E15,image-MAHdIwHKDyI.png,easy,asteroid field,1,red planet,slowly changes colour,red,green,9.68,masks/E15_1.png,,
-E15,image-MAHdIwHKDyI.png,easy,asteroid field,2,satellite's blue panels,slowly changes colour,blue,dark red,0.39,masks/E15_2.png,,
-E16,image-MAHdIxPorKE.png,easy,boy studying,1,boy's red jumper,slowly changes colour,red,blue,5.32,masks/E16_1.png,,
-E16,image-MAHdIxPorKE.png,easy,boy studying,2,green notebook,slowly changes colour,green,pink,2.21,masks/E16_2.png,,
+E14,image-MAHdIkZvI8g.png,easy,Indian flower market,3,white flowers,slowly changes colour,orange,pink,0.54,masks/E14_3.png,8,4
+E15,image-MAHdIwHKDyI.png,easy,asteroid field,1,red planet,slowly changes colour,red,green,13.33,masks/E15_1.png,5,1
+E15,image-MAHdIwHKDyI.png,easy,asteroid field,2,satellite's blue panels,slowly changes colour,blue,dark red,0.39,masks/E15_2.png,10,2
+E16,image-MAHdIxPorKE.png,easy,boy studying,1,boy's red jumper,slowly changes colour,red,blue,5.32,masks/E16_1.png,3,2
+E16,image-MAHdIxPorKE.png,easy,boy studying,2,green notebook,slowly changes colour,green,pink,2.21,masks/E16_2.png,6,2
 E16,image-MAHdIxPorKE.png,easy,boy studying,3,blue pencil pot,slowly changes colour,blue,dark red,1.19,masks/E16_3.png,,
-E17,image-MAHdIxt7wNg.png,easy,airport,1,boy's red hoodie,slowly changes colour,red,teal,1.26,masks/E17_1.png,,
+E17,image-MAHdIxt7wNg.png,easy,airport,1,boy's red hoodie,slowly changes colour,red,teal,1.26,masks/E17_1.png,2,4
 E17,image-MAHdIxt7wNg.png,easy,airport,2,green holdall,slowly changes colour,green,blue,0.36,masks/E17_2.png,,
-E17,image-MAHdIxt7wNg.png,easy,airport,3,woman's purple top,slowly changes colour,pink,green,0.59,masks/E17_3.png,,
-E18,image-MAHdIyLj3XA.png,easy,New York street,1,yellow taxi,slowly changes colour,yellow,teal,5.26,masks/E18_1.png,,
+E17,image-MAHdIxt7wNg.png,easy,airport,3,woman's purple top,slowly changes colour,pink,green,0.89,masks/E17_3.png,6,4
+E18,image-MAHdIyLj3XA.png,easy,New York street,1,yellow taxi,slowly changes colour,yellow,teal,5.26,masks/E18_1.png,5,2
 E18,image-MAHdIyLj3XA.png,easy,New York street,2,red fire hydrant,slowly changes colour,red,green,1.61,masks/E18_2.png,,
-E18,image-MAHdIyLj3XA.png,easy,New York street,3,yellow umbrella,slowly changes colour,yellow,blue,1.74,masks/E18_3.png,,
-E19,image-MAHdIzGGW9g.png,easy,boss's office,1,red tie,slowly changes colour,red,green,0.17,masks/E19_1.png,,
-E19,image-MAHdIzGGW9g.png,easy,boss's office,2,pot plant,slowly changes colour,green,blue,0.78,masks/E19_2.png,,
-H1,image-MAHdI0aDkc0.png,hard,rainy London street,1,woman's blue umbrella,slowly changes colour,blue,brown,0.61,masks/H1_1.png,,
+E18,image-MAHdIyLj3XA.png,easy,New York street,3,yellow umbrella,slowly changes colour,yellow,blue,1.74,masks/E18_3.png,7,2
+E19,image-MAHdIzGGW9g.png,easy,boss's office,1,red tie,slowly changes colour,red,green,0.21,masks/E19_1.png,10,4
+E19,image-MAHdIzGGW9g.png,easy,boss's office,2,pot plant,slowly changes colour,green,blue,0.78,masks/E19_2.png,5,4
+H1,image-MAHdI0aDkc0.png,hard,rainy London street,1,woman's blue umbrella,slowly changes colour,blue,brown,0.61,masks/H1_1.png,5,7
 H1,image-MAHdI0aDkc0.png,hard,rainy London street,2,woman's red coat,slowly changes colour,red,green,0.16,masks/H1_2.png,,
-H2,image-MAHdI0IXWQY.png,hard,cosy living room,1,sleeping ginger cat,slowly changes colour,orange,blue,1.1,masks/H2_1.png,,
+H2,image-MAHdI0IXWQY.png,hard,cosy living room,1,sleeping ginger cat,slowly changes colour,orange,blue,1.1,masks/H2_1.png,1,5
 H2,image-MAHdI0IXWQY.png,hard,cosy living room,2,blue vase,slowly changes colour,blue,red,0.22,masks/H2_2.png,,
-H2,image-MAHdI0IXWQY.png,hard,cosy living room,3,orange plant pot,slowly changes colour,orange,blue,0.57,masks/H2_3.png,,
-H3,image-MAHdI0mTdGM.png,hard,Paris street,1,café's red awning,slowly changes colour,red,green,4.58,masks/H3_1.png,,
+H2,image-MAHdI0IXWQY.png,hard,cosy living room,3,orange plant pot,slowly changes colour,orange,blue,0.57,masks/H2_3.png,10,6
+H3,image-MAHdI0mTdGM.png,hard,Paris street,1,café's red awning,slowly changes colour,red,green,4.58,masks/H3_1.png,6,5
 H3,image-MAHdI0mTdGM.png,hard,Paris street,2,woman's red beret,slowly changes colour,red,green,0.06,masks/H3_2.png,,
-H4,image-MAHdI1FDhFY.png,hard,science lab,1,green liquid in the beaker,slowly changes colour,green,purple,1.17,masks/H4_1.png,,
+H4,image-MAHdI1FDhFY.png,hard,science lab,1,green liquid in the beaker,slowly changes colour,green,purple,1.17,masks/H4_1.png,8,5
 H4,image-MAHdI1FDhFY.png,hard,science lab,2,blue stool,slowly changes colour,blue,dark red,1.21,masks/H4_2.png,,
-H5,image-MAHdI1TU5I0.png,hard,football stadium,1,blue flag in the crowd,slowly changes colour,blue,orange,0.75,masks/H5_1.png,,
+H5,image-MAHdI1TU5I0.png,hard,football stadium,1,blue flag in the crowd,slowly changes colour,blue,orange,0.75,masks/H5_1.png,8,7
 H5,image-MAHdI1TU5I0.png,hard,football stadium,2,corner flag,slowly changes colour,red,teal,0.02,masks/H5_2.png,,
 H6,image-MAHdI2mhAc0.png,hard,busy office,1,woman's purple top,slowly changes colour,pink,green,0.43,masks/H6_1.png,,
-H6,image-MAHdI2mhAc0.png,hard,busy office,2,man's green shirt,slowly changes colour,green,pink,0.53,masks/H6_2.png,,
+H6,image-MAHdI2mhAc0.png,hard,busy office,2,man's green shirt,slowly changes colour,green,pink,0.53,masks/H6_2.png,6,7
 H7,image-MAHdI35f0Ds.png,hard,airport apron,1,green suitcase,slowly changes colour,green,purple,0.22,masks/H7_1.png,,
-H7,image-MAHdI35f0Ds.png,hard,airport apron,2,red suitcase,slowly changes colour,red,green,0.25,masks/H7_2.png,,
+H7,image-MAHdI35f0Ds.png,hard,airport apron,2,red suitcase,slowly changes colour,red,green,0.25,masks/H7_2.png,2,8
 H7,image-MAHdI35f0Ds.png,hard,airport apron,3,orange traffic cone,slowly changes colour,red,teal,0.05,masks/H7_3.png,,
-H8,image-MAHdI38Jl7o.png,hard,school playground,1,boy's red hoodie,slowly changes colour,red,green,0.89,masks/H8_1.png,,
+H8,image-MAHdI38Jl7o.png,hard,school playground,1,boy's red hoodie,slowly changes colour,red,green,0.89,masks/H8_1.png,4,6
 H8,image-MAHdI38Jl7o.png,hard,school playground,2,blue number 10 shirt,slowly changes colour,blue,red,0.59,masks/H8_2.png,,
 H8,image-MAHdI38Jl7o.png,hard,school playground,3,red roof of the climbing frame,slowly changes colour,red,green,0.73,masks/H8_3.png,,
 H9,image-MAHdI3_rJ5A.png,hard,long jump,1,red flag by the judge,slowly changes colour,red,green,0.08,masks/H9_1.png,,
-H9,image-MAHdI3_rJ5A.png,hard,long jump,2,jumper's blue top,slowly changes colour,blue,brown,0.15,masks/H9_2.png,,
+H9,image-MAHdI3_rJ5A.png,hard,long jump,2,jumper's blue top,slowly changes colour,blue,brown,0.15,masks/H9_2.png,6,8
 H10,image-MAHdI3IiJNM.png,hard,office reception,1,red umbrella,slowly changes colour,red,green,0.13,masks/H10_1.png,,
 H10,image-MAHdI3IiJNM.png,hard,office reception,2,receptionist's purple jacket,slowly changes colour,pink,green,0.07,masks/H10_2.png,,
-H10,image-MAHdI3IiJNM.png,hard,office reception,3,small table plant,slowly changes colour,green,pink,0.26,masks/H10_3.png,,
-H11,image-MAHdI3qkgHM.png,hard,athletics track,1,blue 'Go Faster' sign,slowly changes colour,blue,orange,1.01,masks/H11_1.png,,
+H10,image-MAHdI3IiJNM.png,hard,office reception,3,small table plant,slowly changes colour,green,pink,0.26,masks/H10_3.png,3,8
+H11,image-MAHdI3qkgHM.png,hard,athletics track,1,blue 'Go Faster' sign,slowly changes colour,blue,orange,1.01,masks/H11_1.png,8,6
 H11,image-MAHdI3qkgHM.png,hard,athletics track,2,red flag in the crowd,slowly changes colour,red,green,0.43,masks/H11_2.png,,
-H12,image-MAHdI3rbWJ8.png,hard,boxing gym,1,red punching bag,slowly changes colour,dark red,green,0.45,masks/H12_1.png,,
+H12,image-MAHdI3rbWJ8.png,hard,boxing gym,1,red punching bag,slowly changes colour,dark red,green,0.45,masks/H12_1.png,5,8
 H12,image-MAHdI3rbWJ8.png,hard,boxing gym,2,boxer's red shorts,slowly changes colour,dark red,green,0.32,masks/H12_2.png,,
 H13,image-MAHdI3Zf-Nw.png,hard,mall food court,1,yellow wet-floor sign,slowly changes colour,yellow,blue,0.08,masks/H13_1.png,,
-H13,image-MAHdI3Zf-Nw.png,hard,mall food court,2,yellow slide in the kids' zone,slowly changes colour,yellow,blue,0.4,masks/H13_2.png,,
+H13,image-MAHdI3Zf-Nw.png,hard,mall food court,2,yellow slide in the kids' zone,slowly changes colour,yellow,blue,0.4,masks/H13_2.png,4,8
 H13,image-MAHdI3Zf-Nw.png,hard,mall food court,3,girl's purple top,slowly changes colour,pink,green,0.28,masks/H13_3.png,,
-H14,image-MAHdI4FVG1g.png,hard,classroom,1,blue backpack,slowly changes colour,blue,red,0.88,masks/H14_1.png,,
+H14,image-MAHdI4FVG1g.png,hard,classroom,1,blue backpack,slowly changes colour,blue,red,1.17,masks/H14_1.png,9,7
 H14,image-MAHdI4FVG1g.png,hard,classroom,2,teacher's purple jacket,slowly changes colour,purple,green,0.16,masks/H14_2.png,,
-H14,image-MAHdI4FVG1g.png,hard,classroom,3,boy's green hoodie,slowly changes colour,green,pink,2.06,masks/H14_3.png,,
-H15,image-MAHdI63RpLE.png,hard,world map lesson,1,Africa,slowly changes colour,orange,teal,1.85,masks/H15_1.png,,
+H14,image-MAHdI4FVG1g.png,hard,classroom,3,boy's green hoodie,slowly changes colour,green,pink,2.06,masks/H14_3.png,4,5
+H15,image-MAHdI63RpLE.png,hard,world map lesson,1,Africa,slowly changes colour,orange,green,2.64,masks/H15_1.png,9,6
 H15,image-MAHdI63RpLE.png,hard,world map lesson,2,South America,slowly changes colour,yellow,blue,0.39,masks/H15_2.png,,
-H15,image-MAHdI63RpLE.png,hard,world map lesson,3,Europe,slowly changes colour,purple,yellow,0.68,masks/H15_3.png,,
-H16,image-MAHdI6B5Hg4.png,hard,hurdles and high jump,1,blue landing mat,slowly changes colour,blue,red,1.52,masks/H16_1.png,,
+H15,image-MAHdI63RpLE.png,hard,world map lesson,3,Europe,slowly changes colour,purple,yellow,1.5,masks/H15_3.png,2,7
+H16,image-MAHdI6B5Hg4.png,hard,hurdles and high jump,1,blue landing mat,slowly changes colour,blue,red,1.52,masks/H16_1.png,5,5
 H16,image-MAHdI6B5Hg4.png,hard,hurdles and high jump,2,pole vaulter's red top,slowly changes colour,red,green,0.09,masks/H16_2.png,,
-H17,image-MAHdI6uDqRM.png,hard,boxing arena,1,red corner post,slowly changes colour,dark red,green,0.7,masks/H17_1.png,,
+H17,image-MAHdI6uDqRM.png,hard,boxing arena,1,red corner post,slowly changes colour,dark red,green,0.7,masks/H17_1.png,5,6
 H17,image-MAHdI6uDqRM.png,hard,boxing arena,2,boxer's blue shorts,slowly changes colour,blue,orange,0.05,masks/H17_2.png,,
-H18,image-MAHdI8C2iT4.png,hard,Tokyo street,1,red lantern,slowly changes colour,red,green,2.71,masks/H18_1.png,,
+H18,image-MAHdI8C2iT4.png,hard,Tokyo street,1,red lantern,slowly changes colour,red,green,2.71,masks/H18_1.png,6,6
 H18,image-MAHdI8C2iT4.png,hard,Tokyo street,2,woman's pink coat,slowly changes colour,red,green,0.18,masks/H18_2.png,,
-H19,image-MAHdI94_oyg.png,hard,football academy,1,orange bib on the right,slowly changes colour,orange,teal,0.15,masks/H19_1.png,,
+H19,image-MAHdI94_oyg.png,hard,football academy,1,orange bib on the right,slowly changes colour,orange,teal,0.15,masks/H19_1.png,7,8
 H19,image-MAHdI94_oyg.png,hard,football academy,2,orange bib on the left,slowly changes colour,red,teal,0.04,masks/H19_2.png,,
 H20,image-MAHdI9tpXzk.png,hard,cricket stadium,1,Indian flag in the crowd,slowly changes colour,orange,teal,0.11,masks/H20_1.png,,
-H20,image-MAHdI9tpXzk.png,hard,cricket stadium,2,blue 'INDIA' sign,slowly changes colour,blue,red,0.97,masks/H20_2.png,,
-H21,image-MAHdI9XGNw0.png,hard,mall entrance,1,boy's orange jacket,slowly changes colour,orange,teal,0.69,masks/H21_1.png,,
+H20,image-MAHdI9tpXzk.png,hard,cricket stadium,2,blue 'INDIA' sign,slowly changes colour,blue,red,0.97,masks/H20_2.png,7,6
+H21,image-MAHdI9XGNw0.png,hard,mall entrance,1,boy's orange jacket,slowly changes colour,orange,teal,0.59,masks/H21_1.png,1,8
 H21,image-MAHdI9XGNw0.png,hard,mall entrance,2,woman's red top,slowly changes colour,red,green,0.25,masks/H21_2.png,,
-H21,image-MAHdI9XGNw0.png,hard,mall entrance,3,man's green hoodie,slowly changes colour,green,dark red,0.73,masks/H21_3.png,,
-H22,image-MAHdI_xkSQs.png,hard,mall atrium,1,man's orange jacket,slowly changes colour,orange,teal,0.37,masks/H22_1.png,,
+H21,image-MAHdI9XGNw0.png,hard,mall entrance,3,man's green hoodie,slowly changes colour,green,dark red,1.05,masks/H21_3.png,10,5
+H22,image-MAHdI_xkSQs.png,hard,mall atrium,1,man's orange jacket,slowly changes colour,orange,teal,0.69,masks/H22_1.png,3,7
 H22,image-MAHdI_xkSQs.png,hard,mall atrium,2,pink shopping bag,slowly changes colour,pink,green,0.2,masks/H22_2.png,,
 H22,image-MAHdI_xkSQs.png,hard,mall atrium,3,man's green shirt,slowly changes colour,green,pink,0.45,masks/H22_3.png,,
 H23,image-MAHdI_Y-mik.png,hard,library,1,green lamp shade,slowly changes colour,green,purple,0.28,masks/H23_1.png,,
-H23,image-MAHdI_Y-mik.png,hard,library,2,girl's purple top,slowly changes colour,purple,green,0.74,masks/H23_2.png,,
+H23,image-MAHdI_Y-mik.png,hard,library,2,girl's purple top,slowly changes colour,purple,green,0.74,masks/H23_2.png,3,6
 H23,image-MAHdI_Y-mik.png,hard,library,3,green book,slowly changes colour,green,purple,0.44,masks/H23_3.png,,
 H24,image-MAHdIiHDl5g.png,hard,Moroccan spice market,1,red fez hat,slowly changes colour,red,blue,0.63,masks/H24_1.png,,
-H24,image-MAHdIiHDl5g.png,hard,Moroccan spice market,2,red spice heap,slowly changes colour,red,blue,3.9,masks/H24_2.png,,
-H24,image-MAHdIiHDl5g.png,hard,Moroccan spice market,3,yellow spice heap,slowly changes colour,orange,purple,5.57,masks/H24_3.png,,
-H25,image-MAHdIwJnbCg.png,hard,call centre,1,man's yellow shirt,slowly changes colour,yellow,blue,1.11,masks/H25_1.png,,
+H24,image-MAHdIiHDl5g.png,hard,Moroccan spice market,2,red spice heap,slowly changes colour,red,blue,3.9,masks/H24_2.png,9,5
+H24,image-MAHdIiHDl5g.png,hard,Moroccan spice market,3,yellow spice heap,slowly changes colour,orange,purple,5.57,masks/H24_3.png,2,5
+H25,image-MAHdIwJnbCg.png,hard,call centre,1,man's yellow shirt,slowly changes colour,yellow,blue,1.47,masks/H25_1.png,7,5
 H25,image-MAHdIwJnbCg.png,hard,call centre,2,man's green shirt,slowly changes colour,green,pink,0.97,masks/H25_2.png,,
 H26,image-MAHdIxoxz1U.png,hard,colourful world map,1,Australia,slowly changes colour,orange,teal,1.28,masks/H26_1.png,,
 H26,image-MAHdIxoxz1U.png,hard,colourful world map,2,Europe,slowly changes colour,purple,yellow,2.04,masks/H26_2.png,,
-H26,image-MAHdIxoxz1U.png,hard,colourful world map,3,Africa,slowly changes colour,orange,teal,4.0,masks/H26_3.png,,
-H27,image-MAHdIyaFPVc.png,hard,mall shops,1,red 'BIG SALE' sign,slowly changes colour,red,green,0.69,masks/H27_1.png,,
+H26,image-MAHdIxoxz1U.png,hard,colourful world map,3,Africa,slowly changes colour,orange,green,4.69,masks/H26_3.png,2,6
+H27,image-MAHdIyaFPVc.png,hard,mall shops,1,red 'BIG SALE' sign,slowly changes colour,red,green,0.69,masks/H27_1.png,4,7
 H27,image-MAHdIyaFPVc.png,hard,mall shops,2,girl's pink top,slowly changes colour,pink,green,0.47,masks/H27_2.png,,
 H27,image-MAHdIyaFPVc.png,hard,mall shops,3,kid's orange top,slowly changes colour,orange,teal,0.25,masks/H27_3.png,,
 H28,image-MAHdIyay8W4.png,hard,airport gate,1,woman's green hoodie,slowly changes colour,green,blue,0.49,masks/H28_1.png,,
-H28,image-MAHdIyay8W4.png,hard,airport gate,2,blue neck pillow,slowly changes colour,blue,dark red,0.79,masks/H28_2.png,,
+H28,image-MAHdIyay8W4.png,hard,airport gate,2,blue neck pillow,slowly changes colour,blue,dark red,0.79,masks/H28_2.png,1,7
 H28,image-MAHdIyay8W4.png,hard,airport gate,3,man's red shirt,slowly changes colour,red,green,0.34,masks/H28_3.png,,
-H29,image-MAHdIyzXzaA.png,hard,space fleet,1,red emblem on the big ship,slowly changes colour,red,green,0.18,masks/H29_1.png,,
-H30,image-MAHdIz1vLQI.png,hard,throwing events,1,shot putter's yellow vest,slowly changes colour,yellow,teal,0.17,masks/H30_1.png,,
-H30,image-MAHdIz1vLQI.png,hard,throwing events,2,blue 'Throw Further' sign,slowly changes colour,blue,brown,0.86,masks/H30_2.png,,
+H29,image-MAHdIyzXzaA.png,hard,space fleet,1,red emblem on the big ship,slowly changes colour,red,green,0.18,masks/H29_1.png,9,8
+H30,image-MAHdIz1vLQI.png,hard,throwing events,1,shot putter's yellow vest,slowly changes colour,yellow,teal,0.17,masks/H30_1.png,10,8
+H30,image-MAHdIz1vLQI.png,hard,throwing events,2,blue 'Throw Further' sign,slowly changes colour,blue,brown,0.86,masks/H30_2.png,3,5
 H30,image-MAHdIz1vLQI.png,hard,throwing events,3,discus thrower's red vest,slowly changes colour,red,green,0.08,masks/H30_3.png,,
-H31,image-MAHdIzHZ00Q.png,hard,sailing regatta,1,red sail,slowly changes colour,red,green,0.37,masks/H31_1.png,,
-H31,image-MAHdIzHZ00Q.png,hard,sailing regatta,2,yellow sail,slowly changes colour,yellow,blue,0.79,masks/H31_2.png,,
+H31,image-MAHdIzHZ00Q.png,hard,sailing regatta,1,red sail,slowly changes colour,red,green,1.23,masks/H31_1.png,10,7
+H31,image-MAHdIzHZ00Q.png,hard,sailing regatta,2,yellow sail,slowly changes colour,yellow,blue,0.79,masks/H31_2.png,1,6
 H31,image-MAHdIzHZ00Q.png,hard,sailing regatta,3,green sail,slowly changes colour,green,purple,0.11,masks/H31_3.png,,
-H32,image-MAHdIzIYYOE.png,hard,cricket nets,1,red ball crate,slowly changes colour,dark red,green,0.34,masks/H32_1.png,,
-H33,image-MAHdIzNDakw.png,hard,rowing race,1,'R' rower's red top,slowly changes colour,dark red,green,0.38,masks/H33_1.png,,
+H32,image-MAHdIzIYYOE.png,hard,cricket nets,1,red ball crate,slowly changes colour,dark red,green,0.34,masks/H32_1.png,8,8
+H33,image-MAHdIzNDakw.png,hard,rowing race,1,'R' rower's red top,slowly changes colour,dark red,green,0.38,masks/H33_1.png,7,7
 H33,image-MAHdIzNDakw.png,hard,rowing race,2,yellow crew's tops,slowly changes colour,orange,teal,0.29,masks/H33_2.png,,

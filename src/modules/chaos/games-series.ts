@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { CHAOS_ASSETS, createGameJob, getJob, isRunning, jobDir, listJobs, thumbPath, videoPath } from "./jobs";
 import { uploadVideoFile, youtubeConnection, type UploadState } from "./youtube";
-import { GAME_NAMES, GAME_ORDER, HOUR, makeDue, planSchedule, type Game } from "./games-plan";
+import { GAME_NAMES, GAME_ORDER, HOUR, joinRound, makeDue, planSchedule, type Game } from "./games-plan";
 
 // The game videos queue (Rahul, 7-8 Dec 2026, ideas.md "Chosen: first batch"). Rahul approves a game's whole
 // series once (games/<game>/series.json, made by engine/games_content.py); then this belt runs on its own:
@@ -30,7 +30,7 @@ export type SeriesVideo = {
   hook: { text: string; voice: string };
   ending: string;
   small: Record<string, { text: string; question?: string }>;
-  rounds?: { level: number; target?: number }[];
+  rounds?: { level: number; target?: number; picture?: string; group?: string; change?: { mask?: string } }[];
   chain?: { steps: unknown[] };
   countries?: { code: string; name: string; photo?: string }[];
   credits?: Record<string, { file: string; license: string; artist: string; page: string }>;
@@ -50,8 +50,14 @@ export type GameItem = {
   pinned?: boolean;
   videoId?: string;
   error?: string;
+  /** times its making was cut off by an app/PC restart and started again on its own */
+  restarts?: number;
   updatedAt?: string;
 };
+
+/** Making cut off by a restart (not a fault in the video): it is made again on its own, this many times at most. */
+const AUTO_RESTARTS = 3;
+const cutOff = (error: string | undefined) => !!error && /stopped unexpectedly/i.test(error);
 export type GamesState = {
   approved: Partial<Record<Game, { at: string; videos: number[] }>>;
   items: GameItem[];
@@ -66,6 +72,8 @@ export type GamesState = {
   firstPublishHour: number;
   /** a game's videos made but not yet uploaded: at most this many */
   makeAhead: number;
+  /** a game approved after others had started: the round its video 1 takes its turn in (games-plan.ts) */
+  joinRank?: Partial<Record<Game, number>>;
   paused: boolean;
   log: { at: string; text: string }[];
 };
@@ -179,6 +187,10 @@ export function approveGameSeries(game: Game, videos?: number[]) {
   if (!series.length) throw new Error(`${GAME_NAMES[game]} has no series yet.`);
   const list = (videos ?? series.map((v) => v.video)).filter((n) => series.some((v) => v.video === n)).sort((a, b) => a - b);
   const s = readGames();
+  // a game joining late takes its turn from the round the others are on, not from round 1 (Rahul, 11 Dec)
+  if (!s.items.some((x) => x.game === game) && s.items.length) {
+    s.joinRank = { ...s.joinRank, [game]: joinRound(planInputs(s, Date.now()), game, s.joinRank) };
+  }
   s.approved[game] = { at: new Date().toISOString(), videos: list };
   let added = 0;
   for (const n of list) {
@@ -193,13 +205,12 @@ export function approveGameSeries(game: Game, videos?: number[]) {
 }
 
 /** Work out every video's publish time again (after an approval, a settings change or a time set by hand). */
+const planInputs = (s: GamesState, now: number) =>
+  s.items.map((it) => ({ game: it.game, video: it.video, publishAt: it.publishAt ? Date.parse(it.publishAt) : undefined,
+    pinned: it.pinned && !!it.publishAt && Date.parse(it.publishAt) > now + 30 * 60_000, onYoutube: it.status === "scheduled" }));
+
 export function replan(s: GamesState, now = Date.now()) {
-  const p = planSchedule(
-    s.items.map((it) => ({ game: it.game, video: it.video, publishAt: it.publishAt ? Date.parse(it.publishAt) : undefined,
-      pinned: it.pinned && !!it.publishAt && Date.parse(it.publishAt) > now + 30 * 60_000, onYoutube: it.status === "scheduled" })),
-    { gapHours: s.publishGapHours, firstHour: s.firstPublishHour },
-    now,
-  );
+  const p = planSchedule(planInputs(s, now), { gapHours: s.publishGapHours, firstHour: s.firstPublishHour, joinRank: s.joinRank }, now);
   for (const it of s.items) {
     if (it.status === "scheduled" || it.status === "uploading") continue;
     const t = p.get(`${it.game}#${it.video}`);
@@ -241,7 +252,7 @@ export function retryGameItem(game: Game, video: number) {
   const it = s.items.find((x) => x.game === game && x.video === video);
   if (!it || it.status !== "failed") throw new Error("That video hasn't failed.");
   const done = it.jobId && getJob(it.jobId)?.status.stage === "done";
-  Object.assign(it, { status: done ? "ready" : "waiting", error: undefined, jobId: done ? it.jobId : undefined, updatedAt: new Date().toISOString() });
+  Object.assign(it, { status: done ? "ready" : "waiting", error: undefined, restarts: 0, jobId: done ? it.jobId : undefined, updatedAt: new Date().toISOString() });
   logIt(s, `${label(it)}: tried again.`);
   writeGames(s);
 }
@@ -306,6 +317,15 @@ function makeItem(it: GameItem, everyHours: number) {
   const files = (v.countries ?? [])
     .map((c) => ({ from: path.join(GAMES_DIR, "country", "photos", `${c.code}.jpg`), to: path.join("photos", `${c.code}.jpg`) }))
     .filter((f) => fs.existsSync(f.from));
+  // The Slow Change: Rahul's pictures and the cut-out masks go with the job (pictures/<file>)
+  if (it.game === "slow") {
+    for (const r of v.rounds ?? []) {
+      if (r.picture && r.group) files.push({ from: path.join(GAMES_DIR, "slow", "pictures", r.group, r.picture), to: path.join("pictures", r.picture) });
+      if (r.change?.mask) files.push({ from: path.join(GAMES_DIR, "slow", "masks", r.change.mask), to: path.join("pictures", r.change.mask) });
+    }
+    const missing = files.filter((f) => !fs.existsSync(f.from));
+    if (missing.length) throw new Error(`${label(it)}: missing ${missing.map((f) => path.basename(f.from)).join(", ")}`);
+  }
   return createGameJob({
     game: it.game,
     title: v.title,
@@ -336,8 +356,17 @@ async function tick() {
       it.status = "ready";
       logIt(s, `${label(it)} made (${Math.round((job.status.result?.duration ?? 0) / 6) / 10} min).`);
     } else if (job.status.stage === "error" || job.status.stage === "stopped") {
-      Object.assign(it, { status: "failed", error: job.status.error || job.status.message || "The video couldn't be made." });
-      logIt(s, `${label(it)}: making failed (${it.error}).`);
+      const error = job.status.error || job.status.message || "The video couldn't be made.";
+      // the app or PC restarted mid-way (Rahul, 11 Dec: "restart them, or mention that they have failed"):
+      // make it again at once, a few times; anything else waits for "Try again" on the page
+      if (job.status.stage === "error" && cutOff(error) && (it.restarts ?? 0) < AUTO_RESTARTS) {
+        Object.assign(it, { status: "waiting", jobId: undefined, error: undefined, restarts: (it.restarts ?? 0) + 1 });
+        s.lastMadeAt = undefined;
+        logIt(s, `${label(it)}: making was cut off (the app restarted); making it again (${it.restarts} of ${AUTO_RESTARTS}).`);
+      } else {
+        Object.assign(it, { status: "failed", error });
+        logIt(s, `${label(it)}: making failed (${error}). Press Try again on the Game videos page.`);
+      }
     } else continue;
     it.updatedAt = new Date().toISOString();
     changed = true;

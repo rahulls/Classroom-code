@@ -7,6 +7,8 @@ import { checkMaking, isMakingHere, startMaking } from "./making";
 import { checkUploading, retryThumbnails, startPublish } from "./publish";
 import { EDU_HOME, getSettings, listRows, logEvent, readJson, updateRow, writeJson, type EduSettings, type RowStatus, type TopicRow } from "./store";
 import { writeScript } from "./writer";
+import { tickEquations } from "./equation-queue";
+import { tickContent } from "./content-queue";
 
 // The conveyor belt (started from src/instrumentation.ts in the production server):
 //  1. WRITER  — keeps keepAhead topics (default 5) in the pipeline ahead of upload: whenever fewer are
@@ -175,6 +177,8 @@ export function startEduScheduler(everyMs = 60_000) {
     g.eduTicking = true;
     try {
       await tick();
+      await tickEquations(); // equation videos: render every 6 h, upload every 18 h
+      tickContent(); // AI explanations: one approved topic written every 15 min
     } catch (e) {
       console.error("[edu] scheduler:", e);
     } finally {

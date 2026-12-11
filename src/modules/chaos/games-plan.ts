@@ -62,7 +62,21 @@ export const makeDue = (lastMadeAt: number | null, now: number, everyHours = 2) 
 // video takes the next free slot.
 
 export type PlanInput = { game: Game; video: number; publishAt?: number; pinned?: boolean; onYoutube?: boolean };
-export type PlanSettings = { gapHours: number; firstHour: number; leadHours?: number };
+/** joinRank: a game approved after the others had started (The Slow Change, 11 Dec) takes its turns from the
+ *  round the others were on, so its video 1 doesn't jump ahead of everyone's video 3 (Rahul: "round robin"). */
+export type PlanSettings = { gapHours: number; firstHour: number; leadHours?: number; joinRank?: Partial<Record<Game, number>> };
+
+/** The round a game joining now starts at: the earliest round any other game still has a video waiting in. */
+export function joinRound(items: readonly PlanInput[], game: Game, joinRank: Partial<Record<Game, number>> = {}): number {
+  let best = Infinity;
+  for (const g of GAME_ORDER) {
+    if (g === game) continue;
+    const mine = items.filter((x) => x.game === g).sort((a, b) => a.video - b.video);
+    const i = mine.findIndex((x) => !x.onYoutube);
+    if (i >= 0) best = Math.min(best, (joinRank[g] ?? 0) + i);
+  }
+  return Number.isFinite(best) ? best : 0;
+}
 
 /** The publish grid's slots from `from` on: firstHour (India time) and every gapHours after it. */
 export function slotsFrom(from: number, s: PlanSettings, count: number): number[] {
@@ -89,7 +103,7 @@ export function planSchedule(items: readonly PlanInput[], s: PlanSettings, now: 
   // a game's turn counts ALL its videos, those already on YouTube too (9 Dec: counting only the waiting ones let
   // one game jump the queue again after each upload)
   for (const g of GAME_ORDER) {
-    items.filter((x) => x.game === g).sort((a, b) => a.video - b.video).forEach((x, i) => rank.set(key(x), i));
+    items.filter((x) => x.game === g).sort((a, b) => a.video - b.video).forEach((x, i) => rank.set(key(x), (s.joinRank?.[g] ?? 0) + i));
   }
   const rest = items.filter((x) => !out.has(key(x))).sort((a, b) => rank.get(key(a))! - rank.get(key(b))! || GAME_ORDER.indexOf(a.game) - GAME_ORDER.indexOf(b.game));
   const near = (t: number) => taken.some((u) => Math.abs(u - t) < (s.gapHours * HOUR) / 2);

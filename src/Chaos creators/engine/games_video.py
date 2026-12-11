@@ -429,8 +429,8 @@ def tl_country(tl, c):
             seg_subscribe(tl)
 
 
-CHANGE_SAY = {"colour": "changed colour", "size": "grew bigger", "fade": "disappeared", "turn": "turned", "move": "moved"}
-CHANGE_TAG = {"colour": "CHANGED COLOUR!", "size": "GREW BIGGER!", "fade": "DISAPPEARED!", "turn": "TURNED!", "move": "MOVED!"}
+CHANGE_SAY = {"tint": "changed colour", "colour": "changed colour", "size": "grew bigger", "fade": "disappeared", "turn": "turned", "move": "moved"}
+CHANGE_TAG = {"tint": "CHANGED COLOUR!", "colour": "CHANGED COLOUR!", "size": "GREW BIGGER!", "fade": "DISAPPEARED!", "turn": "TURNED!", "move": "MOVED!"}
 
 
 def tl_slow(tl, c):
@@ -897,6 +897,33 @@ class ShardBack:
                 rr = 3 + 8 * a
                 d.line([(x - rr, y), (x + rr, y)], fill=(255, 255, 255, int(200 * a)), width=2)
                 d.line([(x, y - rr), (x, y + rr)], fill=(255, 255, 255, int(200 * a)), width=2)
+        return img
+
+
+class ImageBack:
+    """A picture Rahul chose as a game's background (11 Dec, The Slow Change: a rainbow umbrella). It zooms in and
+    out very slowly so the screen never looks frozen, with a soft darkening towards the edges so the yellow titles
+    and white cards on top stay easy to read."""
+
+    def __init__(self, W, H, path, dim=0.22, zoom=0.05, period=40.0):
+        self.W, self.H, self.zoom, self.period = W, H, zoom, period
+        im = Image.open(path).convert("RGB")
+        sc = max(W / im.width, H / im.height) * (1 + zoom)
+        self.big = im.resize((int(im.width * sc + 1), int(im.height * sc + 1)), Image.LANCZOS)
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        d = np.sqrt(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H / 2) / (H * 0.62)) ** 2)
+        a = np.clip(dim + 0.35 * np.clip(d - 0.55, 0, 1), 0, 0.6) * 255
+        self.shade = Image.new("RGBA", (W, H), (12, 8, 30, 0))
+        self.shade.putalpha(Image.fromarray(a.astype(np.uint8)))
+
+    def frame(self, tt):
+        k = (1 - math.cos(2 * math.pi * tt / self.period)) / 2            # 0 -> 1 -> 0, very slowly
+        sc = 1 / (1 + self.zoom) * (1 + self.zoom * k)
+        w, h = int(self.W / sc / (1 + self.zoom) * (1 + self.zoom)), 0
+        cw, ch = self.big.width / (1 + self.zoom * k), self.big.height / (1 + self.zoom * k)
+        x0, y0 = (self.big.width - cw) / 2, (self.big.height - ch) / 2
+        img = self.big.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((self.W, self.H), Image.BILINEAR).convert("RGBA")
+        img.alpha_composite(self.shade)
         return img
 
 
@@ -2819,6 +2846,10 @@ def pic_region(rd, k):
         b = Image.fromarray(hsv, "HSV").convert("RGB")
         patch = b.convert("RGBA")
         patch.putalpha(M.crop(box))
+    elif ch["type"] == "tint":                                # a white thing slowly takes on a colour (white flowers -> pink)
+        col = Image.new("RGB", a.size, tuple(ch.get("tint", (255, 120, 180))))
+        patch = Image.blend(a, col, 0.55 * k).convert("RGBA")
+        patch.putalpha(M.crop(box))
     else:                                                     # fade: the filled-in picture shows through
         patch = B.crop(box).convert("RGBA")
         patch.putalpha(M.crop(box).point(lambda v: int(v * k)))
@@ -3425,7 +3456,11 @@ def init_render(state):
         S["BACK"] = ShardBack(S["W"], S["H"])
     elif S["GAME"] == "slow":     # its own look: a calm night sky with slow aurora ribbons
         S["HI"], S["INK"] = (255, 201, 60), (10, 20, 44)
-        S["BACK"] = {"arcade": ArcadeBack, "pixel": PixelBack, "icons": IconsBack}.get(S["CONTENT"].get("look", "arcade"), ArcadeBack)(S["W"], S["H"])
+        bg = gc.GAMES_DIR / "slow" / "pictures" / "_background.png"        # Rahul's rainbow umbrella (11 Dec)
+        if S["CONTENT"].get("look", "image") == "image" and bg.is_file():
+            S["BACK"] = ImageBack(S["W"], S["H"], bg)
+        else:
+            S["BACK"] = {"arcade": ArcadeBack, "pixel": PixelBack, "icons": IconsBack}.get(S["CONTENT"].get("look", "arcade"), ArcadeBack)(S["W"], S["H"])
     elif S["GAME"] == "country":  # its own look: an ocean-blue globe with drifting country shapes
         S["HI"], S["INK"] = (255, 201, 60), (8, 30, 60)
         S["BACK"] = AtlasBack(S["W"], S["H"])

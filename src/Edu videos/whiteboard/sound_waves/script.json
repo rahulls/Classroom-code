@@ -1,0 +1,52 @@
+{
+ "title": "Why Complex Numbers Make Sound Waves Easy",
+ "voice": "am_michael",
+ "speed": 0.95,
+ "beats": [
+  {
+   "id": "intro",
+   "say": "Welcome to The Academy of Curious Minds. Today, an idea that engineers use every day: why complex numbers make sound waves easy."
+  },
+  {
+   "id": "problem",
+   "say": "Why do engineers love complex numbers for sound? Here is our question. Show that multiplying a sound wave by i shifts it by ninety degrees, and multiplying it by two doubles its amplitude. And see why this is so much easier than trigonometry."
+  },
+  {
+   "id": "tone",
+   "say": "Step one. A pure tone, like a tuning fork, is a sine wave. y equals A sine omega t. A is the amplitude: how loud it is. Omega is how fast it vibrates: the pitch."
+  },
+  {
+   "id": "phasor",
+   "say": "Step two. Euler's formula turns the wave into an arrow. A e to the i omega t equals A cosine omega t, plus i A sine omega t. It is an arrow of length A, spinning around the circle. Its height, the imaginary part, is exactly our sound wave."
+  },
+  {
+   "id": "rotate",
+   "say": "Step three. Multiply by i. Since i equals e to the i pi over two, multiplying simply adds ninety degrees to the angle. The arrow makes a quarter turn, and the wave shifts by a quarter of a cycle."
+  },
+  {
+   "id": "trig1",
+   "say": "Now the trigonometry way. To shift a sine wave by ninety degrees, you need the sum formula. Sine of omega t plus ninety degrees equals sine omega t cosine ninety, plus cosine omega t sine ninety. That is cosine omega t. With complex numbers, it was just one multiplication."
+  },
+  {
+   "id": "double",
+   "say": "Step four. Multiply by two. The arrow becomes twice as long, so the wave is twice as tall. Double the amplitude, at the same pitch. The angle does not change, so the timing does not change."
+  },
+  {
+   "id": "add",
+   "say": "Step five. Now add two waves: our tone, and the shifted one. With complex numbers, just add the arrows, tip to tail. A e to the i omega t, plus i A e to the i omega t, equals one plus i, times A e to the i omega t. That is root two A, turned by forty five degrees."
+  },
+  {
+   "id": "trig2",
+   "say": "With trigonometry, adding A sine omega t and A cosine omega t means another identity and an inverse tangent, just to find that it is root two A, sine of omega t plus forty five degrees."
+  },
+  {
+   "id": "recap",
+   "say": "So, multiplying turns and stretches the arrow. Adding waves is just adding arrows. No trigonometric identities needed. That is why engineers use complex numbers for sound."
+  },
+  {
+   "id": "outro",
+   "say": "That's it for today. If this helped you, like the video and subscribe to The Academy of Curious Minds, for more explanations like this. See you in the next one!"
+  }
+ ],
+ "kicker": "Maths · Complex Numbers"
+}

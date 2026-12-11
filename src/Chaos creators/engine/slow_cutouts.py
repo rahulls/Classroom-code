@@ -52,7 +52,50 @@ def pick_mask(rgb, hsv, pk, size):
         r = pk.get("r", 150)
         xs, ys = [s[0] for s in seeds], [s[1] for s in seeds]
         box = [max(0, min(xs) - r), max(0, min(ys) - r), min(W, max(xs) + r), min(H, max(ys) + r)]
-    return cut(rgb, hsv, seeds, box, htol=pk.get("htol", 10), smin=pk.get("smin", 60), vmin=pk.get("vmin", 40), gmax=pk.get("gmax", 26))
+    if pk.get("land"):
+        m = land(hsv, seeds, box, pk["land"], pk.get("walls", []))
+    else:
+        m = cut(rgb, hsv, seeds, box, htol=pk.get("htol", 10), smin=pk.get("smin", 60), vmin=pk.get("vmin", 40), gmax=pk.get("gmax", 26))
+    if pk.get("rect") and m.any():                          # a bar on a chart: the whole rectangle
+        ys, xs = np.nonzero(m)
+        m = np.zeros_like(m)
+        m[ys.min():ys.max() + 1, xs.min():xs.max() + 1] = True
+    if pk.get("fill"):                                      # labels, trees, text inside the object belong to it
+        m = fill_holes(m)
+    if pk.get("exclude"):                                   # things lying on top of the object (a rocket on a planet, a flag on a map)
+        ex = Image.new("L", size, 0)
+        dr = ImageDraw.Draw(ex)
+        for poly in pk["exclude"]:
+            dr.polygon([tuple(q) for q in poly], fill=255, outline=255, width=5)
+        m = m & ~(np.asarray(ex) > 0)
+    return m
+
+
+def fill_holes(m):
+    """Fill every part not reachable from the picture's border without crossing the mask."""
+    pad = np.pad(~m, 1, constant_values=True).astype(np.uint8) * 255
+    im = Image.fromarray(pad).copy()                       # a copy: floodfill does not write into an array-backed image
+    ImageDraw.floodfill(im, (0, 0), 128)
+    outside = np.asarray(im)[1:-1, 1:-1] == 128
+    return ~outside
+
+
+def land(hsv, seeds, box, sea, walls=()):
+    """A continent on a map: everything that is not sea, connected to the seeds, inside the box.
+    sea = [x, y] of a sea pixel (its hue, within 14, and any saturation over 35 counts as sea)."""
+    h, s = hsv[..., 0].astype(np.int32), hsv[..., 1].astype(np.int32)
+    h0 = h[sea[1], sea[0]]
+    dh = np.minimum(np.abs(h - h0), 256 - np.abs(h - h0))
+    ok = ~((dh <= 14) & (s > 35))
+    bm = np.zeros(h.shape, bool)
+    bm[box[1]:box[3], box[0]:box[2]] = True
+    ok &= bm
+    lab = Image.fromarray((ok * 255).astype(np.uint8)).copy()
+    for w in walls:                                         # lines the continent must not cross (Suez: Africa | Asia)
+        ImageDraw.Draw(lab).line([tuple(q) for q in w], fill=0, width=5)
+    for sx, sy in seeds:
+        ImageDraw.floodfill(lab, (sx, sy), 128)
+    return np.asarray(lab) == 128
 
 
 def changed(img, mask, pk):

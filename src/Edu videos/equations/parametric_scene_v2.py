@@ -1,0 +1,442 @@
+"""Parametric sweep: a curve x = X(t), y = Y(t) drawn as t runs over the range (for example a Lissajous curve).
+
+The spec is read from the JSON file named by EQ_SPEC:
+    {"mode": "parametric", "x_expr": "sin(a*t+delta)", "y_expr": "sin(b*t)", "params": {"a": 3, "b": 2, "delta": 0.5},
+     "t_min": 0, "t_max": 6.2831853, "title": "...", "crossings": [t1, t2, ...]}
+The holds are the moments the point is on an axis (x = 0 or y = 0), each a 2-second hold with a hit sound.
+Same look and panel as the explicit sweep (equation_scene.py): the point, the curve, the guides and the numbers all come from t.
+"""
+
+import json
+import os
+import re
+
+import numpy as np
+from manim import (
+    DOWN, RIGHT, Circle, DashedLine, Dot, Line, Rectangle, RoundedRectangle,
+    Scene, SurroundingRectangle, Text, ValueTracker, VGroup, VMobject, always_redraw, linear,
+)
+
+from eqmath import apply_params, compile_expr
+
+SPEC = json.load(open(os.environ["EQ_SPEC"], encoding="utf-8"))
+PARAMS = SPEC.get("params") or {}
+XT = apply_params(SPEC["x_expr"], PARAMS)
+YT = apply_params(SPEC["y_expr"], PARAMS)
+T0, T1 = float(SPEC["t_min"]), float(SPEC["t_max"])
+FX = compile_expr(XT, "t")
+FY = compile_expr(YT, "t")
+CROSSINGS = sorted({round(float(c), 12) for c in SPEC["crossings"] if T0 < float(c) < T1})
+HOLD = 2.0
+END_HOLD = 3.0
+TARGET_SWEEP = 22.0
+FPS_CAM = 60
+SPEED = max(1e-6, (T1 - T0) / TARGET_SWEEP)
+
+STOPS = [T0] + CROSSINGS + [T1]
+SEGMENTS = []
+EVENTS = []
+_t = 0.0
+for _i in range(len(STOPS) - 1):
+    _a, _b = STOPS[_i], STOPS[_i + 1]
+    _d = abs(_b - _a) / SPEED
+    SEGMENTS.append(("move", _a, _b, _t, _t + _d))
+    _t += _d
+    if _i < len(CROSSINGS):
+        SEGMENTS.append(("hold", CROSSINGS[_i], _t, _t + HOLD, _i))
+        EVENTS.append(_t)
+        _t += HOLD
+TOTAL = _t + END_HOLD
+
+
+def t_at(tt):
+    for seg in SEGMENTS:
+        if seg[0] == "move":
+            _, a, b, t0, t1 = seg
+            if tt <= t1:
+                k = min(max((tt - t0) / (t1 - t0), 0.0), 1.0)
+                return a + (b - a) * k
+        else:
+            _, v, t0, t1, _i = seg
+            if tt <= t1:
+                return v
+    return T1
+
+
+def xy_at(tt):
+    t = t_at(tt)
+    return float(FX(t)), float(FY(t))
+
+
+def hold_index(tt):
+    for seg in SEGMENTS:
+        if seg[0] == "hold" and seg[2] <= tt <= seg[3]:
+            return seg[4], (tt - seg[2]) / HOLD
+    return None, 0.0
+
+
+def curve_samples(tc, n=400):
+    if tc <= T0 + 1e-9:
+        ts = np.array([T0, T0 + 1e-6])
+    else:
+        ts = np.linspace(T0, tc, n)
+    xs = np.broadcast_to(np.asarray(FX(ts), dtype=float), ts.shape)
+    ys = np.broadcast_to(np.asarray(FY(ts), dtype=float), ts.shape)
+    return xs, ys
+
+
+def box_at(tt):
+    xs, ys = curve_samples(t_at(tt))
+    return min(0.0, xs.min()), max(0.0, xs.max()), min(0.0, ys.min()), max(0.0, ys.max())
+
+
+GL, GR, GB, GT = -7.0, 2.2, -3.4, 3.4
+GC = np.array([(GL + GR) / 2, (GB + GT) / 2])
+PL, PR, PB, PT = 2.6, 6.9, -3.5, 3.4
+BG = "#070B16"
+PLOT = "#0A1020"
+CYAN = "#66F0FF"
+YELLOW = "#FFE66D"
+MAGENTA = "#FF70E1"
+WHITE = "#F4F7FB"
+MUTED = "#6B7A99"
+GRID = "#1B2740"
+FONT = "Arial"
+
+
+def _precompute_camera():
+    n = int(np.ceil(TOTAL * FPS_CAM)) + 1
+    ts = np.linspace(0, TOTAL, n)
+    cx = np.zeros(n)
+    cy = np.zeros(n)
+    req = np.zeros(n)
+    for i, t in enumerate(ts):
+        x0, x1, y0, y1 = box_at(t)
+        bw = (x1 - x0) * 1.22 + 0.5
+        bh = (y1 - y0) * 1.22 + 0.5
+        cx[i] = (x0 + x1) / 2
+        cy[i] = (y0 + y1) / 2
+        req[i] = min((GR - GL) / bw, (GT - GB) / bh)
+    logs = np.log(req)
+    k = max(2, int(0.6 * FPS_CAM))
+    kern = np.exp(-0.5 * (np.arange(-2 * k, 2 * k + 1) / (k / 2)) ** 2)
+    kern /= kern.sum()
+
+    def smooth(a):
+        return np.convolve(np.pad(a, 2 * k, mode="edge"), kern, mode="valid")
+
+    return ts, smooth(cx), smooth(cy), np.minimum(np.exp(smooth(logs)), req)
+
+
+CAM_T, CAM_CX, CAM_CY, CAM_S = _precompute_camera()
+
+
+def cam_at(tt):
+    return (float(np.interp(tt, CAM_T, CAM_CX)), float(np.interp(tt, CAM_T, CAM_CY)), float(np.interp(tt, CAM_T, CAM_S)))
+
+
+def to_screen(xw, yw, cam):
+    cx, cy, s = cam
+    return np.array([GC[0] + s * (xw - cx), GC[1] + s * (yw - cy), 0.0])
+
+
+def world_bounds(cam):
+    cx, cy, s = cam
+    return (cx + (GL - GC[0]) / s, cx + (GR - GC[0]) / s, cy + (GB - GC[1]) / s, cy + (GT - GC[1]) / s)
+
+
+def nice_ticks(lo, hi, target=6):
+    span = hi - lo
+    if span <= 0 or not np.isfinite(span):
+        return []
+    raw = span / target
+    base = 10 ** np.floor(np.log10(raw))
+    step = next(m * base for m in (1, 2, 5, 10) if m * base >= raw)
+    v = np.ceil(lo / step) * step
+    out = []
+    while v <= hi and len(out) < 14:
+        if abs(v) > step * 1e-6:
+            out.append(float(v))
+        v += step
+    return out
+
+
+def fmt_tick(v):
+    if abs(v) >= 1e4 or abs(v) < 1e-2:
+        return f"{v:.0e}".replace("-", "\u2212")
+    return f"{v:g}".replace("-", "\u2212")
+
+
+def fmt_num(v):
+    if not np.isfinite(v):
+        return "undefined"
+    if abs(v) < 5e-4:
+        v = 0.0
+    if abs(v) >= 1e5:
+        return f"{v:.3e}".replace("-", "\u2212")
+    return f"{v:.3f}".replace("-", "\u2212")
+
+
+def _display(text):
+    return re.sub(r"\*\*", "^", text).replace("*", "").strip()
+
+
+SUB_X = re.sub(r"(?<![A-Za-z])t(?![A-Za-z])", "{T}", _display(XT))
+SUB_Y = re.sub(r"(?<![A-Za-z])t(?![A-Za-z])", "{T}", _display(YT))
+
+
+def substituted(template, prefix, tval):
+    return prefix + template.replace("{T}", "(" + fmt_num(tval) + ")")
+
+
+class ParametricSweep(Scene):
+    def construct(self):
+        self.camera.background_color = BG
+        tt = ValueTracker(0.0)
+
+        glyphs = {}
+
+        def glyph(ch):
+            if ch not in glyphs:
+                if ch == " ":
+                    glyphs[ch] = Rectangle(width=0.2, height=0.01, stroke_width=0, fill_opacity=0)
+                else:
+                    glyphs[ch] = Text(ch, font=FONT, font_size=24, color=WHITE)
+            return glyphs[ch]
+
+        def make_text(s, colour, scale=1.0):
+            parts = []
+            for ch in s:
+                g = glyph(ch).copy()
+                g.set_color(colour)
+                parts.append(g)
+            if not parts:
+                parts = [glyph(" ").copy()]
+            return VGroup(*parts).arrange(RIGHT, buff=0.01).scale(scale)
+
+        plot = Rectangle(width=GR - GL, height=GT - GB, stroke_width=0, fill_color=PLOT, fill_opacity=1)
+        plot.move_to([GC[0], GC[1], 0])
+        self.add(plot)
+
+        grid_lines = [Line(np.zeros(3), np.zeros(3), stroke_color=GRID, stroke_width=1) for _ in range(30)]
+        for g in grid_lines:
+            g.set_opacity(0)
+            self.add(g)
+
+        def place_grid(_m=None):
+            cam = cam_at(tt.get_value())
+            x0, x1, y0, y1 = world_bounds(cam)
+            lines = [(v, "v") for v in nice_ticks(x0, x1)] + [(v, "h") for v in nice_ticks(y0, y1)]
+            for i, g in enumerate(grid_lines):
+                if i < len(lines):
+                    v, kind = lines[i]
+                    if kind == "v":
+                        g.put_start_and_end_on(to_screen(v, y0, cam), to_screen(v, y1, cam))
+                    else:
+                        g.put_start_and_end_on(to_screen(x0, v, cam), to_screen(x1, v, cam))
+                    g.set_opacity(1)
+                else:
+                    g.set_opacity(0)
+
+        grid_holder = VGroup(*grid_lines)
+        grid_holder.add_updater(place_grid)
+        self.add(grid_holder)
+
+        def axes():
+            cam = cam_at(tt.get_value())
+            x0, x1, y0, y1 = world_bounds(cam)
+            return VGroup(
+                Line(to_screen(x0, 0, cam), to_screen(x1, 0, cam), stroke_color=WHITE, stroke_width=1.6),
+                Line(to_screen(0, y0, cam), to_screen(0, y1, cam), stroke_color=WHITE, stroke_width=1.6),
+            )
+
+        self.add(always_redraw(axes))
+
+        pool_x = [make_text("0", MUTED, 20 / 24) for _ in range(14)]
+        pool_y = [make_text("0", MUTED, 20 / 24) for _ in range(14)]
+        for lab in pool_x + pool_y:
+            lab.set_opacity(0)
+            lab.text_value = None
+            self.add(lab)
+
+        def set_label(lab, text, pos):
+            if lab.text_value != text:
+                centre = lab.get_center()
+                lab.set_submobjects(make_text(text, MUTED, 20 / 24).submobjects)
+                lab.text_value = text
+                lab.move_to(centre)
+            lab.move_to(pos)
+            lab.set_opacity(0.9)
+
+        def place_ticks(_m=None):
+            cam = cam_at(tt.get_value())
+            x0, x1, y0, y1 = world_bounds(cam)
+            xt = [v for v in nice_ticks(x0, x1) if x0 < v < x1]
+            yt = [v for v in nice_ticks(y0, y1) if y0 < v < y1]
+            for i, lab in enumerate(pool_x):
+                if i < len(xt) and y0 < 0 < y1:
+                    set_label(lab, fmt_tick(xt[i]), to_screen(xt[i], 0, cam) + np.array([0, -0.28, 0]))
+                else:
+                    lab.set_opacity(0)
+            for i, lab in enumerate(pool_y):
+                if i < len(yt) and x0 < 0 < x1:
+                    set_label(lab, fmt_tick(yt[i]), to_screen(0, yt[i], cam) + np.array([-0.3, 0, 0]))
+                else:
+                    lab.set_opacity(0)
+
+        tick_holder = VGroup(*(pool_x + pool_y))
+        tick_holder.add_updater(place_ticks)
+        self.add(tick_holder)
+
+        def curve_points(tv, cam, n=400):
+            xs, ys = curve_samples(t_at(tv), n)
+            return [to_screen(x, y, cam) for x, y in zip(xs, ys)]
+
+        def curve_glow():
+            tv = tt.get_value()
+            m = VMobject(stroke_color=CYAN, stroke_width=10, stroke_opacity=0.16)
+            m.set_points_as_corners(curve_points(tv, cam_at(tv)))
+            return m
+
+        def curve():
+            tv = tt.get_value()
+            m = VMobject(stroke_color=CYAN, stroke_width=3.4)
+            m.set_points_as_corners(curve_points(tv, cam_at(tv)))
+            return m
+
+        def trail():
+            tv = tt.get_value()
+            cam = cam_at(tv)
+            tc = t_at(tv)
+            ts = np.linspace(max(T0, tc - 0.25), tc, 30)
+            xs = np.broadcast_to(np.asarray(FX(ts), dtype=float), ts.shape)
+            ys = np.broadcast_to(np.asarray(FY(ts), dtype=float), ts.shape)
+            pts = [to_screen(x, y, cam) for x, y in zip(xs, ys)]
+            m = VMobject(stroke_color=WHITE, stroke_width=5, stroke_opacity=0.9)
+            m.set_points_as_corners(pts if len(pts) > 1 else [pts[0], pts[0] + np.array([1e-4, 0, 0])])
+            return m
+
+        self.add(always_redraw(curve_glow), always_redraw(curve), always_redraw(trail))
+
+        def point_pos():
+            tv = tt.get_value()
+            x, y = xy_at(tv)
+            return to_screen(x, y, cam_at(tv))
+
+        def point_glow():
+            return Circle(radius=0.26, stroke_width=0, fill_color=YELLOW, fill_opacity=0.22).move_to(point_pos())
+
+        def point():
+            return Dot(point_pos(), radius=0.095, color=YELLOW).set_stroke(WHITE, width=1.6)
+
+        def guides():
+            tv = tt.get_value()
+            cam = cam_at(tv)
+            x, y = xy_at(tv)
+            p = to_screen(x, y, cam)
+            return VGroup(
+                DashedLine(p, to_screen(x, 0, cam), dash_length=0.09, stroke_color=YELLOW, stroke_width=1.2, stroke_opacity=0.75),
+                DashedLine(p, to_screen(0, y, cam), dash_length=0.09, stroke_color=YELLOW, stroke_width=1.2, stroke_opacity=0.75),
+            )
+
+        def ring():
+            tv = tt.get_value()
+            i, ph = hold_index(tv)
+            if i is None:
+                return Circle(radius=0.01, stroke_opacity=0).move_to(point_pos())
+            colour = MAGENTA if i % 2 == 0 else CYAN
+            return Circle(radius=0.14 + 0.55 * ph, stroke_color=colour, stroke_width=2.4, stroke_opacity=1 - ph).move_to(point_pos())
+
+        self.add(always_redraw(point_glow), always_redraw(guides), always_redraw(point), always_redraw(ring))
+
+        title = Text(SPEC.get("title", "")[:70], font=FONT, font_size=22, color=WHITE)
+        title.move_to([GL + 0.2 + title.width / 2, GT - 0.3, 0])
+        self.add(title)
+
+        panel = RoundedRectangle(width=PR - PL, height=PT - PB, corner_radius=0.18, stroke_color="#2A3A5C", stroke_width=1.4, fill_color="#0C1426", fill_opacity=1)
+        panel.move_to([(PL + PR) / 2, (PB + PT) / 2, 0])
+        self.add(panel)
+        left = PL + 0.3
+
+        def label(text, y, colour=WHITE, size=20):
+            t = Text(text, font=FONT, font_size=size, color=colour)
+            t.move_to([left + t.width / 2, y, 0])
+            return t
+
+        self.add(label("LIVE CALCULATION", 2.95, CYAN, 26))
+        self.add(label("CURRENT COORDINATES", 2.2, MUTED, 18))
+        self.add(label("SUBSTITUTE INTO EQUATIONS", -0.05, MUTED, 18))
+        self.add(label("PARAMETER", -2.0, MUTED, 18))
+
+        def dn(value_fn, colour):
+            state = {"s": None}
+            d = make_text(fmt_num(value_fn()), colour)
+            state["s"] = fmt_num(value_fn())
+
+            def upd(m):
+                s = fmt_num(value_fn())
+                if s != state["s"]:
+                    state["s"] = s
+                    centre = m.get_center()
+                    m.set_submobjects(make_text(s, colour).submobjects)
+                    m.move_to(centre)
+
+            d.add_updater(upd)
+            return d
+
+        def dyn_text(text_fn, colour, scale, left_x, y):
+            state = {"s": None}
+            d = make_text(text_fn(), colour, scale)
+            d.move_to([left_x + d.width / 2, y, 0])
+            state["s"] = text_fn()
+
+            def upd(m):
+                s = text_fn()
+                if s != state["s"]:
+                    state["s"] = s
+                    m.set_submobjects(make_text(s, colour, scale).submobjects)
+                    m.move_to([left_x + m.width / 2, y, 0])
+
+            d.add_updater(upd)
+            return d
+
+        def row(parts, y):
+            g = VGroup(*parts).arrange(RIGHT, buff=0.05, aligned_edge=DOWN)
+            g.shift([left, y, 0] - g.get_left())
+            return g
+
+        def tx(s, colour=WHITE, size=24):
+            return Text(s, font=FONT, font_size=size, color=colour)
+
+        # The live numbers are rebuilt whole every frame (always_redraw). Changing the text inside an existing
+        # object left the old digits behind in the video, so each row is a fresh object instead.
+        def coord_row(name, colour, value_fn, y):
+            return always_redraw(lambda: row([tx(name, WHITE), make_text(fmt_num(value_fn()), colour)], y))
+
+        def sub_row(template, prefix, y):
+            return always_redraw(lambda: row([make_text(substituted(template, prefix, t_at(tt.get_value())), WHITE, 0.5)], y))
+
+        def t_row():
+            return always_redraw(lambda: row([tx("t = ", WHITE), make_text(fmt_num(t_at(tt.get_value())), CYAN)], -2.6))
+
+        coord_x = coord_row("x = ", CYAN, lambda: xy_at(tt.get_value())[0], 1.5)
+        coord_y = coord_row("y = ", YELLOW, lambda: xy_at(tt.get_value())[1], 0.8)
+        self.add(coord_x, coord_y)
+        self.add(sub_row(SUB_X, "x = ", -0.6))
+        self.add(sub_row(SUB_Y, "y = ", -1.2))
+        self.add(t_row())
+
+        def highlight():
+            i, _ph = hold_index(tt.get_value())
+            if i is None:
+                return Rectangle(width=0.01, height=0.01, stroke_opacity=0).move_to([left + 1.5, 1.15, 0])
+            colour = YELLOW if i % 2 == 0 else MAGENTA
+            return SurroundingRectangle(VGroup(coord_x, coord_y), color=colour, buff=0.12, corner_radius=0.08, stroke_width=2.2)
+
+        self.add(always_redraw(highlight))
+
+        self.play(tt.animate.set_value(TOTAL), run_time=TOTAL, rate_func=linear)
+
+
+if __name__ == "__main__":
+    print(json.dumps({"total": TOTAL, "events": EVENTS, "crossings": CROSSINGS, "warp": False}))

@@ -58,6 +58,41 @@ def narrate(script, work):
     return t
 
 
+EDU_HOME = pathlib.Path(os.environ.get("EDU_HOME") or pathlib.Path(os.environ["LOCALAPPDATA"]) / "RSC Classroom" / "edu")
+
+
+def channel_name():
+    """The Edu channel's name: Settings, else the connected YouTube channel's title."""
+    for f, key in ((EDU_HOME / "settings.json", "channelName"), (HOME / "youtube-edu.json", "channelTitle")):
+        try:
+            v = (json.loads(f.read_text(encoding="utf-8")).get(key) or "").strip()
+            if v:
+                return v
+        except (OSError, ValueError):
+            pass
+    return ""
+
+
+def round_logo(work):
+    """The Edu channel's logo cut to a circle (work/logo_round.png); none uploaded: no logo."""
+    out = work / "logo_round.png"
+    src = next(iter(sorted(EDU_HOME.glob("logo.*"))), None)
+    if not src:
+        out.unlink(missing_ok=True)
+        return
+    if out.exists() and out.stat().st_mtime > src.stat().st_mtime:
+        return
+    from PIL import Image, ImageDraw
+    im = Image.open(src).convert("RGBA")
+    w, h = im.size
+    S = min(w, h)
+    sq = im.crop(((w - S) // 2, (h - S) // 2, (w - S) // 2 + S, (h - S) // 2 + S))
+    m = Image.new("L", (S * 4, S * 4), 0)
+    ImageDraw.Draw(m).ellipse([0, 0, S * 4 - 1, S * 4 - 1], fill=255)
+    sq.putalpha(Image.composite(sq.getchannel("A"), Image.new("L", (S, S), 0), m.resize((S, S), Image.LANCZOS)))
+    sq.resize((600, 600), Image.LANCZOS).save(out)
+
+
 def main(name, still=False):
     folder = (HERE / name).resolve()
     script = json.loads((folder / "script.json").read_text(encoding="utf-8"))
@@ -67,7 +102,9 @@ def main(name, still=False):
     if not (work / "timing.json").exists() or os.environ.get("REVOICE") or (folder / "script.json").stat().st_mtime > (work / "timing.json").stat().st_mtime:
         total = narrate(script, work)
         print(f"[voice] done: {total:.1f} s", flush=True)
-    env = {**os.environ, "PYTHONIOENCODING": "utf-8", "WB_WORK": str(work), "WB_FOLDER": str(folder), "WB_STILL": "1" if still else ""}
+    round_logo(work)
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8", "WB_WORK": str(work), "WB_FOLDER": str(folder), "WB_STILL": "1" if still else "",
+           "WB_CHANNEL": channel_name()}
     r = subprocess.run([str(ANIM_PY), "-u", str(folder / "board.py")], cwd=str(HERE), env=env)
     if r.returncode:
         sys.exit("The animation failed (see above).")

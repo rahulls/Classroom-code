@@ -1008,3 +1008,98 @@ def slow_round(level, r, theme=None, n=None):
         dx, dy = r.choice(opts or [(1, 0)])
         ch["dx"], ch["dy"] = round(dx * o["size"] * 0.9, 1), round(dy * o["size"] * 0.6, 1)
     return dict(game="slow", level=level, theme=theme, objects=placed, change=ch)
+
+
+# ============================== The Slow Change: a whole series from Rahul's pictures (11 Dec) ==============================
+# 10 videos x 8 rounds. Rounds 1-4 come from the easy pictures (levels 1-2), rounds 5-8 from the hard ones (levels 3-4);
+# within each half the bigger change comes first. A picture is used at most once per video, and each of its (up to 3)
+# objects at most once in the series. Pictures and masks: games/slow/pictures/<group>/, games/slow/masks/<id>_<n>.png.
+SLOW_HOOKS = ["Blink and you'll miss it!", "Something is changing. Can you see it?", "Watch closely. Very closely!"]
+SLOW_HOOKS_RAGE = ["Most people never notice the change!", "Bet a kid spots it before you do!"]
+SLOW_LINES = [("DID YOU SPOT THE CHANGE?", "Did You Spot the Change?"), ("SOMETHING IS CHANGING…", "Something Is Changing... Can You See It?"),
+              ("ONLY 1 IN 10 SEE IT!", "Only 1 in 10 People See It!"), ("WATCH VERY CLOSELY!", "Watch Very Closely!"),
+              ("KIDS SPOT IT FIRST!", "Kids Spot It First!"), ("YOUR EYES WILL MISS IT!", "Your Eyes Will Miss It!"),
+              ("CAN YOU SEE IT CHANGE?", "Can You See It Change?"), ("THE SLOWEST CHANGE EVER", "The Slowest Change Ever")]
+SLOW_ENDING = "How many changes did you spot? Comment your score!"
+SLOW_POLLS = [("Did you spot it before the replay?", "Did you spot it before the replay? Comment yes or no!", ["YES", "NO"]),
+              ("How many have you spotted so far?", "How many have you spotted so far? Comment your score!", ["0", "1", "2", "3", "4"]),
+              ("Colour changes: easy or hard?", "Colour changes: easy or hard for you? Comment below!", ["EASY", "HARD"])]
+
+
+def slow_objects(group):
+    """Every object chosen for a group's pictures, with its picture id, file, mask and size (% of the picture)."""
+    import numpy as np
+    from PIL import Image
+    picks = json.loads((GAMES_DIR / "slow" / f"picks_{group}.json").read_text(encoding="utf-8"))
+    out = []
+    for pid, info in picks.items():
+        if pid.startswith("_"):
+            continue
+        for i, pk in enumerate(info["picks"]):
+            mp = GAMES_DIR / "slow" / "masks" / f"{pid}_{i + 1}.png"
+            if not mp.is_file():
+                continue
+            size = float((np.asarray(Image.open(mp)) > 127).mean() * 100)
+            if size < 0.02:
+                continue
+            out.append(dict(pid=pid, n=i + 1, group=group, file=info["file"], place=info["place"], name=pk["name"],
+                            hue=pk.get("hue", 150), tint=pk.get("tint"), size=round(size, 2)))
+    return out
+
+
+def slow_series(count=10, seed=2031):
+    r = random.Random(seed)
+    pools = {g: slow_objects(g) for g in ("easy", "hard")}
+    used, uses = set(), {}
+    lines = SLOW_LINES[:]
+    r.shuffle(lines)
+    out = []
+    for v in range(1, count + 1):
+        rounds, names = [], set()
+        for group, levels in (("easy", (1, 1, 2, 2)), ("hard", (3, 3, 4, 4))):
+            # the least-used pictures go first (then those with most objects left), so every picture gets used
+            left = {}
+            for o in pools[group]:
+                if (o["pid"], o["n"]) not in used:
+                    left.setdefault(o["pid"], []).append(o)
+            chosen = []
+            for p in sorted(left, key=lambda p: (uses.get(p, 0), -len(left[p]), r.random())):
+                fresh = [o for o in left[p] if o["name"].lower() not in names]   # no "Africa" twice in one video
+                if not fresh:
+                    continue
+                o = max(fresh, key=lambda o: o["size"] * (0.7 + 0.6 * r.random()))
+                chosen.append(o)
+                names.add(o["name"].lower())
+                uses[p] = uses.get(p, 0) + 1
+                if len(chosen) == 4:
+                    break
+            chosen.sort(key=lambda o: -o["size"])               # bigger change first: easier
+            for o, lvl in zip(chosen, levels):
+                used.add((o["pid"], o["n"]))
+                ch = dict(type="tint" if o["tint"] else "colour", name=o["name"], mask=f"{o['pid']}_{o['n']}.png", after=o["file"], hue=o["hue"])
+                if o["tint"]:
+                    ch["tint"] = o["tint"]
+                rounds.append(dict(level=lvl, picture=o["file"], group=group, pid=o["pid"], place=o["place"], objects=[], change=ch, size=o["size"]))
+        rage = v % 4 in (2, 3)
+        hook = r.choice(SLOW_HOOKS_RAGE if rage else SLOW_HOOKS)
+        line = lines[(v - 1) % len(lines)]
+        q = SLOW_POLLS[(v - 1) % len(SLOW_POLLS)]
+        out.append(dict(video=v, title=f"The Slow Change #{v}: {line[1]}", levels="1-4", rage=rage, hook=dict(text=hook, voice=hook),
+                        ending=SLOW_ENDING, sub_style=r.randrange(4), thumbnail=line[0], look="image",
+                        end_picture=rounds[0]["picture"], rounds=rounds,
+                        small={"3": dict(text=q[0], voice=q[1], chips=q[2], tag="QUICK POLL!")}))
+    return out
+
+
+def slow_series_csv(series, path):
+    import csv
+    cols = ["video", "title", "rage_bait", "hook", "thumbnail_text", "poll", "round", "level", "picture_id", "picture_file", "place",
+            "object", "change", "size_percent", "mask"]
+    with open(path, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f)
+        w.writerow(cols)
+        for v in series:
+            for i, rd in enumerate(v["rounds"]):
+                w.writerow([v["video"], v["title"], "yes" if v["rage"] else "no", v["hook"]["text"], v["thumbnail"], v["small"]["3"]["text"],
+                            i + 1, rd["level"], rd["pid"], rd["picture"], rd["place"], rd["change"]["name"],
+                            "turns pink" if rd["change"]["type"] == "tint" else "changes colour", rd["size"], rd["change"]["mask"]])
